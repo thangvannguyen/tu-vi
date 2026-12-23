@@ -1,0 +1,93 @@
+import type { Lesson } from '@/types/content'
+
+const lesson: Lesson = {
+  id: 'phu-sat-pha-liem-tham',
+  title: 'Câu phú: Thất Sát, Phá Quân, Liêm Trinh, Tham Lang', sub: 'Lời phú về nhóm sao mạnh và nhiều biến động', i: 'shield', min: 18,
+  goals: ['Tra câu phú của bốn sao theo sao đi cùng.', 'Thấy lặp lại quy luật sáng thì dụng, hãm thì họa.'],
+  blocks: [
+    { t: 'lead', x: 'Nhóm này có nhiều câu nặng nhất: tù tội, đao thương, góa bụa. Phú xưa viết quá lên để dễ nhớ, và phần lớn chỉ nói về lúc sao **hãm** mà không có sao giải.' },
+    { t: 'h', x: 'Thất Sát', i: 'c_quan' },
+    { t: 'table', head: ['Đi cùng', 'Câu phú', 'Nghĩa'], rows: [
+      ['Phá Quân, Kình', 'Sát Phá hỷ trợ Kình Dương', 'Sát Phá sáng có Kình trợ: thành công nhanh, mạnh mà nguy hiểm như cưỡi cọp.'],
+      ['Thái Tuế', 'Thất Sát phùng Thái Tuế, trí dũng hữu dư', 'Sát sáng cùng Tuế: trí dũng hơn người.'],
+      ['Phá Quân', 'Thất Sát Phá Quân nghi xuất ngoại, chư ban thủ nghệ bất năng tinh', 'Hãm thì nên làm nơi xa, có nghề mà không tinh.'],
+      ['Hỏa Linh Không Kiếp', 'Thất Sát trùng phùng tứ sát, yêu đà bối khúc, trận trung vong', 'Hãm: dễ có tật ở lưng, nguy nơi trận mạc.'],
+      ['Hỏa, Kình', 'Thất Sát Hỏa Dương bần thả tiện, đồ tể chi nhân', 'Hãm: hung bạo, nghèo, làm nghề mổ thịt.'],
+      ['Kình', 'Thất Sát thủ chiếu, tuế hạn Kình Dương, Ngọ sinh nhân, Mệnh an Mão Dậu chư hưng vong', 'Tuổi Ngọ, Mệnh ở Mão Dậu, năm hạn gặp Kình: ngã rẽ đổi đời.'],
+      ['Hình, Hổ', 'Sát phùng Hình Hổ hãm tại Tử cung, thai lệ chi ai', 'Ở cung Tử: buồn vì mất con, không con.'],
+      ['Kình ở Ngọ', 'Sát Kình tại Ngọ, Mã đầu đới tiễn, tương giao sát diệu, Bính Mậu nhân mệnh vị nan toàn', 'Vận nhiều sát tinh, tuổi Bính Mậu nguy.'],
+      ['Hình, Khôi, Kỵ, Đà', 'Thân phùng Sát Phá Liêm Tham, hạn lâm Địa Võng, Hình Khôi Kỵ Đà xâm nhập, thục gia trường nội Dực Đức mệnh vong', 'Hạn đến Tuất gặp các sao này: bị ám hại, như Trương Phi.'],
+      ['Kiếp, Riêu', 'Sát cư Ly Khảm nam nhân, thê hiền đa hội, mạc ngộ Kiếp Riêu, ố phụ ái cô thân. Nữ mệnh oan trái, hồng nhan nan tự chủ', 'Sát ở Tý Ngọ: nam có vợ hiền, gặp Kiếp Riêu lại thích độc thân. Nữ hay oan trái vì tình.'],
+      ['Văn Xương', 'Sát Phá Tham tại Nữ mệnh nhi ngộ Văn Xương, ư Tân Đinh tuế, sương phụ chi nhân', 'Nữ tuổi Tân Đinh: góa hoặc ly.'],
+      ['Quyền Lộc, Xương Khúc, Cô Quả', 'Sát Phá Tham tại Phối cung đắc Quyền Lộc Khúc Xương, mệnh phụ chi nhân. Quý tuế ưa phùng Cô Quả, quả phụ chi nhân', 'Chồng có địa vị. Tuổi Quý thêm Cô Quả thì góa.'],
+      ['Riêu, Quyền Lộc', 'Sát Riêu cư hỏa địa, nữ nhân ba đào xuất hải, phùng Quyền Lộc tham bác chi nhân', 'Nữ, Mệnh ở Tỵ Ngọ: đời lênh đênh, có Quyền Lộc thì gây dựng được cơ nghiệp.'],
+      ['Hình', 'Sát Hình tọa củng, liêm trực vô tư', 'Liêm chính, không tư lợi.'],
+      ['Đào Hồng, Suy Tuyệt', 'Mệnh vô chính diệu, hạn ngộ Trúc la, Đào Hồng Suy Tuyệt, Khổng Minh nan cầu trường thọ', 'Mệnh trống, hạn gặp Sát Phá Tham cùng các sao này: nguy.'],
+      ['Hồng Hình, Tả Hữu, ba Hóa', 'Sát Phá Tham tam kỳ gia hội, Hồng Hình Tả Hữu uy danh nhất thế. Phùng Kỵ Không Triệt chung thân tác sự nan thành', 'Đắc: uy danh lừng lẫy. Gặp Kỵ, Không, Triệt thì việc gì cũng trắc trở.'],
+      ['Liêm, Hỏa, Riêu, Kỵ, Tham', 'Mấy người thủy ách hỏa tai, Sát Liêm ngộ Hỏa, Riêu ngồi Kỵ Tham', 'Cung Ách có Sát Liêm Hỏa: cẩn thận lửa. Riêu Kỵ Tham: cẩn thận nước.'],
+      ['Kình Đà', 'Thất Sát phùng Dương Đà ư Tật Ách, tàn tật chi nhân', 'Sát hãm ở Ách gặp Kình Đà: có tật.'],
+      ['Lưu Bạch Hổ', 'Thất Sát lưu niên Bạch Hổ, hình lục tai truân', 'Sát hãm ở Mệnh, năm có Lưu Hổ: kiện tụng, tù tội.'],
+      ['Hình, Kỵ', 'Thất Sát lâm thân mệnh, lưu niên Hình Kỵ tai thương', 'Tiểu hạn gặp Hình Kỵ: bị thương.'],
+      ['Phá, Kình, Linh', 'Thất Sát Phá Quân chuyên ỷ Dương Linh chi ngược', 'Hãm: nhiều chướng ngại, dễ thành dễ bại.'],
+      ['Kỵ', 'Dần Thân Sát Kỵ trùng gia, thường thường chiêu đả mạ thật là gian truân', 'Hay dính chuyện gây gổ, đánh nhau.']
+    ] },
+    { t: 'h', x: 'Phá Quân', i: 'shield' },
+    { t: 'table', head: ['Đi cùng', 'Câu phú', 'Nghĩa'], rows: [
+      ['Ở Tý Ngọ', 'Phá Quân Tý Ngọ quyền cao chức trọng', 'Mệnh Tý Ngọ có Phá: quyền chức lớn.'],
+      ['Hữu Bật, Kình', 'Phá tọa Khảm Ly cô thân độc ảnh, Bật Kình tọa củng dự thủ danh gia', 'Thành công nhưng cô độc, xa quê, xa người thân.'],
+      ['Liêm, Nguyệt Đức', 'Phá Liêm hãm cư Mão Dậu, bằng Nguyệt Đức dĩ từ nhân', 'Có Nguyệt Đức thì không phải người ác.'],
+      ['Liêm, Kiếp, Kình', 'Liêm Phá Mão Dậu mạc ngộ Kiếp Kình, tu phòng hình ngục', 'Suốt đời phải đề phòng tù tội.'],
+      ['Kình, Khoa, Hữu Bật', 'Phá Kình Mão Dậu nhi phùng Khoa Bật, khởi ngụy Hoàng Sào', 'Làm phản loạn.'],
+      ['Hình, Lộc', 'Phá cư Mộ cương quả chi nhân, phùng thời loạn thế ngộ Hình Lộc chấn động uy danh', 'Ở Tứ Mộ: đắc thế thời loạn, có Hình Lộc thì uy quyền lớn.'],
+      ['Liêm, Hỏa', 'Phá Liêm ngộ Hỏa, tử nghiệp vô nghi', 'Sinh nghề tử nghiệp.'],
+      ['Song Hao, Kình Linh', 'Phá Hao Dương Linh Quan Lộc vị, đáo xứ khất cầu', 'Phá hãm ở Quan với các sao này: có lúc trắng tay.'],
+      ['Hỏa', 'Phá Quân Hỏa Tinh bôn ba lao bác', 'Hãm: đời bôn ba mưu sinh.'],
+      ['Tang, Kỵ', 'Phá ngộ Kỵ Tang cư Nô bộc, đa chiêu oán nộ', 'Ở Nô: dễ bị người oán.'],
+      ['Sát, Song Hao, Mộc, Kỵ', 'Tật cung hạnh phùng Phá Sát, nhi ngộ Song Hao Mộc Kỵ sang độc ung thư', 'Ở Ách, hãm: mụn nhọt độc, bệnh u bướu.'],
+      ['Hỏa, Việt', 'Dần Thân Phá Hỏa Việt lâm ư Tân Đinh tuế, cơ xảo tài hành. Hạn lưu Mã Tuyệt sát tinh, tứ chi nan bảo', 'Tuổi Tân Đinh khéo tay chân. Hạn gặp Lưu Mã, Tuyệt, sát tinh thì tổn thương tay chân.'],
+      ['Liêm, Kình, Việt, Linh', 'Dần cung Phúc tọa, tối hiềm Phá Liêm Dương Việt Linh, lục bại dị sinh đức tổn tài suy', 'Cung Phúc ở Dần gặp các sao này: đức tổn, tài suy.'],
+      ['Hỏa Linh Kình Đà', 'Phá Quân ngộ Hỏa Linh Đà Nhẫn, lâm Tuất Thìn nết hẳn gian phi', 'Xấu nết, làm điều gian.']
+    ] },
+    { t: 'h', x: 'Liêm Trinh', i: 'star' },
+    { t: 'table', head: ['Đi cùng', 'Câu phú', 'Nghĩa'], rows: [
+      ['Cô Quả', 'Liêm tại Cấn Khôn cung, nữ mệnh trích lệ thương phu, nhược lai Cô Quả không môn tiềm ẩn, nam nhân bất đa truân tai ách ư lương thê', 'Ở Dần Thân: nữ dễ xa chồng, có Cô Quả thì đơn độc. Nam vợ hiền mà mất sớm.'],
+      ['Phá Quân', 'Liêm Trinh Phá Quân hiểm phòng vô hạn', 'Hãm: luôn phải đề phòng nguy hiểm.'],
+      ['Tả Hữu', 'Liêm tọa Thân cung phùng Phụ Bật, cách kiêm hóa cát phúc quang vinh', 'Thân có Liêm gặp Tả Hữu: tốt.'],
+      ['Thất Sát', 'Liêm Sát Sửu Mùi, Ất Kỷ âm nam khí hùng trí dũng, Tuần Triệt vô xâm, kiêm hữu Khoa Sinh hạn đáo danh tài tốc phát', 'Tuổi Ất Kỷ: dũng cảm, mưu trí. Hạn có Khoa, Tràng Sinh, không Tuần Triệt thì phát lớn.'],
+      ['Văn Khúc', 'Liêm phùng Văn quế cánh bôn ba', 'Phải bôn ba.'],
+      ['Tướng Quân', 'Trọng Do uy mãnh, Liêm Trinh nhập miếu hội Tướng Quân', 'Anh hùng, dám đương đầu.'],
+      ['Địa Kiếp', 'Vương Lương ải ngục, Liêm Trinh hãm Địa Kiếp ư Hỏa cung', 'Liêm hãm ở Tỵ gặp Kiếp: bị tù.'],
+      ['Hãm', 'Liêm Trinh Tỵ Hợi chớ bàn, chàng Tiêu thuở trước tân toan ngục trường', 'Liêm hãm ở Mệnh: dễ tù tội.'],
+      ['Thất Sát', 'Công danh đợi tuổi tác cao, giáp Liêm giáp Sát đoán nào có sai', 'Mệnh giáp Liêm, Sát: già mới có công danh.'],
+      ['Phá, Song Hao', 'Liêm Hao Tài bạch cùng ngồi, phá tan tổ nghiệp ra người lãng nhân', 'Liêm Phá ở Tài: phá tổ nghiệp, bỏ quê đi.'],
+      ['Tham Lang', 'Tham Liêm đồng độ đảo điên, trai thì phiêu lãng gái duyên dâm tàng', 'Hãm: nam phiêu bạt, nữ bị chê đa tình.']
+    ] },
+    { t: 'h', x: 'Tham Lang', i: 'sparkle' },
+    { t: 'table', head: ['Đi cùng', 'Câu phú', 'Nghĩa'], rows: [
+      ['Đứng một mình', 'Tham Lang độc cư đa hư thiểu thực', 'Không có Hỏa Linh Quyền Lộc: hay nói viển vông.'],
+      ['Nữ', 'Nữ mệnh Tham Lang đa tật đố', 'Hay ghen.'],
+      ['Hỏa Tinh', 'Tham Lang cư Mão Dậu ngộ Hỏa tắc công khanh', 'Tử Tham gặp Hỏa: làm việc lớn, có quyền. Tham khi ấy lấn cả Tử Vi.'],
+      ['Tràng Sinh', 'Tham Lang gia cát tọa Tràng Sinh, thọ như Bành Tổ', 'Có cát tinh: rất thọ.'],
+      ['Kỵ ở Thân', 'Tham Lang Thân cung vi hạ cách', 'Ở Thân có Hóa Kỵ: cách thấp.'],
+      ['Tỵ Hợi, sát tinh', 'Tham Lang Tỵ Hợi gia sát, bất vi đồ hộ diệc tao hình', 'Hãm: nếu không làm nghề mổ thịt thì dễ dính tù tội.'],
+      ['Quyền', 'Tham Lang Hợi Tý hạnh phùng Quyền vượng, biến hư thành thực, ư Giáp Kỷ tuế phú danh viên mãn', 'Hãm mà gặp Quyền thành kỳ cách, tuổi Giáp Kỷ đủ tài danh.'],
+      ['Hồng, Không, Kỵ, Kiếp', 'Tham cư Đoài Chấn, thoát tục vi tăng, Kiếp Kỵ lai xâm trần hoàn đa trái', 'Tử Tham ở Mão Dậu gặp Hồng Loan, Thiên Không: đi tu. Gặp Kỵ Kiếp thì tu không trọn.'],
+      ['Đào, Tuần Triệt', 'Tham Đào tại nhàn cung, nữ mệnh độc phụ chi nhân, ngộ Tuần Triệt thi tâm tình thư thái', 'Ở Thân Hợi Tý, nữ: tâm hiểm, dễ tư tình. Có Tuần Triệt thì đỡ hẳn.'],
+      ['Sát, Tang Hổ', 'Tham Sát Ngọ Dần kiêm ngộ Hổ Tang lôi, thú nan đề', 'Đề phòng sấm sét, thú cắn.'],
+      ['Kình Đà Không Kiếp giáp', 'Tham tọa thủy cung, giáp biên tứ sát bần khổ', 'Ở Tý Hợi bị giáp: nghèo khổ.'],
+      ['Kỵ, Riêu', 'Tham Kỵ trùng Riêu thủy tai nan miễn', 'Hãm: dễ tai nạn nước.'],
+      ['Vũ Khúc', 'Tham Vũ đồng thủ Thân, vô cát Mệnh phản bất tường', 'Mệnh xấu thì danh phận ngắn ngủi, dễ nguy.'],
+      ['Đào Hoa', 'Tý Ngọ Tham Đào Ất Kỷ nam, lập nghiệp do thê, kiêm năng sát diệu hành sự do thê', 'Tuổi Ất Kỷ nhờ vợ nên cơ nghiệp. Có sát tinh thì vợ nắm quyền.'],
+      ['Liêm, Văn Xương', 'Dần Thân nhi hội Tham Liêm, ngộ Văn Xương nhập lao', 'Dễ ở tù.'],
+      ['Đào, Linh, Riêu', 'Tham Đào Giải Ách nhi hội Linh Riêu, lãnh hoàn chi bệnh', 'Nam, ở cung Ách: tinh trùng yếu, hiếm con.'],
+      ['Bạch Hổ', 'Tham Lang Bạch Hổ trùng sinh, Thìn Tuất số ấy lánh mình sơn lâm', 'Tuổi Thìn Tuất tránh đi rừng, e thú cắn.'],
+      ['Vũ ở Quan', 'Quan cung Tham Vũ đồng lâm, đường mây thuở ấy hải lâm bôn trì', 'Ra làm việc lận đận.'],
+      ['Riêu ở Tài, Điền', 'Tham Riêu hãm địa cùng xâm, gia trung thất vận gian lâm trạch tài', 'Hay mất trộm, cơ nghiệp dễ sụp.'],
+      ['Tang Môn, Điếu Khách', 'Tham Vũ đóng đất Võng La, gặp loài Tang Điếu một nhà lại hung', 'Ở Thìn Tuất: đời nhiều hung hiểm.']
+    ] },
+    { t: 'note', tone: 'warn', title: 'Bệnh, tù, yểu', x: 'Đây là lời phú xưa, không phải kết luận. Lo về sức khỏe thì đi khám, lo về pháp luật thì giữ đúng luật.' }
+  ],
+  remember: ['Sáng thì uy dũng, hãm thì gian truân.', 'Hỏa làm Tham mạnh lên, làm Sát Phá hung thêm.', 'Hình ngục là lời nhắc giữ luật.', 'Tuần Triệt giải cho Tham Đào.']
+}
+
+export default lesson

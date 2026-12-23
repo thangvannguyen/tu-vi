@@ -1,0 +1,51 @@
+import type { Lesson } from '@/types/content'
+
+const lesson: Lesson = {
+  id: 'cung-xau-lam-gi',
+  title: 'Cung xấu thì làm gì để “chế”?', sub: 'Mười hai cung và Thân, mỗi cung một cách', i: 'heart', min: 8,
+  goals: ['Có việc làm cụ thể cho từng cung xấu.', 'Biết cung nào quan trọng ở tuổi nào.', 'Tránh được những quyết định dễ mất tiền, mất lòng.'],
+  blocks: [
+    { t: 'lead', x: 'Biết cung nào xấu mới là một nửa. Bài này trả lời nửa còn lại: **vậy thì làm gì?**' },
+    { t: 'fig', d: 'cungGrid', o: { text: ['Thêm phúc, sống biết đủ.', 'Đứng trên chân mình, cầu cho cha mẹ khỏe.', 'Làm việc thiện, giữ miệng.', 'Đừng theo nghề nhà đất, cẩn thận giấy tờ.', 'Xem nhẹ công danh, có thể làm tự do.', 'Chọn bạn, không hùn hạp.', 'Hoàn cảnh cho gì nhận nấy, thêm phúc.', 'Thêm phúc, để ý cơ thể, sống lành.', 'Không liều, chia nhiều giỏ, cho đi.', 'Gieo duyên, nuôi con cẩn thận hơn.', 'Bớt kỳ vọng, tìm hạnh phúc bên trong.', 'Tự lực, lo được thì rộng lòng lo.'] }, title: 'Nhìn nhanh 12 cung', wide: true },
+    { t: 'h', x: 'Mệnh và Thân', i: 'c_menh' },
+    { t: 'table', head: ['Giai đoạn', 'Mệnh', 'Thân'], rows: [['Trước 3x tuổi', '100%', '0%'], ['Sau 3x tuổi', '50%', '50%']], cap: 'x là số của Cục. Thổ Ngũ Cục thì mốc là 35 tuổi.' },
+    { t: 'p', x: 'Mệnh xấu thì tuổi trẻ khó có thành tựu. Thân đẹp thì về sau khá hơn. Cả hai cùng xấu thì cả đời trắc trở, lúc đó xem Phúc: Phúc đẹp thì không đến nỗi nào, Phúc cũng xấu thì đời này là để trả nghiệp. Buồn chán, trách người chỉ sinh thêm năng lượng xấu. **Buồn chút thôi, rồi thực tế lên.**' },
+    { t: 'steps', items: [{ t: 'Cải thiện Phúc', x: 'Bất thiện nhất định không làm. Thiện nhỏ cũng làm. Bớt lời để tránh khẩu nghiệp.' }, { t: 'Biết đủ', x: 'Chấp nhận, muốn ít. Hiểu vô thường để bớt tham sân si. Bỏ được một ít thì an lạc thêm một ít.' }] },
+    { t: 'h', x: 'Tài Bạch', i: 'c_tai' },
+    { t: 'p', x: 'Xấu là khó giàu, thiếu hụt, mất tiền.' },
+    { t: 'ul', items: ['Phúc chiếu Tài, nên **thêm phúc là giúp Tài**.', 'Điền đẹp thì đừng giữ tiền mặt, đưa vào nhà đất, sản nghiệp. Điền cũng xấu thì đừng mong nhiều.', 'Nhờ vợ chồng, con, cha mẹ giữ tiền nếu tin được, và cũng phải suy xét vì có rủi ro.', 'Tránh cho vay, chơi hụi, hùn hạp, nhất là khi Nô cũng xấu. Chia trứng ra nhiều giỏ, dư thì gửi ngân hàng.'] },
+    { t: 'note', tone: 'key', title: 'Tiền phải ra thì cho nó ra đẹp', x: 'Có Thiên Không hay Không Kiếp hãm hội về Tài là tiền phải hao. Hãy chủ động làm từ thiện, thiết thực, đúng người cần. Hao đúng số mà lại tích được đức.' },
+    { t: 'p', x: 'Có sao Hao chưa phải là phá sản, có khi chỉ là xài thoải mái, coi nhẹ đồng tiền.' },
+    { t: 'h', x: 'Điền Trạch', i: 'c_dien' },
+    { t: 'p', x: 'Xấu là không mát tay nhà đất, có nhà muộn hoặc không có.' },
+    { t: 'ul', items: ['Đừng theo nghề nhà đất.', 'Khó có nhà thì để vợ, chồng hoặc con đứng tên.', 'Mua nhà hết sức cẩn thận giấy tờ, phòng lừa đảo. Chú ý cháy nổ trong nhà.'] },
+    { t: 'h', x: 'Quan Lộc', i: 'c_quan' },
+    { t: 'p', x: 'Xấu là công danh không có hoặc nhiều nhọc nhằn. Xem công danh là phù du thì hết căng thẳng. Gặp thị phi, trở ngại thì kệ, cứ bước tới, mệt quá thì nghỉ. Có thể **tự làm chủ, làm nghề tự do**. Vì mong cầu nên mới khổ.' },
+    { t: 'h', x: 'Phúc Đức', i: 'c_phuc' },
+    { t: 'p', x: 'Xấu là ít phúc từ các đời trước, họ hàng không mạnh, không giúp nhau.' },
+    { t: 'ul', items: ['Thấy việc thiện là làm, không cần to tát. Giúp người trong nhà, và giúp cả người trước mắt, không phân biệt máu mủ.', '**Giữ miệng**: bớt chửi, chê, chỉ trích. Chưa rõ thì đừng nói, hoặc nói rõ là mình chưa rõ. Đừng hùa theo đám đông.', 'Cho đi thì không mất, nhưng cần **trí huệ**: cho đúng chỗ, để giúp chứ không hại người nhận.'] },
+    { t: 'h', x: 'Thiên Di', i: 'c_di' },
+    { t: 'p', x: 'Xấu thì thường sống ở quê, ít nổi tiếng, ít đi. Chưa hẳn là thiệt: phố lớn nhiều áp lực, có tuổi thì người ta lại muốn về với tự nhiên. Cho gì nhận nấy, thêm phúc là được.' },
+    { t: 'h', x: 'Tật Ách', i: 'c_tat' },
+    { t: 'p', x: 'Cung này quan trọng. Xấu là nhiều bệnh, tai nạn, nan y, nặng thì không thọ.' },
+    { t: 'steps', items: [{ t: 'Thêm phúc', x: 'Phúc dày thì họa có đến cũng nhẹ. Việc bất thiện không được làm.' }, { t: 'Để ý cơ thể', x: 'Có gì bất thường thì xử lý ngay. Ăn uống lành, tập thể dục.' }, { t: 'Đeo thạch anh tím', x: 'Tác giả tin là giúp thêm năng lượng, bớt xui rủi.' }] },
+    { t: 'note', tone: 'warn', title: 'Phân biệt rõ', x: 'Việc thứ ba là niềm tin và cũng là nghề của tác giả, chưa có bằng chứng khoa học. Có triệu chứng thì đi khám. Chế độ ăn hay vật đeo không thay được điều trị.' },
+    { t: 'h', x: 'Phu Thê', i: 'c_phoi' },
+    { t: 'p', x: 'Xấu là cưới muộn, trở ngại, lận đận, chia ly.' },
+    { t: 'kv', items: [['Chưa cưới', 'Đừng quá mong cầu. Cái gì đến sẽ đến, không đến cũng không gượng ép được.'], ['Đã cưới', 'Bớt kỳ vọng, vun đắp phần mình. Bạn đời thẳng tay phá thì đành. Không thể tiếp tục thì chia tay.'], ['Chung', 'Đứng trên chân mình, tìm hạnh phúc từ bên trong. Trân trọng cái đang có, buộc phải mất thì không tiếc nuối.']] },
+    { t: 'h', x: 'Phụ Mẫu', i: 'c_phumau' },
+    { t: 'p', x: 'Quan trọng nhất **khi còn nhỏ**, vì tuổi thơ là nền cho cả đời. Xấu thì nghèo, thiếu thốn, phải tự bươn chải, và lúc nhỏ gần như phải chịu. Lớn lên, tự lập rồi thì ảnh hưởng không còn nhiều: được hưởng gì từ cha mẹ, hay phải gánh nợ, gánh bệnh thay. Báo hiếu được bao nhiêu thì làm bấy nhiêu, thành tâm cầu cho cha mẹ khỏe, bình an.' },
+    { t: 'h', x: 'Tử Tức', i: 'c_tu' },
+    { t: 'p', x: 'Tùy mức xấu mà không có con, phải bỏ con, con mang bệnh nặng, muộn hoặc hiếm con.' },
+    { t: 'kv', items: [['Khó có con', 'Gieo duyên với người già, trẻ nhỏ. Tích đức, cầu nguyện, giữ lòng nhẹ nhàng, vì áp lực thì càng khó. Nên đi khám chuyên khoa song song.'], ['Con bệnh, khó nuôi', 'Nuôi cẩn thận hơn, tích đức cầu cho con. Tác giả còn cho con đeo thạch anh tím, cũng là niềm tin riêng.']] },
+    { t: 'p', x: 'Hỏi năm nào sinh con thì hợp, tác giả đều từ chối: con là trời cho, cứ tùy duyên.' },
+    { t: 'h', x: 'Huynh Đệ', i: 'c_bao' },
+    { t: 'p', x: 'Xấu là không có anh chị em, có mà như không, hoặc bị phiền. Tác giả xem cung này không mấy quan trọng. Phải lo cho họ hay không là quyền của mình. Đã vì tình cốt nhục mà lo thì rộng lòng mà lo, làm việc thiện không bao giờ lỗ.' },
+    { t: 'h', x: 'Nô Bộc', i: 'c_no' },
+    { t: 'p', x: 'Cung này gồm cấp trên, cấp dưới, cộng sự, người làm, bạn bè, cả anh em, vợ chồng, con cái.' },
+    { t: 'ul', items: ['Chọn bạn mà chơi, thà ít bạn còn hơn cả đống bè.', '**Không hùn hạp**, dễ thiệt thân, bị “đổ rác”, chèn ép.', 'Bớt thị phi. Ai làm xấu thì tự nhận quả, mình khỏi giận. Bình thản nhận rồi rút kinh nghiệm.'] }
+  ],
+  remember: ['Hai việc gốc: thêm phúc, biết đủ.', 'Tài xấu thì chia trứng nhiều giỏ, tự nguyện cho đi.', 'Nô xấu thì đừng hùn hạp.', 'Ách xấu thì tích phúc, để ý cơ thể, khám sớm.']
+}
+
+export default lesson
