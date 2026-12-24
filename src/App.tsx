@@ -8,6 +8,7 @@ import Glossary from '@/pages/Glossary'
 import Home from '@/pages/Home'
 import LessonPage from '@/pages/Lesson'
 import NotFound from '@/pages/NotFound'
+import ReadPage from '@/pages/Read'
 import StarPage from '@/pages/Star'
 import { ToolPage, ToolsPage } from '@/pages/Tools'
 
@@ -16,6 +17,9 @@ export default function App() {
   return (
     <HashRouter>
       <Routes>
+        {/* Đọc sách phủ kín màn hình nên nằm ngoài khung trang */}
+        <Route path="doc/:cid" element={<ReadPage />} />
+        <Route path="doc/:cid/:lid" element={<ReadPage />} />
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />
           <Route path="khoa-hoc" element={<Courses />} />

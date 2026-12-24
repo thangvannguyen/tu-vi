@@ -4,9 +4,9 @@ Trang web học và tìm hiểu Tử Vi Đẩu Số: lộ trình khóa học, s�
 
 Ba khóa, viết lại bằng lời mới và minh họa từ sách của tác giả Dương Tố Dung:
 
-- **Tử Vi cho người không chuyên** (nhập môn, 41 bài)
-- **Cẩm nang tự học xem Tử Vi – Quyển 1** (cơ bản, 53 bài)
-- **Cẩm nang tự học xem Tử Vi – Quyển 2** (nâng cao, 76 bài)
+- **Tử Vi Nhập Môn: Tự đọc lá số của mình** (`tvnkc`, 41 bài)
+- **Tử Vi Căn Bản: Hiểu sao và luận giải** (`cntv-q1`, 53 bài)
+- **Tử Vi Chuyên Sâu: An sao và luận từng cung** (`cntv-q2`, 76 bài)
 
 > ⚠️ Sách gốc ghi “Tài liệu lưu hành nội bộ”, và tác giả đề nghị không chia sẻ nội dung. Hãy xin phép tác giả trước khi đưa trang này lên mạng công khai.
 
@@ -61,9 +61,20 @@ pages/                Mỗi trang một file
 | `#/gioi-thieu` | Tử Vi là gì? |
 | `#/khoa-hoc` · `#/khoa-hoc/<khóa>` | Danh sách khóa học · trang một khóa |
 | `#/hoc/<khóa>/<bài>` | Bài học |
+| `#/doc/<khóa>` · `#/doc/<khóa>/<bài>` | Đọc sách, phủ kín cửa sổ trình duyệt: mở lại chỗ đang đọc · mở một bài |
 | `#/tra-cuu` · `#/tra-cuu/<sao>` | Từ điển sao |
 | `#/cong-cu` · `#/cong-cu/<id>` | Công cụ tính (16 công cụ) |
 | `#/thuat-ngu` | Thuật ngữ |
+
+## Chế độ đọc sách
+
+Mở bằng nút “Đọc như sách” ở trang khóa học, trang bài hoặc bìa sách. Màn hình rộng hiện hai trang, màn hình hẹp một trang. Trang đọc phủ kín cửa sổ trình duyệt; toàn màn hình chỉ bật khi bấm nút.
+
+- Lật trang: kéo hoặc bấm mép ngoài trang giấy, phím ← →, dấu cách, lăn chuột, vuốt, hoặc chạm mép trái/phải. `Home`/`End` tới đầu/cuối bài, `F` bật tắt toàn màn hình, `Esc` thoát.
+- Lật quá trang cuối thì bài được đánh dấu đã học và mở bài sau. Chỗ đang đọc của mỗi cuốn được nhớ riêng.
+- Nội dung dùng chung với bài học, không cần soạn riêng. Việc chia trang và thao tác lật nằm ở `components/book/BookPages.tsx`, tờ giấy đang lật (nếp gấp, bóng) ở `components/book/page-fold.ts`, kiểu chữ trang sách ở lớp `.book` trong `index.css`.
+- Điện thoại dàn riêng (lớp `.book-phone`): chữ nhỏ hơn một bậc, tên mục và lời giải liền dòng, hình lớn nhường chỗ cho chữ phía sau. Thanh công cụ tự ẩn, chạm giữa trang để gọi lại.
+- iPhone không cho trang web bật toàn màn hình thật; trang đọc vẫn phủ kín cửa sổ trình duyệt.
 
 ## Thêm nội dung
 
@@ -104,10 +115,10 @@ Các loại khối (`t`) và trường của chúng: xem `Block` trong `types/co
 
 ## Giao diện "Tía & Hòe"
 
-Bố cục lấy từ tờ lá số in: ô kẻ, đường mực, mảng màu phẳng, góc gần như vuông. Trang chủ chính là một lá số.
+Bố cục lấy từ tờ lá số in: ô kẻ, đường mực, mảng màu phẳng, góc gần như vuông. Đầu trang chủ là cảnh Khuê Văn Các dưới trời sao, vẽ bằng canvas (`home/NightSky.tsx`), mỗi mục bên dưới là một file trong `components/home`, bìa ba quyển vẽ ở `book/cover-art.tsx`.
 
 - **Màu** khai báo ở đầu `src/index.css`, bản tối trong `.dark`. Tía (`primary`, `panel`) là chủ đạo, vàng hoa hòe (`sun`) cho nút chính và mục đang chọn. `bad` chỉ dùng cho nghĩa xấu/sai, `jade` cho tốt/đúng. Chữ trên mảng màu ngũ hành dùng `on-color`.
-- **Chữ:** tiêu đề dùng Phudu (`font-heading`, tự hiện chữ hoa), nội dung dùng Be Vietnam Pro.
+- **Chữ:** tiêu đề dùng Phudu (`font-heading`, tự hiện chữ hoa), nội dung dùng Be Vietnam Pro, chế độ đọc sách dùng Literata (`font-book`).
 - **Phân tách** bằng đường kẻ (`border-rule` đậm, `border-b` nhạt) và khoảng trắng. Tránh thẻ bo góc, bóng đổ, chuyển màu, nhãn viên thuốc.
 - Chỉ dùng icon trong `components/icons`, không dùng emoji.
 - Vùng bấm trên điện thoại cao khoảng 44px. Trong bài học, thanh dưới đáy là mục lục và nút chuyển bài.

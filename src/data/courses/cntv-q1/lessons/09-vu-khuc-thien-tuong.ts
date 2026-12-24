@@ -44,7 +44,7 @@ const lesson: Lesson = {
     { t: 'note', tone: 'info', title: 'Phần tra cứu', x: 'Phần trên là tóm tắt để nhớ. Phần dưới ghi đủ tính chất, bệnh lý, các bộ sao và ý nghĩa ở từng cung như trong sách. Đọc qua một lần, sau này mở lại khi luận lá số. Những câu nặng là **sách ghi cho riêng ngôi sao**, phải xem cả Mệnh, Thân, Phúc và sao cứu giải rồi mới kết luận.' },
     { t: 'h', x: 'Vũ Khúc: tính chất đầy đủ', i: 'kim' },
     { t: 'saoNm', star: 'Vũ Khúc' },
-    { t: 'h3', x: 'Quyển 1 nói thêm: Vũ Khúc ở Phụ Mẫu và Nô Bộc' },
+    { t: 'h3', x: 'Quyển Căn Bản nói thêm: Vũ Khúc ở Phụ Mẫu và Nô Bộc' },
     { t: 'p', x: 'Ở Phụ Mẫu, Vũ Khúc thường mang ý xung khắc với cha mẹ. Miếu và có cát tinh thì cha mẹ phát tài. Làm con nuôi hoặc sống xa nhà thì tránh được phần khắc. Hãm gặp Kình Đà là xấu, sách ghi mất mẹ trước, cha sau. Bốn sát tinh Kình Đà Hỏa Linh hội về thì sinh mổ, sớm mất một người, hoặc cha mẹ chia ly, tái hôn.' },
     { t: 'table', head: ['Ở Phụ Mẫu', 'Bình thường', 'Gặp sát tinh'], rows: [['Vũ Phủ ở Tý, Ngọ', 'Không khắc', 'Khắc'], ['Vũ Tham ở Sửu, Mùi', 'Khắc nhẹ', 'Khắc nặng'], ['Vũ Tướng ở Dần, Thân', 'Khắc nhẹ, nhiều cát tinh thì không khắc', 'Khắc, một người mất sớm'], ['Vũ Sát ở Mão, Dậu', 'Sớm khắc, ít dịp chăm sóc cha mẹ', 'Khắc nặng, một người mất sớm'], ['Vũ Phá ở Tỵ, Hợi', 'Sớm khắc, ít tình cảm, ít dịp chăm sóc cha mẹ', 'Mẹ khó sinh, cha mẹ bất hòa hoặc con đối lập với cha mẹ']] },
     { t: 'p', x: 'Ở Nô Bộc, Vũ Khúc là sao cô độc nên người này giao du không rộng. Tốt xấu còn tùy độ sáng và các sao đi cùng.' },

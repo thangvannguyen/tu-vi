@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: 'Bước 1 đến 6: phần nền', sub: 'Kiểm tra lá số, âm dương, Cục, đất và hai vòng sao', i: 'steps', min: 12,
   goals: ['Biết kiểm tra lá số trước khi luận.', 'Xét được Cục, Mệnh và nơi Mệnh đóng.', 'Đọc được Mệnh qua vòng Thái Tuế và Tràng Sinh.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 luận một lá số qua **14 bước**. Sáu bước đầu là phần nền. Chưa cần thuộc ngay, cứ thực hành nhiều rồi sẽ quen.' },
+    { t: 'lead', x: 'Quyển Căn Bản luận một lá số qua **14 bước**. Sáu bước đầu là phần nền. Chưa cần thuộc ngay, cứ thực hành nhiều rồi sẽ quen.' },
     { t: 'h', x: 'Bước 1: Lá số có đúng không?', i: 'checkc' },
     { t: 'p', x: 'Giờ sinh sai thì mọi điều sau đó đều sai. Đừng luận ngay, hãy đối chiếu những việc **đã biết**.' },
     { t: 'table', head: ['Kiểm tra', 'Dấu hiệu'], rows: [['Tính cách', 'Sát Phá Tham phải thẳng, mạnh, nói một là một. Cơ Nguyệt Đồng Lương thì ngược lại, không cương quyết như vậy'], ['Cự Môn ở Mệnh hay chiếu Mệnh', 'Phải là người hay nói. Vượng thì nói đúng mà vẫn bị ghét, hãm thì ăn nói vô duyên'], ['Thân cư', 'Có đúng là người coi trọng mặt đó không'], ['Phụ Mẫu, Phối, Tử, Bào', 'Hỏi tốt xấu thực tế'], ['Nhật Nguyệt gặp Hóa Kỵ ở bất kỳ đâu', 'Có bệnh mắt, nhẹ là cận thị'], ['Thái Dương sáng ở Ách', 'Hay căng thẳng thần kinh'], ['Hung sát tinh tụ ở Ách', 'Có bệnh nặng'], ['Đại vận đã qua', 'Lên xuống có khớp thiên thời không']] },
@@ -48,7 +48,7 @@ const lesson: Lesson = {
     { t: 'table', head: ['Sao', 'Con người'], rows: [['Thái Tuế', 'Lòng đầy tự hào, coi mình có sứ mệnh với đời'], ['Quan Phù', 'Làm việc chính đáng, tính toán kỹ, thận trọng'], ['Bạch Hổ', 'Gắng sức làm việc chính đáng với bất cứ giá nào'], ['Thiếu Dương', 'Sáng suốt hơn người'], ['Tử Phù', 'Hơn người nhưng thường bị kẹt'], ['Phúc Đức', 'Phải có đức mới mong được như nguyện'], ['Tuế Phá', 'Bất mãn, hận lòng, muốn quật ngược'], ['Điếu Khách', 'Bất mãn, hay phân trần, dùng lời thuyết phục'], ['Tang Môn', 'Bất mãn mà vẫn nặng lo toan'], ['Trực Phù', 'Chịu nhiều thiệt thòi, không được trả công xứng đáng'], ['Thiếu Âm', 'Dễ lầm, cả tin thành khờ dại'], ['Long Đức', 'An ủi vì thua thiệt mà tu, bon chen cũng chẳng tới đâu']] },
     { t: 'h', x: 'Bước 6: Mệnh và vòng Tràng Sinh', i: 'seed' },
     { t: 'table', head: ['Mệnh ở tam hợp', 'Cách sống'], rows: [['Tràng Sinh, Đế Vượng, Mộ', 'Sống đàng hoàng ngay thẳng, chết được yên mồ mả'], ['Mộc Dục, Suy, Tuyệt', 'Ham sống, ăn xổi ở thì, sống vội rồi chẳng để lại gì'], ['Quan Đới, Bệnh, Thai', 'Lên cao rồi lại bệnh, trải mọi cảnh ngộ, đời như giấc mộng thịnh suy'], ['Lâm Quan, Tử, Dưỡng', 'Lên xuống vẫn giữ phong cách, uy tín, giấy rách giữ lấy lề']] },
-    { t: 'link', href: '#/hoc/tvnkc/ba-vong-sao', title: 'Đọc kỹ hơn về ba vòng sao', x: 'Bài trong khóa Tử Vi cho người không chuyên.', i: 'cycle' }
+    { t: 'link', href: '#/hoc/tvnkc/ba-vong-sao', title: 'Đọc kỹ hơn về ba vòng sao', x: 'Bài trong quyển Nhập Môn.', i: 'cycle' }
   ],
   remember: ['Khớp 6/10 trở lên mới xem tương lai.', 'Tốt nhất là Cục sinh Mệnh, xấu nhất là Cục khắc Mệnh.', 'Bại, Tuyệt địa cần chính tinh sinh bản mệnh.', 'Sáu bước đầu là bối cảnh, chưa phải kết luận.']
 }

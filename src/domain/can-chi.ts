@@ -28,3 +28,16 @@ export function yearInfo(year: number) {
   const [napAm, hanh, napAmMeaning] = NAP_AM[Math.floor(n / 2)]
   return { year, can, chi, canName: CAN[can], chiName: CHI[chi], name: `${CAN[can]} ${CHI[chi]}`, duong: isDuong(chi), napAm, hanh, napAmMeaning }
 }
+
+/* Mùng 1 Tết từ 1920 đến 2100: mỗi ký tự (hệ 36) là số ngày sau 20/1 dương lịch của một năm.
+   Tính theo điểm sóc và trung khí, múi giờ +8 tới 1967, +7 từ 1968 (năm miền Bắc đổi lịch) */
+const TET_FROM = 1920
+const TET = 'vj8rg4od3lash6pf4mbuj7qg5od2l9sh7pe4nbtj8qg5od1k9rh7qe3mbti8rg5od1k9sh7qf3lbui8rg4nc2k9si6pe3lbuj8rg5nc2l9sh6od3mbuj8qf4nc2lash6pd3mctj8qf4nd1k9sg6pe3mbui7qg4nd2k9sh6pe4lati7qg5nc1k'
+export function tetOf(year: number) {
+  const d = new Date(Date.UTC(year, 0, 20 + parseInt(TET[year - TET_FROM], 36)))
+  return { day: d.getUTCDate(), month: d.getUTCMonth() + 1 }
+}
+export const THIS_YEAR = new Date().getFullYear()
+const LAST = Math.min(THIS_YEAR + 20, TET_FROM + TET.length - 1)
+/** Các năm dương lịch để chọn: tới 20 năm sau năm hiện tại, mới nhất ở trên */
+export const BIRTH_YEARS = Array.from({ length: LAST - TET_FROM + 1 }, (_, i) => LAST - i)

@@ -39,8 +39,8 @@ const lesson: Lesson = {
 
     { t: 'ul', items: ['Đủ cặp mới phá mạnh, lẻ thì nhẹ hơn nhiều.', '**Sáng** thì ít phá, có khi còn giúp phát trong lúc sóng gió, thời loạn. Nhưng lên càng cao thì ngã càng đau.', '**Hãm** thì đáng sợ. Tuần, Triệt làm bớt phá.', 'Phá Quân quản được cả Không Kiếp lẫn Kình Đà. Thất Sát chỉ quản Kình Đà, Tham Lang chỉ quản Hỏa Linh.'] },
     { t: 'h', x: 'Dùng câu phú thế nào?', i: 'quote' },
-    { t: 'p', x: '[[Câu phú]] là kinh nghiệm cổ nén vào vài chữ, thường **thiếu điều kiện**. Qua ngàn năm, lời chú đi kèm cũng thất lạc. Sau hơn 10 năm thực hành, tác giả thấy **không phải câu nào cũng đúng**, nên Quyển 1 không dùng câu phú. Người mới hãy dựa vào nguyên tắc chung và bản chất của sao.' },
-    { t: 'link', href: '#/hoc/cntv-q2/doc-cau-phu', title: 'Khi đã vững, đọc câu phú ở Quyển 2', x: 'Cách đọc và khoảng 250 câu xếp theo sao.', i: 'quote' },
+    { t: 'p', x: '[[Câu phú]] là kinh nghiệm cổ nén vào vài chữ, thường **thiếu điều kiện**. Qua ngàn năm, lời chú đi kèm cũng thất lạc. Sau hơn 10 năm thực hành, tác giả thấy **không phải câu nào cũng đúng**, nên quyển Căn Bản không dùng câu phú. Người mới hãy dựa vào nguyên tắc chung và bản chất của sao.' },
+    { t: 'link', href: '#/hoc/cntv-q2/doc-cau-phu', title: 'Khi đã vững, đọc câu phú ở quyển Chuyên Sâu', x: 'Cách đọc và khoảng 250 câu xếp theo sao.', i: 'quote' },
     { t: 'example', title: 'Một câu ngắn, ba điều phải hỏi thêm', items: ['Sao trong câu đang sáng hay hãm?', 'Có đủ các sao còn lại của bộ không?', 'Có Tuần, Triệt, Không Kiếp hay sao giải nào làm đổi kết quả không?'] },
     { t: 'note', tone: 'warn', x: 'Nếu câu phú trái với phần chính tinh bạn vừa xem kỹ, hãy tin phần chính tinh.' }
   ],

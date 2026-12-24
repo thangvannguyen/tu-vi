@@ -28,7 +28,7 @@ const lesson: Lesson = {
     { t: 'h', x: 'Nhất mệnh, nhì vận, tam phong thủy, tứ tích âm đức, ngũ độc thư', i: 'layers' },
     { t: 'table', head: ['Thứ', 'Là gì', 'Mình làm được gì'], rows: [['1. Mệnh', 'Số lúc sinh, bao trùm nhất', 'Chỉ có thể biết'], ['2. Vận', 'Đại vận 10 năm, tiểu vận 1 năm', 'Nương theo'], ['3. Phong thủy', 'Năng lượng quanh mình và của chính mình', 'Làm được nhiều'], ['4. Tích âm đức', 'Gieo nhân lành', '**Làm được, và quan trọng hơn phong thủy**'], ['5. Đọc sách', 'Tri thức, kỹ năng, bản lĩnh', 'Làm được hoàn toàn']] },
     { t: 'h', x: 'Mẹo và mê tín', i: 'alert' },
-    { t: 'p', x: 'Có những **mẹo** hỗ trợ. Cung Điền của mình xấu thì xem cung Điền của vợ chồng, con cái, ai đẹp thì để người ấy đứng ra lo việc mua, xây nhà. Cách cải thiện từng cung có ở [Quyển 1](#/khoa-hoc/cntv-q1).' },
+    { t: 'p', x: 'Có những **mẹo** hỗ trợ. Cung Điền của mình xấu thì xem cung Điền của vợ chồng, con cái, ai đẹp thì để người ấy đứng ra lo việc mua, xây nhà. Cách cải thiện từng cung có ở [quyển Căn Bản](#/khoa-hoc/cntv-q1).' },
     { t: 'note', tone: 'warn', title: 'Mấy chục triệu để di cung hoán số?', x: 'Lễ giải hạn, cắt duyên âm, kích sao tài lộc, kích đào hoa chỉ là mất tiền vào túi thầy. Thần Phật cũng không can thiệp vào nhân quả của ai, trừ khi người ấy còn phúc. Đem số tiền đó giúp người nghèo khổ bệnh tật thì mới thật có thêm phúc.' },
     { t: 'note', tone: 'info', x: 'Tác giả làm nghề đá phong thủy nên có khuyên đeo thạch anh tím để thêm năng lượng tốt. Đây là niềm tin và trải nghiệm riêng, không phải điều được kiểm chứng, và không thay thuốc men.' }
   ],

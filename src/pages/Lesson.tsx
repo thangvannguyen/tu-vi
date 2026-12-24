@@ -2,58 +2,22 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { toast } from 'sonner'
+import { BookLink } from '@/components/book/BookLink'
 import { Blocks } from '@/components/content/Blocks'
+import { LessonNav } from '@/components/content/LessonNav'
 import { Md } from '@/components/content/Md'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { setLast, setLesson, useProgress, useStored, setItem } from '@/lib/store'
-import { COURSE_PARTS } from '@/data/courses'
 import { courseStats, findCourse, flatLessons, type FlatLesson } from '@/lib/courses'
 import { tocOf } from '@/lib/lesson-blocks'
 import { useTitle } from '@/lib/use-title'
 import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
 
-const FS = ['text-[0.98rem]', 'text-[1.0625rem]', 'text-[1.15rem]', 'text-[1.25rem]']
-
-/* Danh sách bài theo phần — dùng cho cột trái (máy tính) và ngăn trượt (điện thoại) */
-function LessonNav({ cid, lid, onPick }: { cid: string; lid: string; onPick?: () => void }) {
-  const prog = useProgress(), pr = prog[cid] || {}, all = flatLessons(cid)
-  const [open, setOpen] = useState<Record<string, boolean>>(() => ({ [all.find((l) => l.id === lid)?.part.id || '']: true }))
-  return (
-    <nav aria-label="Bài trong khóa" className="divide-y">
-      {COURSE_PARTS[cid].map((p) => {
-        const isOpen = open[p.id]
-        return (
-          <div key={p.id}>
-            <button type="button" onClick={() => setOpen((o) => ({ ...o, [p.id]: !o[p.id] }))} aria-expanded={!!isOpen} className="flex min-h-11 w-full items-start gap-2 px-2 py-2.5 text-left hover:bg-sun-soft">
-              <Icon name="down" className={cn('mt-0.5 size-4 text-muted-foreground transition-transform', !isOpen && '-rotate-90')} />
-              <span className="min-w-0"><span className="block text-xs text-muted-foreground">{p.no}</span><span className="block text-sm font-bold">{p.title}</span></span>
-            </button>
-            {isOpen && (
-              <div className="mb-3">
-                {p.lessons.map((l) => {
-                  const n = all.findIndex((x) => x.id === l.id) + 1, on = l.id === lid, done = pr[l.id]?.done
-                  return (
-                    <Link key={l.id} to={`/hoc/${cid}/${l.id}`} onClick={onPick} aria-current={on ? 'page' : undefined}
-                      className={cn('flex gap-2.5 px-2 py-2 text-sm leading-snug transition-colors', on ? 'bg-sun font-bold text-sun-foreground' : 'text-muted-foreground hover:bg-sun-soft hover:text-foreground')}>
-                      <span className={cn('mt-px w-5 shrink-0 text-right text-xs tabular-nums')}>{done ? <Icon name="check" className={cn('size-4', !on && 'text-jade')} /> : n}</span>
-                      <span>{l.title}</span>
-                    </Link>
-                  )
-                })}
-                {p.locked && <p className="flex items-center gap-2 px-2 py-2 text-sm text-muted-foreground"><Icon name="lock" className="size-3.5" />Sắp cập nhật</p>}
-                {p.link && <Link to={p.link.href.slice(1)} onClick={onPick} className="flex items-center gap-2 px-2 py-2 pl-9 text-sm text-primary hover:bg-sun-soft"><Icon name={p.link.i} className="size-4" />{p.link.t}</Link>}
-              </div>
-            )}
-          </div>
-        )
-      })}
-    </nav>
-  )
-}
+const FS = ['text-[0.875rem] lg:text-[0.9375rem]', 'text-[0.9375rem] lg:text-[1rem]', 'text-[1.0625rem] lg:text-[1.125rem]', 'text-[1.1875rem] lg:text-[1.25rem]']
 
 function PrevNext({ prev, next, cid }: { prev?: FlatLesson; next?: FlatLesson; cid: string }) {
   return (
@@ -117,20 +81,21 @@ export default function LessonPage() {
           <header className="border-b border-rule pb-8">
             <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
               <p>{L.part.no}, bài {L.n} trên {all.length}, {L.min} phút đọc</p>
-              <div className="flex shrink-0">
+              <div className="flex shrink-0 items-center">
+                <Button variant="outline" asChild><BookLink cid={cid} lid={lid} aria-label="Đọc như sách"><Icon name="course" /><span className="hidden sm:inline">Đọc như sách</span></BookLink></Button>
                 <Button variant="ghost" size="icon" aria-label="Chữ nhỏ hơn" disabled={fs <= 0} onClick={() => setItem('fs', Math.max(0, fs - 1))}><span className="text-sm font-semibold">A−</span></Button>
                 <Button variant="ghost" size="icon" aria-label="Chữ lớn hơn" disabled={fs >= 3} onClick={() => setItem('fs', Math.min(3, fs + 1))}><span className="text-lg font-semibold">A+</span></Button>
               </div>
             </div>
-            <h1 className="mt-4 text-[2.75rem] leading-[1.08] font-bold text-balance text-primary sm:text-6xl">{L.title}</h1>
-            {L.sub && <p className="mt-3 text-lg text-muted-foreground sm:text-xl">{L.sub}</p>}
+            <h1 className="mt-4 text-4xl leading-[1.1] font-bold text-balance text-primary sm:text-5xl">{L.title}</h1>
+            {L.sub && <p className="mt-3 text-lg text-muted-foreground">{L.sub}</p>}
           </header>
 
           {L.goals && (
             <div className="border-b border-rule py-6">
               <p className="font-bold">Học xong bài này, bạn sẽ</p>
               <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                {L.goals.map((g, i) => <li key={i} className="flex gap-3 text-[0.95rem] leading-relaxed"><Icon name="check" className="mt-0.5 size-4.5 text-primary" /><span><Md x={g} /></span></li>)}
+                {L.goals.map((g, i) => <li key={i} className="flex gap-3 leading-relaxed"><Icon name="check" className="mt-0.5 size-4.5 text-primary" /><span><Md x={g} /></span></li>)}
               </ul>
             </div>
           )}

@@ -23,13 +23,13 @@ const lesson: Lesson = {
     { t: 'ul', items: [
       'Người không có thời gian học sâu nhưng muốn biết số mình và người thân ở mức nào, vận từng 10 năm, từng năm thuận hay không, cùng chuyện tính cách, con cái, hôn nhân, nghề nghiệp, giàu nghèo.',
       'Người đã tốn tiền đi xem mà mỗi nơi nói một khác, hoặc bị chê số xấu rồi đòi cúng bái. Khóa học làm “người thầy” nói phần cốt lõi, không hù, không lừa.',
-      'Người đã đọc Cẩm nang tự học Quyển 1 mà chưa hiểu nhiều. Học khóa này trước để có khuôn rồi quay lại sẽ dễ hơn.',
+      'Người đã đọc quyển Căn Bản mà chưa hiểu nhiều. Học khóa này trước để có khuôn rồi quay lại sẽ dễ hơn.',
       'Tất cả mọi người, với riêng phần cải số và cách nhận ra chiêu lừa.'
     ] },
     { t: 'h', x: 'Học xong bạn được gì, và không được gì?', i: 'scale' },
     { t: 'compare', cols: [
       { t: 'Bạn sẽ có', i: 'checkc', tone: 'jade', items: ['Khung sườn của lá số, quy ra **điểm**: 12 cung tốt xấu đến đâu, từng đại vận 10 năm, từng năm, từng tháng.', 'Công thức gọn, tra cứu dễ, đỡ tiền đi xem mỗi năm.', 'Hiểu vợ chồng, con cái, bạn bè, cộng sự để cư xử hợp, chọn người hợp.', 'Bớt hoang mang vì đã biết; nhận ra chiêu lừa.', 'Cách đúng đắn để sống tốt hơn.'] },
-      { t: 'Bạn phải chấp nhận', i: 'info', tone: 'gold', items: ['Chọn đơn giản thì hy sinh **chi tiết**. Khóa này là “mì ăn liền”: đủ dùng nhưng không sâu.', 'Không cần chi tiết hơn cũng được, vì chi tiết còn đổi theo phúc đức, hành động, lựa chọn, nỗ lực và thái độ của bạn.', 'Mê rồi, muốn sâu hơn thì học tiếp hai khóa Cẩm nang.'] }
+      { t: 'Bạn phải chấp nhận', i: 'info', tone: 'gold', items: ['Chọn đơn giản thì hy sinh **chi tiết**. Khóa này là “mì ăn liền”: đủ dùng nhưng không sâu.', 'Không cần chi tiết hơn cũng được, vì chi tiết còn đổi theo phúc đức, hành động, lựa chọn, nỗ lực và thái độ của bạn.', 'Mê rồi, muốn sâu hơn thì học tiếp quyển Căn Bản, rồi quyển Chuyên Sâu.'] }
     ] },
     { t: 'h', x: 'Các phần của khóa', i: 'layers' },
     { t: 'fig', d: 'bars', o: { max: 60, rows: [['Phần III: xem nhanh lá số', 60, 'red', '60%'], ['Phần VI: cải số toàn diện', 25, 'jade', '25%'], ['Kiến thức chung cần biết', 15, 'gold', '15%']] }, title: 'Trọng tâm của khóa học', cap: 'Phần III là cốt lõi: đọc chậm và làm theo. Phần IV (tính chất sao) dùng để tra cứu, không cần học thuộc hết.' },

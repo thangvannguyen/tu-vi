@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: 'Đại hạn gặp Mệnh', sub: 'Bộ sao của vận có hợp với bộ sao của mình?', i: 'timeline', min: 13,
   goals: ['Tra được Mệnh gặp vận theo nhóm sao.', 'Hiểu hạn Trúc La.', 'Kể mười năm thành một câu chuyện.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 cho bạn cách chấm [[Thiên Thời]], [[Địa Lợi]], [[Nhân Hòa]]. Bài này đào sâu phần **Nhân hòa**: cùng một đại hạn, người này lên mà người kia mệt.' },
+    { t: 'lead', x: 'Quyển Căn Bản cho bạn cách chấm [[Thiên Thời]], [[Địa Lợi]], [[Nhân Hòa]]. Bài này đào sâu phần **Nhân hòa**: cùng một đại hạn, người này lên mà người kia mệt.' },
     { t: 'link', href: '#/hoc/cntv-q1/dai-han', title: 'Ôn cách chấm đại hạn', x: 'Trọng số 60 – 30 – 10.', i: 'calc' },
     { t: 'h', x: 'Bảng Mệnh gặp hạn', i: 'grid' },
     { t: 'p', x: 'Gọi **nhóm hiền** là Tử Phủ, Cự Nhật, Cơ Nguyệt Đồng Lương. **Nhóm mạnh** là Sát Phá Tham và sát tinh.' },

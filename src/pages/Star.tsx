@@ -41,9 +41,9 @@ export default function StarPage() {
   return (
     <>
       <header className="text-on-color" style={{ background: s.hanh ? hanhColor(s.hanh) : 'var(--binh)' }}>
-        <Container className="pt-6 pb-10 sm:pb-14">
+        <Container className="pt-4 pb-8 sm:pb-10">
           <Link to="/tra-cuu" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:underline"><Icon name="left" />Từ điển sao</Link>
-          <h1 className="mt-6 text-6xl leading-[1.05] font-bold sm:text-8xl">{s.name}</h1>
+          <h1 className="mt-3 text-5xl leading-[1.05] font-bold sm:text-7xl">{s.name}</h1>
           <p className="mt-3 text-lg">{chinh ? chinh.role : s.group}</p>
         </Container>
       </header>
@@ -82,7 +82,7 @@ export default function StarPage() {
             <>
               <h2 className="mt-14 text-3xl font-semibold text-primary">Tính chất đầy đủ</h2>
               <p className="mt-1 border-b border-rule pb-4 text-sm leading-relaxed text-muted-foreground">
-                Theo “Tử Vi cho người không chuyên”, từ trang {nm.page}.{pair} Khi xem hạn, sao trong cung chỉ là phần Nhân Hòa, khoảng 30%; Thiên Thời chiếm 60%, Địa Lợi 10%.
+                Theo sách “Tử Vi cho người không chuyên”, từ trang {nm.page}.{pair} Khi xem hạn, sao trong cung chỉ là phần Nhân Hòa, khoảng 30%; Thiên Thời chiếm 60%, Địa Lợi 10%.
               </p>
               <SaoNhapMonView key={sid} sao={nm} />
             </>
@@ -90,7 +90,7 @@ export default function StarPage() {
           {CUNG_IDS.some((c) => saoTai(s.name, c).length) && (
             <>
               <h2 className="mt-14 text-3xl font-semibold text-primary">Vị trí tốt xấu ở từng cung</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Theo Cẩm nang Quyển 2, chi tiết hơn về vị trí. Chạm vào một dòng để thấy vị trí trên lá số.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Theo sách “Cẩm nang tự học xem Tử Vi”, Quyển 2, chi tiết hơn về vị trí. Chạm vào một dòng để thấy vị trí trên lá số.</p>
               <div className="mt-5"><Figure key={sid} name="saoOCung" options={{ star: sid, fixed: true }} /></div>
             </>
           )}

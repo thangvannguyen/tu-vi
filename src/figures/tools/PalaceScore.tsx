@@ -18,7 +18,7 @@ const newRow = (star: string, bright: ScoreRow['bright'], weight: number): Row =
 /* Ví dụ trong sách */
 const example = () => [newRow('thien-phu', 'D', 1), newRow('tu-vi', 'M', 0.8), newRow('that-sat', 'V', 0.8), newRow('thien-tuong', 'H', 0.6)]
 
-const GRID = 'grid grid-cols-2 items-center gap-2 @xl:grid-cols-[1.4fr_1fr_1.3fr_4.75rem_2.5rem]'
+const GRID = 'grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-center gap-2 @xl:grid-cols-[1.4fr_1fr_1.3fr_4.75rem_2.5rem]'
 
 /** Chấm điểm một cung theo chính tinh trong tam phương tứ chính */
 export function PalaceScore() {

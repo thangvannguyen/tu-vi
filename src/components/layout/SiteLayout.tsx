@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Brand } from '@/components/brand/Seal'
 import { Icon, type IconName } from '@/components/icons'
 import { Toaster } from '@/components/ui/sonner'
+import { exitFullscreen } from '@/lib/book'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { SearchDialog } from './SearchDialog'
@@ -34,6 +35,8 @@ export function SiteLayout() {
   const inLesson = pathname.startsWith('/hoc/')
   const { theme, toggle } = useTheme()
 
+  // Rời chế độ đọc sách (kể cả bằng nút quay lại của trình duyệt): trả lại cửa sổ bình thường
+  useEffect(exitFullscreen, [])
   // Về đầu trang khi đổi trang
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 

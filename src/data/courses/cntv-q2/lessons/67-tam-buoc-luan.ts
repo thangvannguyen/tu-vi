@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: 'Tám bước luận một lá số', sub: 'Quy trình đầy đủ gói trong một trang', i: 'steps', min: 12,
   goals: ['Đi đúng thứ tự mà không bỏ sót.', 'Biết bước nào nặng, bước nào lướt.', 'Có bảng kiểm để mang theo.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 chia 14 bước nhỏ. Quyển 2 gom lại thành 8 bước. Nội dung như nhau, cách này gọn hơn khi đã quen.' },
+    { t: 'lead', x: 'Quyển Căn Bản chia 14 bước nhỏ. Quyển Chuyên Sâu gom lại thành 8 bước. Nội dung như nhau, cách này gọn hơn khi đã quen.' },
     { t: 'steps', items: [
       { t: 'Âm dương, Cục và Mệnh', x: 'Thuận hay nghịch lý. Cục sinh, hòa hay khắc Mệnh. Lướt nhanh.' },
       { t: 'Vị trí cung Mệnh', x: 'Sinh, Vượng, Bại, Tuyệt địa. Tứ Sinh, Tứ Chính hay Tứ Mộ.' },

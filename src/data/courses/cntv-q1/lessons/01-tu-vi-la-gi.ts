@@ -21,7 +21,7 @@ const lesson: Lesson = {
     { t: 'quote', x: 'Tận nhân lực, tri thiên mạng: ta cứ làm hết sức, còn lại để Trời định và thản nhiên đón nhận.' },
     { t: 'h', x: 'Học khóa này thế nào?', i: 'course' },
     { t: 'steps', items: [{ t: 'Đọc lần lượt', x: 'Phần I bắt buộc phải hiểu và nhớ. Đây là nền cho mọi phần sau.' }, { t: 'Nhớ ý chính, tra chi tiết', x: 'Tính chất các sao thì nhớ phần tóm tắt, còn bảng đầy đủ để tra. Chính tác giả sau hơn 10 năm vẫn phải mở sách với các sao nhỏ.' }, { t: 'Đọc đi đọc lại phần cách cục', x: 'Lâu lâu đọc lại một lần rồi sẽ nhớ.' }, { t: 'Tập với lá số thật', x: 'Đọc các lá số mẫu, rồi luận lá số của chính mình theo đúng các bước.' }] },
-    { t: 'note', tone: 'info', title: 'Khóa này chưa bàn', x: 'Lá số trẻ nhỏ: dưới 1x tuổi (x là số của Cục, từ 2 đến 6) phải xem cách khác. Cách tự an sao và phân tích câu phú nằm ở Quyển 2.' },
+    { t: 'note', tone: 'info', title: 'Khóa này chưa bàn', x: 'Lá số trẻ nhỏ: dưới 1x tuổi (x là số của Cục, từ 2 đến 6) phải xem cách khác. Cách tự an sao và phân tích câu phú nằm ở quyển Chuyên Sâu.' },
     { t: 'note', tone: 'tip', title: 'Có cần tự an sao không?', x: 'Mới học thì chưa. Cứ dùng công cụ lập lá số. Muốn đi sâu thì nên học, vì hiểu cách an sao sẽ hiểu sao hơn, và nhận ra khi phần mềm an theo phái khác. Nên dùng quen một nơi để dễ nhìn.' },
     { t: 'link', href: '#/cong-cu/an-sao', title: 'Lập lá số của bạn', x: 'Nhập ngày giờ sinh, chọn năm xem để có sao lưu.', i: 'stars' }
   ],

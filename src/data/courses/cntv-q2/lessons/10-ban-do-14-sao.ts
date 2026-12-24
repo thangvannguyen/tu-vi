@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: '14 chính tinh: bốn bộ, hai nhóm, hai chòm', sub: 'Sao nào đi với sao nào, mạnh lúc nào', i: 'crown', min: 14,
   goals: ['Xếp đúng 14 sao vào bốn bộ và hai nhóm âm dương.', 'Biết Nam đẩu, Bắc đẩu mạnh ở nửa nào của hạn.', 'Tra được ngũ hành và nét chính của từng sao.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 đã giới thiệu 111 sao: 14 chính tinh và 97 phụ tinh. Quyển 2 nói tiếp hai điều còn thiếu: **các sao tác động lên nhau ra sao** và **mỗi sao nặng bao nhiêu**. Nhiều người cứ lo vì một phụ tinh xấu mà quên nhìn chính tinh, trung tinh đang đẹp.' },
+    { t: 'lead', x: 'Quyển Căn Bản đã giới thiệu 111 sao: 14 chính tinh và 97 phụ tinh. Quyển Chuyên Sâu nói tiếp hai điều còn thiếu: **các sao tác động lên nhau ra sao** và **mỗi sao nặng bao nhiêu**. Nhiều người cứ lo vì một phụ tinh xấu mà quên nhìn chính tinh, trung tinh đang đẹp.' },
     { t: 'h', x: 'Bốn bộ sao là tứ tượng', i: 'yinyang' },
     { t: 'p', x: 'Tử Vi đi từ Dịch lý: thái cực sinh lưỡng nghi là Âm và Dương, lưỡng nghi sinh tứ tượng. Bốn tượng ấy là bốn bộ chính tinh.' },
     { t: 'fig', d: 'bars', o: { rows: [['Sát Phá Liêm Tham', 100, 'red', '100% dương'], ['Tử Phủ Vũ Tướng', 60, 'gold', '60% dương'], ['Cự Nhật', 40, 'jade', '40% dương'], ['Cơ Nguyệt Đồng Lương', 3, 'blue', '0% dương']], max: 100 }, title: 'Phần dương trong mỗi bộ' },

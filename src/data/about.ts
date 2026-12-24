@@ -19,10 +19,10 @@ export const ABOUT: Block[] = [
   ] },
   { t: 'h', x: 'Học trên Tử Vi Học Đường thế nào?', i: 'cap' },
   { t: 'steps', items: [
-    { t: 'Bắt đầu với khóa Nhập môn', x: 'Khóa “Tử Vi cho người không chuyên” đi từ khái niệm vận mệnh đến cách đọc và chấm điểm lá số.' },
+    { t: 'Bắt đầu với quyển Nhập Môn', x: 'Quyển “Tử Vi Nhập Môn” đi từ khái niệm vận mệnh đến cách đọc và chấm điểm lá số.' },
     { t: 'Bấm thử mọi sơ đồ', x: 'Các hình minh họa đều tương tác được: chọn hành, chọn cung, kéo thanh trượt… để tự khám phá.' },
     { t: 'Dùng công cụ và từ điển sao', x: 'Thực hành tra Can Chi, đổi giờ sinh, chấm điểm cung và đại vận; tra nhanh ý nghĩa từng sao.' },
     { t: 'Theo dõi tiến độ', x: 'Học xong bài nào thì đánh dấu bài đó. Tiến độ được lưu ngay trên trình duyệt của bạn.' }
   ] },
-  { t: 'link', href: '#/khoa-hoc/tvnkc', i: 'play', title: 'Vào khóa “Tử Vi cho người không chuyên”', x: 'Bắt đầu từ bài 1: khóa này dành cho ai và nên học thế nào.' }
+  { t: 'link', href: '#/khoa-hoc/tvnkc', i: 'play', title: 'Vào quyển “Tử Vi Nhập Môn”', x: 'Bắt đầu từ bài 1: khóa này dành cho ai và nên học thế nào.' }
 ]

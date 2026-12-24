@@ -15,7 +15,7 @@ export function ToolsPage() {
       <Container className="pb-20">
         {TOOL_GROUPS.map(([g, label]) => (
           <section key={g} className="grid gap-x-12 gap-y-2 border-b border-rule py-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
-            <h2 className="text-3xl font-semibold text-primary">{label}</h2>
+            <h2 className="text-2xl font-semibold text-primary">{label}</h2>
             <ul className="grid gap-x-10 md:grid-cols-2">
               {TOOLS.filter((t) => t.group === g).map((t) => (
                 <li key={t.id} className="border-b">
@@ -43,7 +43,7 @@ export function ToolPage() {
     <Container className="grid gap-x-12 gap-y-16 pb-20 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="min-w-0">
         <header className="border-b border-rule pt-8 pb-6 sm:pt-12">
-          <h1 className="text-4xl leading-[1.08] font-bold text-balance text-primary sm:text-6xl">{t.title}</h1>
+          <h1 className="text-4xl leading-[1.1] font-bold text-balance text-primary sm:text-5xl">{t.title}</h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{t.desc}</p>
         </header>
         <div className="pt-6"><Figure key={t.id} name={t.fig} /></div>

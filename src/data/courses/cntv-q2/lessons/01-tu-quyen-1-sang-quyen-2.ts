@@ -2,11 +2,11 @@ import type { Lesson } from '@/types/content'
 
 const lesson: Lesson = {
   id: 'tu-quyen-1-sang-quyen-2',
-  title: 'Từ Quyển 1 sang Quyển 2', sub: 'Sách này thêm gì, nên đọc thế nào, tin đến đâu', i: 'compass', min: 14,
-  goals: ['Biết Quyển 2 bổ sung những phần nào.', 'Biết cách đọc sách ba lượt.', 'Hiểu Tử Vi định tính, và chỉ nói được một nửa cuộc đời.'],
+  title: 'Từ Căn Bản sang Chuyên Sâu', sub: 'Sách này thêm gì, nên đọc thế nào, tin đến đâu', i: 'compass', min: 14,
+  goals: ['Biết quyển Chuyên Sâu bổ sung những phần nào.', 'Biết cách đọc sách ba lượt.', 'Hiểu Tử Vi định tính, và chỉ nói được một nửa cuộc đời.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 cố ý bỏ bớt để người mới khỏi rối. Quyển 2 bù lại những phần đã bỏ. Tác giả ví: đọc kỹ Quyển 1 như xong **trung học**, học xong Quyển 2 như xong **đại học**. Muốn “cao học, tiến sĩ” thì phải tự đọc và nghiên cứu thêm nhiều.' },
-    { t: 'table', head: ['Việc', 'Quyển 1', 'Quyển 2'], rows: [
+    { t: 'lead', x: 'Quyển Căn Bản cố ý bỏ bớt để người mới khỏi rối. Quyển Chuyên Sâu bù lại những phần đã bỏ. Tác giả ví: đọc kỹ quyển Căn Bản như xong **trung học**, học xong quyển Chuyên Sâu như xong **đại học**. Muốn “cao học, tiến sĩ” thì phải tự đọc và nghiên cứu thêm nhiều.' },
+    { t: 'table', head: ['Việc', 'Căn Bản', 'Chuyên Sâu'], rows: [
       ['12 cung', 'Ý nghĩa, âm dương, ngũ hành, Can Chi', 'Thêm tháng, mùa, bát quái, ngũ môn, tứ địa'],
       ['Các sao', 'Tính chất 111 sao để tra', 'Các sao tác động lên nhau, nặng nhẹ ra sao, cho mấy điểm'],
       ['Tam hợp, nhị hợp, xung chiếu', 'Biết cung nào đi với cung nào', 'Cung nào sinh cho cung nào'],
@@ -15,8 +15,8 @@ const lesson: Lesson = {
       ['Luận lá số', 'Các bước cơ bản, 5 lá số mẫu', 'Đầy đủ các bước, 2 lá số mẫu dài'],
       ['Cải số', 'Tri mệnh, thuận mệnh, chế mệnh', 'Bổ sung thêm']
     ] },
-    { t: 'note', tone: 'info', title: 'Ai nên đọc Quyển 1 trước?', x: 'Người chưa biết gì về Tử Vi, và người đã tìm hiểu mà còn rối, chưa luận được lá số. Ai đã luận nhiều lá số thì sẽ thấy Quyển 1 dễ, nhưng vẫn nên giữ để tra 111 sao vì khó ai nhớ hết.' },
-    { t: 'h', x: 'Quyển 2 không dạy phi tinh', i: 'info' },
+    { t: 'note', tone: 'info', title: 'Ai nên đọc quyển Căn Bản trước?', x: 'Người chưa biết gì về Tử Vi, và người đã tìm hiểu mà còn rối, chưa luận được lá số. Ai đã luận nhiều lá số thì sẽ thấy quyển Căn Bản dễ, nhưng vẫn nên giữ để tra 111 sao vì khó ai nhớ hết.' },
+    { t: 'h', x: 'Quyển Chuyên Sâu không dạy phi tinh', i: 'info' },
     { t: 'p', x: 'Phi tinh là cách an Tứ Hóa theo lưu niên, chủ yếu của Tử Vi Đài Loan, vào Việt Nam qua sách dịch những năm gần đây. Phần này khá phức tạp. Tác giả chưa kiểm nghiệm đủ nên chưa dạy.' },
     { t: 'p', x: 'Thiếu phi tinh có sao không? Nhiều phái và nhiều nhà nghiên cứu xưa nay không dùng mà vẫn xem đúng. Sách của cụ Thiên Lương không nhắc đến phi tinh. Sách Tử Vi Việt Nam trước năm 2000, nhất là trước 1975, cũng hầu như không có. Muốn học thì hãy đợi xem lá số thành thạo đã: **đi từng bước cho chắc**.' },
     { t: 'h', x: 'Đọc sách ba lượt', i: 'course' },
@@ -62,7 +62,7 @@ const lesson: Lesson = {
       'Đừng mất tiền nhờ ai cúng, làm lễ, kích sao để cải vận. Bình tâm nghĩ một chút là thấy.'
     ] },
     { t: 'note', tone: 'key', title: 'Lỗi hay gặp khi tự xem cho mình', x: 'Chăm chăm lo vì một phụ tinh xấu trong khi các chính tinh đều đẹp. Trời không cho ai tất cả. Một cung **tốt 7 xấu 3** là đã đáng mừng.' },
-    { t: 'link', href: '#/khoa-hoc/cntv-q1', title: 'Chưa học Quyển 1?', x: 'Nên biết 12 cung và 14 chính tinh trước khi vào khóa này.', i: 'course' }
+    { t: 'link', href: '#/khoa-hoc/cntv-q1', title: 'Chưa học quyển Căn Bản?', x: 'Nên biết 12 cung và 14 chính tinh trước khi vào khóa này.', i: 'course' }
   ],
   remember: ['Đọc ba lượt: lướt, chậm, đánh dấu.', 'Thiên định một nửa, nhân định một nửa.', 'Xem khung sườn, đừng sa vào chi tiết.', 'Nói điều xấu phải lựa lời và kèm giải pháp.']
 }

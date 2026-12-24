@@ -29,7 +29,7 @@ const lesson: Lesson = {
     { t: 'h', x: 'Lời khuyên', i: 'heart' },
     { t: 'p', x: 'Cuộc đời chẳng mấy ngày vui, chi tiêu dè sẻn từng đồng. May mắn là từ khoảng 50 tuổi, người ấy có duyên hiểu Phật pháp và thích làm việc thiện, nên cải thiện được cả tâm lẫn số. Tích phúc, giữ tâm thanh thản, chấp nhận số, và chăm sóc sức khỏe.' },
     { t: 'note', tone: 'warn', title: 'Về hạn cuối và thạch anh', x: 'Phép đoán hạn cuối đời chỉ là một cách nhìn của sách, chính tác giả cũng nói phải chờ kiểm chứng. Đừng dùng nó để báo cho ai. Tác giả còn gợi ý thạch anh tím cho khỏe và nhẹ lòng, xem như niềm tin riêng, có bệnh tim thì phải theo bác sĩ.' },
-    { t: 'link', href: '#/hoc/cntv-q2/la-so-menh-vo-chinh-dieu', title: 'Luận sâu hơn ở Quyển 2', x: 'Lá số có cùng cách cục, luận theo 8 bước.', i: 'door' }
+    { t: 'link', href: '#/hoc/cntv-q2/la-so-menh-vo-chinh-dieu', title: 'Luận sâu hơn ở quyển Chuyên Sâu', x: 'Lá số có cùng cách cục, luận theo 8 bước.', i: 'door' }
   ],
   remember: ['Vô chính diệu chỉ một Không là thiệt.', 'Tang Hổ cho nghị lực thi gan với nghịch cảnh.', 'Không Kiếp đủ cặp ở Phu là hại thật.', 'Điền đẹp vẫn có nhà khang trang về già.']
 }

@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: 'Tự an sao (1): giờ sinh, Mệnh, Cục, chính tinh', sub: 'Dựng khung lá số bằng giấy và bút', i: 'calc', min: 18,
   goals: ['Đổi đúng giờ sinh và xử lý tháng nhuận.', 'An được Mệnh, Thân, tìm được Cục.', 'An đủ 14 chính tinh.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 không dạy an sao, chỉ khuyên dùng phần mềm. Phần này dạy từng bước để bạn **hiểu lá số từ đâu ra**. Hãy lập sẵn lá số của mình bằng công cụ rồi tự an lại trên giấy và so.' },
+    { t: 'lead', x: 'Quyển Căn Bản không dạy an sao, chỉ khuyên dùng phần mềm. Phần này dạy từng bước để bạn **hiểu lá số từ đâu ra**. Hãy lập sẵn lá số của mình bằng công cụ rồi tự an lại trên giấy và so.' },
     { t: 'note', tone: 'info', x: 'Các sách và phần mềm an sao không hoàn toàn giống nhau, nên phải chấp nhận tương đối. Cách an ở đây theo phần mềm tác giả chọn, và công cụ trong web này cũng làm theo.' },
     { t: 'h', x: 'Chuẩn bị 1: tháng nhuận', i: 'calendar' },
     { t: 'compare', cols: [

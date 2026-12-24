@@ -10,6 +10,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         sun: "bg-sun font-semibold text-sun-foreground hover:bg-[color-mix(in_oklch,var(--sun),black_7%)]",
+        /* Nút phụ trên mảng tía */
+        panel: "border-panel-muted/60 bg-transparent font-semibold text-panel-foreground hover:bg-white/10",
         outline:
           "border-rule bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:

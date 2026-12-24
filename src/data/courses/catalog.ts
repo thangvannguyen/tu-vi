@@ -3,9 +3,9 @@ import type { Course } from '@/types/content'
 
 export const COURSES: Course[] = [
   {
-    id: 'tvnkc', status: 'open', level: 'Nhập môn', short: 'Tử Vi cho người không chuyên', icon: 'compass', hours: 8,
-    title: 'Tử Vi cho người không chuyên',
-    sub: 'Giải pháp cải số toàn diện',
+    id: 'tvnkc', status: 'open', level: 'Quyển 1', short: 'Tử Vi Nhập Môn', icon: 'compass', hours: 8,
+    title: 'Tử Vi Nhập Môn',
+    sub: 'Tự đọc lá số của mình',
     desc: 'Hiểu vận mệnh, biết tự đọc lá số ở mức cơ bản và biết cách cải thiện cuộc đời đúng đắn, không mê tín.',
     long: 'Khóa nhập môn dành cho người chưa biết gì về Tử Vi. Bạn sẽ hiểu vận mệnh từ góc nhìn nhân quả, biết lá số gồm những gì, cách chấm điểm từng cung, từng đại vận theo một phương pháp đơn giản — và quan trọng nhất là biết cách “cải số” đúng đắn, tránh bị lừa.',
     audience: 'Người mới bắt đầu',
@@ -26,13 +26,13 @@ export const COURSES: Course[] = [
     }
   },
   {
-    id: 'cntv-q1', status: 'open', level: 'Cơ bản', short: 'Cẩm nang tự học – Quyển 1', icon: 'course', hours: 9,
-    title: 'Cẩm nang tự học xem Tử Vi – Quyển 1',
-    sub: 'Nền tảng bài bản',
+    id: 'cntv-q1', status: 'open', level: 'Quyển 2', short: 'Tử Vi Căn Bản', icon: 'course', hours: 9,
+    title: 'Tử Vi Căn Bản',
+    sub: 'Hiểu sao và luận giải',
     desc: 'Đủ chính tinh và phụ tinh, các cách cục, 14 bước luận giải và năm lá số thật.',
-    long: 'Khóa cơ bản cho người đã biết lá số là gì và muốn tự đọc cho có bài bản. Bạn đi qua 14 chính tinh và các phụ tinh, nhận ra cách cục và mẫu người hay gặp, học 14 bước luận giải, rồi xem cách luận năm lá số thật có đối chiếu với đời thật.',
-    audience: 'Người đã học khóa nhập môn',
-    forWho: ['Người đã học xong khóa Tử Vi cho người không chuyên.', 'Người đã đọc rải rác về sao mà chưa biết ghép lại.', 'Người muốn tự luận lá số của mình theo một trình tự rõ ràng.'],
+    long: 'Khóa căn bản cho người đã biết lá số là gì và muốn tự đọc cho có bài bản. Bạn đi qua 14 chính tinh và các phụ tinh, nhận ra cách cục và mẫu người hay gặp, học 14 bước luận giải, rồi xem cách luận năm lá số thật có đối chiếu với đời thật.',
+    audience: 'Người đã học Tử Vi Nhập Môn',
+    forWho: ['Người đã học xong quyển Tử Vi Nhập Môn.', 'Người đã đọc rải rác về sao mà chưa biết ghép lại.', 'Người muốn tự luận lá số của mình theo một trình tự rõ ràng.'],
     outcomes: [
       'Nói được nét chính của 14 chính tinh khi sáng và khi tối.',
       'Đọc phụ tinh theo cặp, theo nhóm thay vì học từng sao.',
@@ -49,12 +49,12 @@ export const COURSES: Course[] = [
     }
   },
   {
-    id: 'cntv-q2', status: 'open', level: 'Nâng cao', short: 'Cẩm nang tự học – Quyển 2', icon: 'crown', hours: 19,
-    title: 'Cẩm nang tự học xem Tử Vi – Quyển 2',
-    sub: 'Luận giải chuyên sâu',
+    id: 'cntv-q2', status: 'open', level: 'Quyển 3', short: 'Tử Vi Chuyên Sâu', icon: 'crown', hours: 19,
+    title: 'Tử Vi Chuyên Sâu',
+    sub: 'An sao và luận từng cung',
     desc: 'Tự an sao, chấm điểm đủ trung tinh, đọc sao ở từng cung, cách cục, câu phú và vận hạn.',
-    long: 'Khóa nâng cao dạy cách ghép: ghép cung với cung, sao với sao, vận với Mệnh. Bạn tự an được một lá số bằng tay, chấm điểm một cung có đủ trung tinh, đọc cách cục và câu phú mà không bị dắt đi, rồi luận trọn một lá số theo 8 bước.',
-    audience: 'Người đã học Quyển 1',
+    long: 'Khóa chuyên sâu dạy cách ghép: ghép cung với cung, sao với sao, vận với Mệnh. Bạn tự an được một lá số bằng tay, chấm điểm một cung có đủ trung tinh, đọc cách cục và câu phú mà không bị dắt đi, rồi luận trọn một lá số theo 8 bước.',
+    audience: 'Người đã học Tử Vi Căn Bản',
     forWho: ['Người đã nắm tính chất 14 chính tinh và các phụ tinh chính.', 'Người muốn hiểu từng sao đến từ đâu, không chỉ dùng phần mềm.', 'Người hay xem giúp bạn bè và muốn nói cho đúng, cho có ích.'],
     outcomes: [
       'Tự an sao từ ngày giờ sinh và phát hiện lá số an sai.',

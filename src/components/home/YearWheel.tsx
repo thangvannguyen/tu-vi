@@ -1,0 +1,80 @@
+/* Chọn năm sinh: hai vòng Can (10) và Chi (12) xoay như ổ khóa số, khớp nhau ở kim chỉ. Cả mảng nền đổi theo hành của bản mệnh */
+import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import { Container } from '@/components/common'
+import { Icon } from '@/components/icons'
+import { BIRTH_YEARS, CAN, tetOf, THIS_YEAR, yearInfo } from '@/domain/can-chi'
+import { CHI, tamHop } from '@/domain/dia-chi'
+import { hanhName, type HanhId } from '@/domain/ngu-hanh'
+import { useWide } from '@/lib/use-wide'
+import { cn } from '@/lib/utils'
+import { ConGiap } from './con-giap'
+
+const FLOOD: Record<HanhId, string> = { kim: '#5a5568', thuy: '#1c4a85', moc: '#1f6540', hoa: '#ad2c1a', tho: '#86560a' }
+const CON = ['chuột', 'trâu', 'hổ', 'mèo', 'rồng', 'rắn', 'ngựa', 'dê', 'khỉ', 'gà', 'chó', 'lợn']
+const FIELD = 'h-12 rounded border-2 border-white/45 bg-black/20 px-3 text-lg font-semibold text-white outline-none hover:border-white focus-visible:border-sun focus-visible:ring-3 focus-visible:ring-sun/50 [&>option]:bg-white [&>option]:text-black'
+
+/** Vị trí trên vòng, tính theo % của khung */
+const spot = (r: number, deg: number) => ({ left: `${50 + r * Math.cos((deg * Math.PI) / 180)}%`, top: `${50 + r * Math.sin((deg * Math.PI) / 180)}%` })
+
+export function YearWheel() {
+  const [year, setYear] = useState(THIS_YEAR), y = yearInfo(year), tet = tetOf(year)
+  const still = useReducedMotion(), base = useWide() ? 180 : -90
+  // Mỗi năm Chi nhích 30°, Can nhích 36°: đúng cách 60 hoa giáp ghép với nhau
+  const chiTo = base - (year - 4) * 30, canTo = base - (year - 4) * 36
+  const spring = { stiffness: 38, damping: 13 }
+  const chi = useSpring(chiTo, spring), can = useSpring(canTo, spring)
+  const chiBack = useTransform(chi, (v) => -v), canBack = useTransform(can, (v) => -v)
+  useEffect(() => { if (still) { chi.jump(chiTo); can.jump(canTo) } else { chi.set(chiTo); can.set(canTo) } }, [chi, can, chiTo, canTo, still])
+  const th = tamHop(y.chi)
+
+  return (
+    <section className="relative overflow-hidden text-white transition-colors duration-1000" style={{ background: FLOOD[y.hanh] }}>
+      <Container className="relative grid gap-y-6 pt-16 sm:pt-24 lg:min-h-[48rem] lg:grid-cols-2 lg:content-center lg:py-20">
+        <div className="relative z-10">
+          <h2 className="text-3xl leading-[1.08] font-bold text-balance sm:text-4xl">Bạn sinh năm nào?</h2>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <label className="text-sm"><span className="mb-1.5 block font-medium">Năm sinh (dương lịch)</span>
+              <select className={cn(FIELD, 'w-40')} value={year} onChange={(e) => setYear(Number(e.target.value))}>{BIRTH_YEARS.map((v) => <option key={v}>{v}</option>)}</select>
+            </label>
+          </div>
+          <div aria-live="polite" className="mt-8 lg:mt-12">
+            <p className="text-lg font-medium">Tuổi con {CON[y.chi]}</p>
+            <motion.p key={y.name} initial={still ? false : { y: 26, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} className="mt-2 font-heading text-[clamp(4rem,9vw,8.5rem)] leading-[1.1] font-extrabold whitespace-nowrap">{y.name}</motion.p>
+            <p className="mt-3 text-xl leading-snug font-semibold">Mệnh {hanhName(y.hanh)}, {y.napAm}</p>
+            <p className="mt-1.5 max-w-md leading-relaxed">Nghĩa là “{y.napAmMeaning.toLowerCase()}”. Hợp với tuổi {th.slice(1).map((c) => CHI[c]).join(' và ')}.</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">Riêng người sinh trước Tết, ngày {tet.day}/{tet.month}/{year}, vẫn là tuổi {yearInfo(year - 1).name}.</p>
+            <Link to="/cong-cu/can-chi" className="mt-5 inline-block py-1 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2">Xem bảng 60 năm</Link>
+          </div>
+        </div>
+      </Container>
+
+      <div aria-hidden className="relative mx-auto -mb-[38%] aspect-square w-[118%] max-w-[46rem] max-lg:left-1/2 max-lg:mt-10 max-lg:-translate-x-1/2 lg:absolute lg:top-1/2 lg:left-[max(50%,31rem)] lg:mb-0 lg:w-[max(58vw,46rem)] lg:max-w-[60rem] lg:-translate-y-1/2">
+        <div className="absolute inset-0 rounded-full border-2 border-white/40 bg-black/15" />
+        <div className="absolute inset-[24%] rounded-full border-2 border-white/40 bg-black/20" />
+        <div className="absolute inset-[37.500%] grid place-items-center rounded-full bg-white"><span style={{ color: FLOOD[y.hanh] }} className="transition-colors duration-1000"><Icon name={y.hanh} className="size-[clamp(3rem,7vw,6rem)]" /></span></div>
+        {/* Vòng Chi */}
+        <motion.div style={{ rotate: chi }} className="absolute inset-0">
+          <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" fill="none" stroke="#fff"><path d={CHI.map((_, i) => { const a = ((i + 0.5) * Math.PI) / 6; return `M${50 + 26 * Math.cos(a)} ${50 + 26 * Math.sin(a)}L${50 + 50 * Math.cos(a)} ${50 + 50 * Math.sin(a)}` }).join('')} strokeWidth=".15" opacity=".5" /></svg>
+          {CHI.map((name, i) => (
+            <div key={name} className="absolute w-[15%] -translate-1/2" style={spot(38.5, i * 30)}>
+              <motion.div style={{ rotate: chiBack }}>
+                <div className={cn('transition-[scale,opacity] duration-700', i === y.chi ? 'scale-118' : th.includes(i) ? 'scale-100' : 'scale-82 opacity-55')}>
+                  <div className={cn('rounded-full bg-[#fff0cc] p-[9%] ring-3 transition-shadow duration-500', i === y.chi ? 'ring-sun' : 'ring-transparent')}><ConGiap chi={i} className="block w-full" /></div>
+                  <p className="mt-1 text-center font-heading text-[clamp(.8rem,1.5vw,1.3rem)] leading-none font-bold">{name}</p>
+                </div>
+              </motion.div>
+            </div>
+          ))}
+        </motion.div>
+        {/* Vòng Can */}
+        <motion.div style={{ rotate: can }} className="absolute inset-0">
+          {CAN.map((name, i) => <div key={name} className="absolute -translate-1/2" style={spot(19, i * 36)}><motion.p style={{ rotate: canBack }} className={cn('font-heading text-[clamp(.75rem,1.4vw,1.25rem)] leading-none font-bold transition-[scale,color,opacity] duration-500', i === y.can ? 'scale-150 text-sun' : 'opacity-60')}>{name}</motion.p></div>)}
+        </motion.div>
+        {/* Kim chỉ */}
+        <svg viewBox="0 0 100 100" className="absolute inset-0 size-full"><path d="M3 -1.8L-1.200 0L3 1.800Z" fill="#ffc928" transform={`translate(50 50) rotate(${base}) translate(47 0)`} /></svg>
+      </div>
+    </section>
+  )
+}

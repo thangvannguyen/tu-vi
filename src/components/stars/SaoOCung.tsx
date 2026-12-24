@@ -36,7 +36,7 @@ function RowBody({ r }: { r: SaoRow }) {
     <>
       <Icon name={t.icon} className={cn('mt-1 size-4', t.text)} />
       <span className="sr-only">{t.label}: </span>
-      <span className="min-w-0 @xl:grid @xl:grid-cols-[11rem_minmax(0,1fr)] @xl:gap-4">
+      <span className="b-run min-w-0 @xl:grid @xl:grid-cols-[11rem_minmax(0,1fr)] @xl:gap-4">
         <span className="block font-semibold text-foreground">{r.cond}</span>
         <span className="block">{r.text}</span>
       </span>
@@ -51,9 +51,9 @@ export function SaoEntryView({ entry: e, full }: { entry: SaoEntry; full?: boole
   const [pinned, setPinned] = useState<number | null>(null)
   const board = [...e.rows, ...e.cheo].some((r) => r.base), current = hover ?? pinned
   return (
-    <section className="border-t border-rule py-5">
+    <section className={cn('b-sao border-t border-rule py-5', board && 'b-sao-board')}>
       <header className="flex items-baseline justify-between gap-4">
-        <h3 className="flex flex-wrap gap-x-4 gap-y-1 text-lg leading-snug font-bold text-foreground">
+        <h3 className="flex flex-wrap gap-x-4 gap-y-1 text-[1.1em] leading-snug font-bold text-foreground">
           {e.stars.map((name) => {
             const s = findStar(name)
             return s
@@ -65,7 +65,7 @@ export function SaoEntryView({ entry: e, full }: { entry: SaoEntry; full?: boole
       </header>
       <div className={cn('mt-3', board && 'gap-6 @md:flex')}>
         {board && <div className="mb-3 @md:sticky @md:top-20 @md:self-start"><MiniBoard rows={[...e.rows, ...e.cheo]} active={current == null ? null : rows[current]} /></div>}
-        <ul className="min-w-0 flex-1 divide-y text-[0.95rem] leading-relaxed text-muted-foreground">
+        <ul className="min-w-0 flex-1 divide-y text-[0.9em] leading-relaxed text-muted-foreground">
           {rows.map((r, i) => (
             <li key={i}>
               {board && r.chi.length ? (
@@ -81,7 +81,7 @@ export function SaoEntryView({ entry: e, full }: { entry: SaoEntry; full?: boole
         </ul>
       </div>
       {e.phu.map(([phu, nghia]) => (
-        <blockquote key={phu} className="mt-3 border-l-3 border-primary pl-4 text-[0.95rem] leading-relaxed">
+        <blockquote key={phu} className="mt-3 border-l-3 border-primary pl-4 text-[0.9em] leading-relaxed">
           <p className="font-medium text-primary italic">{phu}</p>
           <p className="text-muted-foreground">{nghia}</p>
         </blockquote>

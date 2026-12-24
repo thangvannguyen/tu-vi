@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: 'Lá số 1: Tử Phủ Vũ Tướng đẹp, hạn Không Kiếp', sub: 'Nữ, mạng Hỏa, Hỏa Lục Cục', i: 'crown', min: 12,
   goals: ['Theo dõi trọn 14 bước trên một lá số thật.', 'Thấy tác giả đối chiếu với đời thật ở từng cung.', 'Hiểu vì sao số đẹp vẫn có mười năm khóc.'],
   blocks: [
-    { t: 'lead', x: 'Năm lá số của Quyển 1 đều là **nữ, người tác giả quen biết**, nên đối chiếu được với đời thật. Tên và ngày giờ sinh đã bỏ, chỉ giữ phần luận. Năm xem là 2020, khi đương số 42 tuổi.' },
+    { t: 'lead', x: 'Năm lá số của quyển Căn Bản đều là **nữ, người tác giả quen biết**, nên đối chiếu được với đời thật. Tên và ngày giờ sinh đã bỏ, chỉ giữ phần luận. Năm xem là 2020, khi đương số 42 tuổi.' },
     { t: 'table', head: ['Cung', 'Chính tinh', 'Đáng chú ý'], rows: [['**Mệnh** (Tuất)', 'Tử Vi, Thiên Tướng vượng', 'Tả Phù, Thiếu Âm, Tướng Quân'], ['Phụ Mẫu (Hợi)', 'Thiên Lương hãm', 'Hóa Khoa'], ['Phúc (Tý)', 'Thất Sát miếu', 'Tuần, Linh hãm'], ['Điền (Sửu)', 'Trống', 'Tuần, Địa Không hãm'], ['Quan (Dần)', 'Liêm Trinh vượng', 'Hóa Kỵ hãm, Tràng Sinh'], ['Nô (Mão)', 'Trống', 'Thiên Hình đắc, Song Hao, Bạch Hổ'], ['Di (Thìn)', 'Phá Quân đắc', 'Hữu Bật, Thiên Đức, Phúc Đức'], ['Ách (Tỵ)', 'Thiên Đồng đắc', 'Đà La hãm'], ['**Tài, có Thân** (Ngọ)', 'Vũ Khúc vượng, Thiên Phủ miếu', 'Hóa Lộc, Lộc Tồn, Đế Vượng'], ['Tử (Mùi)', 'Nhật, Nguyệt', 'Hỏa hãm, Kình, Suy'], ['Phu (Thân)', 'Tham Lang đắc', 'Triệt, Thiên Không, Hóa Quyền hãm'], ['Bào (Dậu)', 'Cơ, Cự miếu', 'Triệt, Địa Kiếp hãm']] },
     { t: 'h', x: 'Bước 1 đến 6: nền', i: 'layers' },
     { t: 'table', head: ['Xét', 'Kết quả', 'Điểm'], rows: [['Bốn trụ', 'Âm dương lẫn lộn', '−1'], ['Tuổi âm, Mệnh ở cung dương', 'Nghịch lý', '−1'], ['Năm Hỏa khắc tháng Kim', 'Khắc', '−2'], ['Tháng Kim được ngày Thổ sinh', 'Ngược dòng', '−1'], ['Ngày Thổ sinh giờ Kim', 'Thuận dòng', '+1'], ['Cung Mệnh Thổ với mạng Hỏa', 'Sinh', '+1'], ['**Tổng**', 'Phải rất nỗ lực mới có thứ mình muốn', '**−3**']], cap: 'Tác giả thường bỏ qua bước này.' },
@@ -31,7 +31,7 @@ const lesson: Lesson = {
     { t: 'ul', items: ['Đã quá đủ tiền thì hãy chọn nỗ lực vì điều gì làm mình vui. Tích thêm phúc.', '**Ách**: để ý cơ thể, bất thường thì xử lý ngay. Sống thuận tự nhiên, ăn uống lành, tập thể dục, yoga.', '**Tử**: gieo duyên, cầu nguyện, thêm phúc, còn lại để Trời định. Thời nay không có con cũng không phải điều ghê gớm.'] },
     { t: 'note', tone: 'warn', title: 'Phân biệt niềm tin và điều trị', x: 'Tác giả gợi ý thạch anh hồng để dễ có thai, thạch anh tím để khỏe và bình an. Đó là niềm tin riêng, chưa có bằng chứng khoa học. Khó có con hay có bệnh thì nên khám chuyên khoa.' },
     { t: 'quote', x: 'Hạnh phúc nên tìm từ bên trong mình, đừng tìm từ vật hay từ người khác.' },
-    { t: 'link', href: '#/hoc/cntv-q2/la-so-tu-phu-vu-tuong', title: 'Luận sâu hơn ở Quyển 2', x: 'Lá số có cùng cách cục, luận theo 8 bước với ngũ hành chi tiết.', i: 'crown' }
+    { t: 'link', href: '#/hoc/cntv-q2/la-so-tu-phu-vu-tuong', title: 'Luận sâu hơn ở quyển Chuyên Sâu', x: 'Lá số có cùng cách cục, luận theo 8 bước với ngũ hành chi tiết.', i: 'crown' }
   ],
   remember: ['Số đẹp vẫn có hạn xấu.', 'Hạn xấu nhất là do thiên thời, không hẳn do Không Kiếp.', 'Lục sát phải đủ cặp mới nặng.', 'Sao nhỏ xấu chỉ 1–2%, bỏ qua được.']
 }

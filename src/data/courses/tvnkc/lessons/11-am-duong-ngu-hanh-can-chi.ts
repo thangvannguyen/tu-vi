@@ -45,7 +45,7 @@ const lesson: Lesson = {
     { t: 'fig', d: 'chiWheel', o: { mode: 'hanh' }, title: 'Hành của 12 Chi trên vòng tròn' },
     { t: 'h', x: 'Can Chi năm sinh và bản mệnh nạp âm', i: 'cycle' },
     { t: 'p', x: 'Ghép Can với Chi được 60 cặp — gọi là **Lục thập hoa giáp** (Giáp Tý, Ất Sửu… Quý Hợi), 60 năm lặp lại một lần. Cứ hai năm liền nhau chung một **[[Nạp âm]]** — đây là “bản mệnh” ghi ở ô giữa lá số, ví dụ Hải Trung Kim, Tích Lịch Hỏa.' },
-    { t: 'fig', d: 'canChi', title: 'Tra Can Chi – nạp âm của năm sinh', cap: 'Nhập năm sinh **âm lịch**. Người sinh tháng Chạp hoặc trước Tết dương lịch cần chú ý năm âm lịch có thể lùi một năm.' }
+    { t: 'fig', d: 'canChi', title: 'Tra Can Chi – nạp âm của năm sinh', cap: 'Chọn năm sinh **dương lịch**. Người sinh tháng 1, tháng 2 cần xem mình sinh trước hay sau Tết: trước Tết thì năm âm lịch lùi một năm.' }
   ],
   remember: ['Tý = 1; số lẻ là Dương, số chẵn là Âm.', 'Kim → Thủy → Mộc → Hỏa → Thổ: liền kề thì sinh, cách một thì khắc.', 'Thứ hạng: sinh nhập > tương hòa > sinh xuất > khắc xuất > khắc nhập.', 'Thìn Tuất Sửu Mùi là Thổ; Thân Dậu Kim, Hợi Tý Thủy, Dần Mão Mộc, Tỵ Ngọ Hỏa.', 'Can đi theo cặp: Giáp Ất Mộc, Bính Đinh Hỏa, Mậu Kỷ Thổ, Canh Tân Kim, Nhâm Quý Thủy.']
 }

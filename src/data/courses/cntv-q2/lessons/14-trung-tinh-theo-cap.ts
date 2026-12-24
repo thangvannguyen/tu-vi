@@ -5,7 +5,7 @@ const lesson: Lesson = {
   title: 'Trung tinh: đọc theo cặp', sub: '18 sao mạnh, 34 sao vừa và những cặp sao tốt', i: 'stars', min: 15,
   goals: ['Phân biệt trung tinh mạnh, trung tinh vừa và phụ tinh nhỏ.', 'Hiểu Tả Hữu, Xương Khúc, Khôi Việt khác nhau ra sao.', 'Biết khi nào Lộc Tồn bền, khi nào không.'],
   blocks: [
-    { t: 'lead', x: 'Quyển 1 chỉ chia chính tinh và phụ tinh. Quyển 2 tách thêm một tầng ở giữa là **trung tinh**, vì có những phụ tinh nặng hơn hẳn các phụ tinh khác.' },
+    { t: 'lead', x: 'Quyển Căn Bản chỉ chia chính tinh và phụ tinh. Quyển Chuyên Sâu tách thêm một tầng ở giữa là **trung tinh**, vì có những phụ tinh nặng hơn hẳn các phụ tinh khác.' },
     { t: 'fig', d: 'bars', o: { rows: [['Chính tinh', 80, 'gold', '70–80%'], ['Trung tinh mạnh: 18 sao', 45, 'jade', '30–50%'], ['Trung tinh vừa: 34 sao', 22, 'blue', '15–25%'], ['Phụ tinh nhỏ', 6, 'red', 'vài %']], max: 80 }, title: 'Mức ảnh hưởng lên một cung', cap: 'Các mức này không cần cộng lại bằng 100%.' },
     { t: 'h', x: 'Danh sách hai tầng trung tinh', i: 'layers' },
     { t: 'table', head: ['Tầng', 'Các sao'], rows: [
