@@ -60,9 +60,9 @@ export function YearWheel() {
           {CHI.map((name, i) => (
             <div key={name} className="absolute w-[15%] -translate-1/2" style={spot(38.5, i * 30)}>
               <motion.div style={{ rotate: chiBack }}>
-                <div className={cn('transition-[scale,opacity] duration-700', i === y.chi ? 'scale-118' : th.includes(i) ? 'scale-100' : 'scale-82 opacity-55')}>
-                  <div className={cn('rounded-full bg-[#fff0cc] p-[9%] ring-3 transition-shadow duration-500', i === y.chi ? 'ring-sun' : 'ring-transparent')}><ConGiap chi={i} className="block w-full" /></div>
-                  <p className="mt-1 text-center font-heading text-[clamp(.8rem,1.5vw,1.3rem)] leading-none font-bold">{name}</p>
+                <div className={cn('transition-[scale,opacity] duration-700', i === y.chi ? 'scale-96 lg:scale-108' : th.includes(i) ? 'scale-90 lg:scale-100' : 'scale-80 lg:scale-86')}>
+                  <ConGiap chi={i} className={cn('block w-full ring-white transition-shadow duration-500', i === y.chi ? 'ring-4 lg:ring-6' : 'ring-2 lg:ring-3')} />
+                  <p className={cn('text-center font-heading text-[clamp(.8rem,1.5vw,1.3rem)] leading-none font-bold', i === y.chi ? 'mt-2 lg:mt-1' : 'mt-1.5')}>{name}</p>
                 </div>
               </motion.div>
             </div>

@@ -253,6 +253,8 @@ select {
 @media (prefers-reduced-motion: no-preference) {
   .sky-ray { animation: sky-ray 5s ease-in-out infinite; }
   .star-orbit { animation: star-orbit 120s linear infinite; }
+  .tarot-halo { animation: star-orbit 90s linear infinite paused; }
+  .group:hover .tarot-halo { animation-play-state: running; animation-duration: 24s; }
 }
 @keyframes sky-ray { 50% { opacity: .35; } }
 @keyframes star-orbit { to { transform: rotate(360deg); } }
@@ -532,3 +534,21 @@ select {
 .book-phone .b-run { display: block; }
 .book-phone .b-run > span { display: inline; }
 .book-phone .b-run > span:first-child { margin-right: .4em; }
+
+/* Thuyền dập dềnh ở trang “Tử Vi là gì?” */
+.origin-boat { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .origin-boat { animation: origin-boat 5s ease-in-out infinite alternate; }
+}
+/* Bầu sao xoay quanh ngôi sao giữa trời (750, 214 trong khung tranh) */
+.origin-sky { transform-origin: 750px 214px; }
+@media (prefers-reduced-motion: no-preference) {
+  .origin-sky { animation: origin-sky 240s linear infinite; }
+}
+@keyframes origin-sky { to { transform: rotate(360deg); } }
+@keyframes origin-boat { from { transform: rotate(-2.5deg) translateY(2px); } to { transform: rotate(2.5deg) translateY(-4px); } }
+
+/* Màu của hình thuật ngữ (TermArt), theo nền chứa hình */
+.term-art { --t-g: #ffbe1a; --t-gt: #dd9200; --t-c: #6d1f5e; --t-r: #d43d23; --t-d: #e7dce5; --t-bg: var(--background); --t-yin: #3a1132; }
+.dark .term-art { --t-g: #ffc928; --t-gt: #ffc928; --t-c: #fff3d0; --t-r: #ff7355; --t-d: #59394f; --t-yin: #8a5c80; }
+.term-art.term-night { --t-g: #ffc928; --t-gt: #ffc928; --t-c: #fff3d0; --t-r: #ff7355; --t-d: #6b4562; --t-bg: #1d0519; --t-yin: #8a5c80; }

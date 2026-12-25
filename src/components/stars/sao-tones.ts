@@ -9,7 +9,7 @@ export const MAP_TONE: Record<SaoTone, { label: string; sign: string; icon: Icon
 }
 
 /** Màu nền của mỗi Chi: ưu tiên dòng chỉ nói vị trí, sau đó tới dòng nói sao đi cùng */
-export function baseTones(rows: SaoRow[]) {
+export function baseTones(rows: Pick<SaoRow, 'tone' | 'chi' | 'base'>[]) {
   const tones: (SaoTone | undefined)[] = Array(12).fill(undefined)
   for (const level of [1, 2]) for (const r of rows) if (r.base === level) for (const c of r.chi) tones[c] ??= r.tone
   return tones

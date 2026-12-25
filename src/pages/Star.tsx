@@ -1,55 +1,32 @@
 /* Trang một sao: lá bài khổ lớn, thanh mục dính trên đầu, rồi từ khái quát tới chi tiết từng cung */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { Container, TextLink } from '@/components/common'
+import { SectionTabs } from '@/components/SectionTabs'
 import { Md } from '@/components/content/Md'
 import { Icon } from '@/components/icons'
-import { StarTile } from '@/components/stars'
 import { RingDial } from '@/components/stars/RingDial'
-import { MucView } from '@/components/stars/SaoNhapMon'
+import { ReadBlock } from '@/components/stars/ReadBlock'
 import { Emblem, Sign } from '@/components/stars/Sign'
 import { StarBright } from '@/components/stars/StarBright'
+import { StarPoster } from '@/components/stars/StarBands'
+import { casesOf, isEmpty, palacesOf } from '@/components/stars/palace-cases'
+import { StarChart } from '@/components/stars/StarChart'
 import { StarPalaces } from '@/components/stars/StarPalaces'
 import { altName, kinOf, lookOf, ringOf, shortName } from '@/components/stars/star-kin'
-import { hasBody, nhapMon } from '@/data/sao-nhap-mon'
-import { CUNG_IDS, saoTai } from '@/data/sao-o-cung'
+import { cauPhuCua, type CauPhu } from '@/data/cau-phu'
+import { hasBody, nhapMon, type Muc } from '@/data/sao-nhap-mon'
+import { saoName } from '@/data/sao-goi-tat'
 import { CAT_LABEL, CHINH_SCORE, NATURE_LABEL, STARS, chinhTinh, type Star } from '@/data/stars'
 import { hanhName } from '@/domain/ngu-hanh'
 import { useTitle } from '@/lib/use-title'
 import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
 
-interface Part { id: string; tab: string; title: string; desc?: ReactNode; body: ReactNode }
+/* Hai mục đang tạm ẩn: chi tiết đã có trong sách, trang này chỉ giữ ý chính. Đổi thành true để hiện lại */
+const SHOW: Record<'tungCung' | 'cauPhu', boolean> = { tungCung: false, cauPhu: false }
 
-/** Thanh mục: mục đang đọc được tô đậm và tự trượt vào giữa */
-function Tabs({ parts }: { parts: Part[] }) {
-  const [on, setOn] = useState(parts[0].id), row = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const f = () => {
-      let now = parts[0].id
-      for (const p of parts) if ((document.getElementById(p.id)?.getBoundingClientRect().top ?? Infinity) < 180) now = p.id
-      setOn(now)
-    }
-    window.addEventListener('scroll', f, { passive: true })
-    return () => window.removeEventListener('scroll', f)
-  }, [parts])
-  useEffect(() => {
-    const r = row.current!, b = r.querySelector<HTMLElement>('[aria-current]')
-    if (b) r.scrollTo({ left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' })
-  }, [on])
-  return (
-    <nav aria-label="Các mục trong trang" className="sticky top-14 z-20 border-b border-rule bg-background">
-      <Container className="max-sm:px-0">
-        <div ref={row} className="deck relative flex gap-6 overflow-x-auto max-sm:px-4">
-          {parts.map((p) => (
-            <button key={p.id} type="button" aria-current={on === p.id ? 'true' : undefined} onClick={() => document.getElementById(p.id)?.scrollIntoView({ behavior: 'smooth' })}
-              className={cn('h-13 shrink-0 border-b-3 pt-0.5 text-sm font-semibold whitespace-nowrap transition-colors', on === p.id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground')}>{p.tab}</button>
-          ))}
-        </div>
-      </Container>
-    </nav>
-  )
-}
+interface Part { id: string; tab: string; title: string; desc?: ReactNode; body: ReactNode }
 
 function Hero({ star: s }: { star: Star }) {
   const chinh = chinhTinh(s.id), [bg, ink] = lookOf(s), alt = altName(s), kin = kinOf(s).stars.filter((x) => x.id !== s.id)
@@ -129,16 +106,52 @@ function Overview({ star: s }: { star: Star }) {
   )
 }
 
+const Traits = ({ muc, me }: { muc: Muc[]; me: string }) => muc.map((m) => (
+  <section key={m.title} className="border-t border-rule py-7 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-x-12 lg:py-9">
+    <h3 className="mb-4 font-heading text-2xl leading-none font-extrabold text-primary lg:text-3xl">{m.title || 'Khái quát'}</h3>
+    <ReadBlock x={{ lead: m.ps, cases: casesOf(m.rows), notes: m.notes, phu: m.phu }} me={me} more />
+  </section>
+))
+
+function CauPhuList({ list, me }: { list: CauPhu[]; me: string }) {
+  return (
+    <>
+      <div className="gap-x-10 sm:columns-2 lg:columns-3">
+        {list.map((c) => (
+          <blockquote key={c.muc + c.phu} className="break-inside-avoid border-t border-rule py-4 leading-relaxed">
+            <p className="text-sm font-semibold text-muted-foreground">{c.muc.split(', ').includes(me) ? '' : `${c.muc}: `}<Md x={c.cung} /></p>
+            <p className="mt-1 text-[1.0625rem] leading-snug font-bold text-primary">“<Md x={c.phu} />”</p>
+            <p className="mt-1.5"><Md x={c.nghia} /></p>
+          </blockquote>
+        ))}
+      </div>
+      <p className="mt-6"><TextLink to="/hoc/cntv-q2/doc-cau-phu">Học cách đọc câu phú</TextLink></p>
+    </>
+  )
+}
+
 function partsOf(s: Star): Part[] {
   const chinh = chinhTinh(s.id), nm = nhapMon(s.name), muc = nm?.muc.filter((m) => !m.cung && hasBody(m)) ?? []
-  const pair = !nm || nm.stars.length === 1 ? '' : ` Sách luận chung ${nm.stars.join(', ')}.`
-  const kin = kinOf(s), others = kin.stars.filter((x) => x.id !== s.id)
+  const pair = !nm || nm.stars.length === 1 ? '' : `Luận chung cho ${nm.stars.join(', ')}.`
+  const cung = palacesOf(s, nm), general = nm?.muc.filter((m) => m.title === 'Ở các cung') ?? []
+  const here: CauPhu[] = cung.flatMap((p) => p.phu.map(([phu, nghia]) => ({ muc: saoName(s.name), cung: p.name === 'Hạn' ? 'Vào hạn' : `Ở ${p.name}`, phu, nghia, lesson: '', sao: new Set<string>() })))
+  const phu = [...here, ...cauPhuCua(saoName(s.name), here.map((c) => c.phu))], kin = kinOf(s), others = kin.stars.filter((x) => x.id !== s.id)
   const parts: (Part | false | undefined)[] = [
     { id: 'tong-quan', tab: 'Tổng quan', title: 'Tổng quan', body: <Overview star={s} /> },
-    chinh && { id: 'do-sang', tab: 'Độ sáng', title: 'Độ sáng ở 12 cung', desc: `Điểm theo nhóm ${CHINH_SCORE[chinh.sg].label}. Chọn một mức để thấy các cung ở mức đó.`, body: <StarBright star={chinh} /> },
-    muc.length > 0 && { id: 'tinh-chat', tab: 'Tính chất', title: 'Tính chất đầy đủ', desc: `Theo sách “Tử Vi cho người không chuyên”, từ trang ${nm!.page}.${pair}`, body: <div className="border-t border-rule">{muc.map((m) => <MucView key={m.title} muc={m} />)}</div> },
-    (nm?.muc.some((m) => m.cung) || !!nm?.rule || CUNG_IDS.some((c) => saoTai(s.name, c).length)) && { id: 'cac-cung', tab: 'Ở từng cung', title: 'Ở từng cung và khi vào hạn', desc: 'Theo “Tử Vi cho người không chuyên” và “Cẩm nang tự học xem Tử Vi”, Quyển 2.', body: <StarPalaces star={s} nm={nm} /> },
-    others.length > 0 && { id: 'cung-bo', tab: 'Sao cùng bộ', title: kin.label, body: <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3">{others.map((x) => <StarTile key={x.id} star={x} />)}</div> },
+    (!!nm?.rule || general.length > 0 || cung.some((p) => !isEmpty(p))) && {
+      id: 'nhin-chung', tab: 'Các cung', title: cung.filter((p) => !isEmpty(p)).length > 6 ? 'Nhìn một lượt 12 cung' : 'Ở các cung', desc: 'Các ý chính của sao ở từng cung.',
+      body: (
+        <>
+          {[nm?.rule, ...general.flatMap((m) => [...m.ps, ...m.rows.map((r) => `**${r.cond}:** ${r.text}`), ...m.notes])].map((x) => x && <p key={x} className="mb-5 max-w-3xl border-l-3 border-sun pl-4 text-lg leading-relaxed font-medium"><Md x={x} /></p>)}
+          <StarChart star={s} about={chinh?.analog ?? s.short} palaces={cung} />
+        </>
+      ),
+    },
+    chinh && { id: 'do-sang', tab: 'Độ sáng', title: 'Độ sáng ở 12 cung', desc: `Sáng thì nghiêng về mặt tốt, hãm thì nghiêng về mặt xấu. Điểm theo nhóm ${CHINH_SCORE[chinh.sg].label}. Chọn một mức để thấy các cung ở mức đó.`, body: <StarBright star={chinh} /> },
+    muc.length > 0 && { id: 'tinh-chat', tab: 'Tính chất', title: 'Tính chất', desc: pair, body: <Traits muc={muc} me={shortName(s)} /> },
+    SHOW.tungCung && cung.some((p) => !isEmpty(p)) && { id: 'cac-cung', tab: 'Đọc từng cung', title: 'Đọc từng cung', desc: 'Gộp từ “Tử Vi cho người không chuyên” và “Cẩm nang tự học xem Tử Vi”.', body: <StarPalaces star={s} palaces={cung} /> },
+    SHOW.cauPhu && phu.length > 0 && { id: 'cau-phu', tab: 'Câu phú', title: `${phu.length} câu phú`, desc: 'Câu vè người xưa đặt để nhớ. Câu nào cũng kèm điều kiện, đừng tách ra đọc riêng.', body: <CauPhuList list={phu} me={saoName(s.name)} /> },
+    others.length > 0 && { id: 'cung-bo', tab: 'Sao cùng bộ', title: kin.label, body: <div className="grid grid-cols-3 gap-x-1 gap-y-4 sm:-mx-3 sm:grid-cols-4 lg:grid-cols-6">{others.map((x) => <StarPoster key={x.id} star={x} />)}</div> },
   ]
   return parts.filter((p): p is Part => !!p)
 }
@@ -148,7 +161,7 @@ function StarView({ star: s }: { star: Star }) {
   return (
     <>
       <Hero star={s} />
-      <Tabs parts={parts} />
+      <SectionTabs parts={parts} />
       <Container className="pb-20">
         {parts.map((p) => (
           <section key={p.id} id={p.id} className="scroll-mt-7 pt-10 sm:pt-14">

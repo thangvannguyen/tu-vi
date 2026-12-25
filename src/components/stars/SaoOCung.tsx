@@ -11,10 +11,11 @@ import { MAP_TONE, baseTones } from './sao-tones'
 
 const findStar = (name: string) => STARS.find((s) => s.name.replace(/ \(.*\)/, '') === name)
 
-function MiniBoard({ rows, active }: { rows: SaoRow[]; active: SaoRow | null }) {
+/** Lá số nhỏ tô sẵn chỗ tốt xấu; active: chỉ tô các Chi của dòng đang trỏ */
+export function MiniBoard({ rows, active, className }: { rows: Pick<SaoRow, 'tone' | 'chi' | 'base'>[]; active: Pick<SaoRow, 'tone' | 'chi'> | null; className?: string }) {
   const tones = baseTones(rows)
   return (
-    <div aria-hidden className="grid aspect-square w-34 shrink-0 grid-cols-4 grid-rows-4 border-t border-l border-rule text-xs font-semibold">
+    <div aria-hidden className={cn('grid aspect-square w-34 shrink-0 grid-cols-4 grid-rows-4 border-t border-l border-rule text-xs font-semibold', className)}>
       <span className="col-span-2 col-start-2 row-span-2 row-start-2 border-r border-b border-rule" />
       {CHI.map((name, c) => {
         const tone = tones[c], on = active?.chi.includes(c), [col, row] = CHI_POS[c]
@@ -45,6 +46,7 @@ function RowBody({ r }: { r: SaoRow }) {
 }
 const rowClass = 'grid w-full grid-cols-[1rem_minmax(0,1fr)] gap-x-3 px-2 py-2 text-left'
 
+/** full: dùng ngoài bài học, hiện đủ các dòng và không ghi số trang sách */
 export function SaoEntryView({ entry: e, full }: { entry: SaoEntry; full?: boolean }) {
   const rows: SaoRow[] = full ? [...e.rows, ...e.cheo] : e.rows
   const [hover, setHover] = useState<number | null>(null)
@@ -61,7 +63,7 @@ export function SaoEntryView({ entry: e, full }: { entry: SaoEntry; full?: boole
               : <span key={name}>{name}</span>
           })}
         </h3>
-        <span className="shrink-0 text-xs text-muted-foreground">tr. {e.page}</span>
+        {!full && <span className="shrink-0 text-xs text-muted-foreground">tr. {e.page}</span>}
       </header>
       <div className={cn('mt-3', board && 'gap-6 @md:flex')}>
         {board && <div className="mb-3 @md:sticky @md:top-20 @md:self-start"><MiniBoard rows={[...e.rows, ...e.cheo]} active={current == null ? null : rows[current]} /></div>}

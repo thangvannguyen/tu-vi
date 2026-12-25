@@ -16,6 +16,9 @@ const spin = (n: number, c: ReactNode) => Array.from({ length: n }, (_, i) => <g
 
 const coin = (cx: number, cy: number, r: number) => <>{o(cx, cy, r)}<circle cx={cx} cy={cy} r={r * 0.74} fill="none" stroke={cut} strokeWidth={r * 0.1} /><rect x={cx - r * 0.27} y={cy - r * 0.27} width={r * 0.54} height={r * 0.54} fill={cut} /></>
 const star = (cx: number, cy: number, r: number) => `M${cx} ${cy - r}Q${cx + r * 0.2} ${cy - r * 0.2} ${cx + r} ${cy}Q${cx + r * 0.2} ${cy + r * 0.2} ${cx} ${cy + r}Q${cx - r * 0.2} ${cy + r * 0.2} ${cx - r} ${cy}Q${cx - r * 0.2} ${cy - r * 0.2} ${cx} ${cy - r}Z`
+/** Tấm khiên của bộ Tam Giải, viền khoét để tách khỏi hình phía sau */
+const SHIELD = 'M50 12C58 19 67 22 77 22V50C77 71 66 85 50 94C34 85 23 71 23 50V22C33 22 42 19 50 12Z'
+const shield = <path d={SHIELD} fill={ink} stroke={cut} strokeWidth="4" />
 /** Người nửa thân */
 const bust = <>{o(50, 54, 15)}{f('M18 96C19 78 32 71 50 71S81 78 82 96Z')}</>
 /** Tả Phù, Hữu Bật: người đỡ một vì sao */
@@ -85,9 +88,12 @@ const ART: Record<string, ReactNode> = {
   'thieu-duong': <>{f('M22 66A28 28 0 0 1 78 66Z')}{l('M50 14V26M16 30L24 38M84 30L76 38M4 66H10M90 66H96M14 80H86M30 92H70', 6)}</>,
   'thieu-am': <>{f('M58 6A36 36 0 1 0 90 58A32 32 0 0 1 58 6Z')}{f(star(78, 26, 14))}</>,
   // Khóa mở; chìa khóa; xiềng đứt
-  'thien-giai': <>{l('M30 46V28C30 6 66 4 68 26', 9)}{f('M16 46H84V94H16Z')}{h(50, 65, 7)}{x('M50 68V82', 6)}</>,
-  'dia-giai': <>{o(28, 50, 24)}{h(24, 50, 9)}{f('M48 44H96V56H92V72H82V56H76V66H66V56H48Z')}</>,
-  'giai-than': <>{l('M40 60L30 70C16 84 -2 66 12 52L28 36C34 30 42 32 46 36M60 40L70 30C84 16 102 34 88 48L72 64C66 70 58 68 54 64', 9)}{l('M38 12L42 24M20 18L28 26M62 88L58 76M80 82L72 74', 5)}</>,
+  // Tấm khiên có cánh: che chở từ trời, đỡ tai họa
+  'thien-giai': <>{both(f('M27 30C20 30 8 26 1 14C-1 28 4 37 11 41C8 42 5 41 3 40C5 51 11 56 18 58C16 59 14 59 12 58C16 67 23 71 31 72Z'))}{shield}{k(star(50, 51, 21))}</>,
+  // Cùng tấm khiên, đứng trên đất, trong lòng có núi, hai bên cây lá: che chở từ đất
+  'dia-giai': <>{both(f('M20 84C4 80 -1 66 3 50C14 54 21 66 20 84ZM17 54C8 46 8 34 15 25C22 33 23 45 17 54Z'))}{l('M6 93H94', 7)}{shield}{k('M31 63L45 38L53 51L58 44L69 63Z')}</>,
+  // Cùng tấm khiên, trong lòng có người, hai bàn tay nâng: che chở từ người đời. Đủ bộ trời, đất, người
+  'giai-than': <>{hands}<g transform="translate(9 -7) scale(.82)">{shield}{h(50, 39, 9.5)}{k('M32 68C32 57 40 52 50 52S68 57 68 68Z')}</g></>,
   // Ánh sáng từ mây rọi xuống; ngọc quý
   'an-quang': <>{f('M26 48A16 16 0 0 1 24 16A24 24 0 0 1 68 12A18 18 0 0 1 78 48Z')}{f('M44 56H56L62 97H38ZM28 56H38L26 94L6 88ZM72 56H62L74 94L94 88Z')}</>,
   'thien-quy': <>{f('M28 14H72L94 40L50 92L6 40Z')}{x('M6 40H94M28 14L38 40L50 92L62 40L72 14M38 40L50 14L62 40', 3)}</>,

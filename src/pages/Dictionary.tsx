@@ -2,13 +2,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router'
 import { Container, EmptyState } from '@/components/common'
-import { StarCard, StarTile } from '@/components/stars'
+import { Band, RingWheel, StarPoster, TarotCard } from '@/components/stars/StarBands'
 import { Emblem } from '@/components/stars/Sign'
 import { SkyMap } from '@/components/stars/SkyMap'
-import { LOOK, kinOf, ringOf, setOf, shortName } from '@/components/stars/star-kin'
+import { LOOK, kinOf, ringOf, ringStar, setOf, shortName } from '@/components/stars/star-kin'
 import { Icon } from '@/components/icons'
 import { SearchInput } from '@/components/ui/search-input'
-import { CAT_LABEL, CHINH, PHU, STARS, chinhTinh, type Nature, type Star, type StarCat } from '@/data/stars'
+import { CAT_LABEL, CHINH, PHU, RINGS, STARS, chinhTinh, type Nature, type Star, type StarCat } from '@/data/stars'
 import { HANH_ORDER, hanhName, type HanhId } from '@/domain/ngu-hanh'
 import { Select } from '@/figures/ui/controls'
 import { norm, plainText } from '@/lib/text'
@@ -24,14 +24,49 @@ const EMPTY: Filter = { q: '', cat: 'all', nat: 'all', h: 'all' }
 /* Giữ lựa chọn và chỗ đang xem khi quay lại trang */
 let saved = EMPTY, savedY = 0
 
-/** Chia một nhóm lớn thành các bộ quen gọi: Tứ Hóa, Lục cát, Lục sát, ba vòng sao */
-function bySet(cat: StarCat, stars: Star[]): [string, Star[]][] {
-  const out = new Map<string, Star[]>()
-  for (const s of stars) {
-    const name = cat === 'tq' ? (setOf(s) ?? 'Lộc Tồn và Thiên Mã') : cat === 'vong' ? (ringOf(s)?.ring.name ?? '') : ''
-    out.set(name, [...(out.get(name) ?? []), s])
-  }
-  return [...out]
+interface Group { title: string; note?: string; big?: boolean; ring?: (typeof RINGS)[keyof typeof RINGS]; has: (s: Star) => boolean }
+/** Các bộ sao từ quan trọng tới ít quan trọng */
+const GROUPS: Group[] = [
+  { title: 'Tứ Hóa', note: 'Bốn sao biến hóa theo Can năm sinh.', big: true, has: (s) => setOf(s) === 'Tứ Hóa' },
+  { title: 'Lục cát', note: 'Sáu sao phù trợ, đi theo từng đôi.', big: true, has: (s) => setOf(s) === 'Lục cát' },
+  { title: 'Lộc Tồn và Thiên Mã', big: true, has: (s) => s.cat === 'tq' && !setOf(s) },
+  { title: 'Lục sát', note: 'Sáu sao dữ, cũng đi theo từng đôi.', big: true, has: (s) => setOf(s) === 'Lục sát' },
+  { title: 'Trung tinh ít quan trọng', has: (s) => s.cat === 'ti' },
+  { title: 'Vòng Thái Tuế', ring: RINGS.thaiTue, has: (s) => s.cat === 'vong' && ringOf(s)?.ring === RINGS.thaiTue },
+  { title: 'Vòng Tràng Sinh', ring: RINGS.truongSinh, has: (s) => s.cat === 'vong' && ringOf(s)?.ring === RINGS.truongSinh },
+  { title: 'Vòng Bác Sĩ', ring: RINGS.bacSi, has: (s) => s.cat === 'vong' && ringOf(s)?.ring === RINGS.bacSi },
+  { title: 'Phụ tinh nhỏ', has: (s) => s.cat === 'phu' },
+  { title: 'Tuần và Triệt', note: 'Không phải sao, mà như hai cánh cửa.', big: true, has: (s) => s.cat === 'tt' },
+]
+
+const Posters = ({ stars, big }: { stars: Star[]; big?: boolean }) => (
+  <div className={cn('-mx-1.5 grid sm:-mx-3', big ? cn('grid-cols-2 gap-x-1 gap-y-4 lg:gap-y-6', stars.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : 'grid-cols-3 gap-x-1 gap-y-4 sm:grid-cols-4 lg:grid-cols-5 lg:gap-y-5')}>{stars.map((s) => <StarPoster key={s.id} star={s} big={big} />)}</div>
+)
+
+/** Xếp theo bộ */
+function BySet({ list, filtered }: { list: Star[]; filtered: boolean }) {
+  const chinh = list.filter((s) => s.cat === 'chinh')
+  return (
+    <>
+      {chinh.length > 0 && (
+        <Band wide title={filtered ? 'Chính tinh' : '14 chính tinh'} note="Những sao quyết định nhiều nhất trên lá số.">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:mt-9 lg:grid-cols-7">{chinh.map((s) => <TarotCard key={s.id} star={chinhTinh(s.id)!} />)}</div>
+        </Band>
+      )}
+      {GROUPS.map((g) => {
+        const stars = list.filter(g.has)
+        if (!stars.length) return null
+        // Không lọc thì vòng hiện đủ 12 sao, kể cả sao đã có ở nhóm trung tinh
+        const ring = !filtered && g.ring, all = ring ? ring.stars.flatMap((x) => ringStar(x) ?? []) : stars
+        return (
+          <Band key={g.title} title={g.title} note={g.ring ? `${g.ring.basis}.` : g.note}>
+            {ring && <div className="max-lg:hidden"><RingWheel ring={ring} /></div>}
+            <div className={ring ? 'lg:hidden' : undefined}><Posters stars={all} big={g.big} /></div>
+          </Band>
+        )
+      })}
+    </>
+  )
 }
 
 const Chip = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) => (
@@ -105,29 +140,15 @@ export default function Dictionary() {
         </Container>
       </div>
 
-      <Container className="min-h-svh pb-20">
-        <p className={cn('flex min-h-12 items-center gap-3 text-sm text-muted-foreground', !filtered && 'sr-only')} aria-live="polite">
-          {list.length} sao khớp {filtered && <button type="button" className="min-h-11 font-semibold text-primary underline underline-offset-4" onClick={() => set(EMPTY)}>Bỏ lọc</button>}
-        </p>
+      <div className="min-h-svh">
+        <Container>
+          <p className={cn('flex items-center gap-3 text-sm text-muted-foreground', filtered && 'min-h-11 pt-3')} aria-live="polite">
+            {filtered && <>{list.length} sao khớp <button type="button" className="min-h-11 font-semibold text-primary underline underline-offset-4" onClick={() => set(EMPTY)}>Bỏ lọc</button></>}
+          </p>
         {!list.length && <EmptyState title="Không tìm thấy sao phù hợp"><p className="mt-1 text-sm text-muted-foreground">Bỏ bớt bộ lọc hoặc gõ tên khác.</p></EmptyState>}
-        {CATS.map((cat) => {
-          const stars = list.filter((s) => s.cat === cat)
-          if (!stars.length) return null
-          return (
-            <section key={cat} className={cn('mb-12', !filtered && 'pt-8')}>
-              <h2 className="text-3xl font-bold text-primary">{CAT_LABEL[cat]}</h2>
-              {cat === 'chinh'
-                ? <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">{stars.map((s) => <StarCard key={s.id} star={chinhTinh(s.id)!} />)}</div>
-                : bySet(cat, stars).map(([name, group]) => (
-                  <div key={name} className="mt-4">
-                    {name && <h3 className="mb-2.5 font-semibold">{name}</h3>}
-                    <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3">{group.map((s) => <StarTile key={s.id} star={s} />)}</div>
-                  </div>
-                ))}
-            </section>
-          )
-        })}
-      </Container>
+        </Container>
+        <BySet list={list} filtered={filtered} />
+      </div>
     </>
   )
 }
