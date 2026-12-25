@@ -44,7 +44,7 @@ export function SiteLayout() {
     <div className="flex min-h-svh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-sun focus:px-3 focus:py-2 focus:text-sun-foreground">Bỏ qua, tới nội dung</a>
       <header className="sticky top-0 z-40 bg-panel text-panel-foreground">
-        <div className="mx-auto flex h-14 max-w-[84rem] items-stretch gap-6 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-14 max-w-[84rem] items-stretch gap-2 px-4 sm:gap-6 sm:px-6 lg:px-10">
           <Link to="/" aria-label="Tử Vi Học Đường, trang chủ" className="flex shrink-0 items-center"><Brand /></Link>
           <nav aria-label="Chính" className="hidden items-stretch gap-5 md:flex">
             {NAV.map((n) => (

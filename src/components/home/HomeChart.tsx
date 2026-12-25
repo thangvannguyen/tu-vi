@@ -9,14 +9,10 @@ import { CHI, CHI_POS, tamHop, xungChieu } from '@/domain/dia-chi'
 import { BRIGHT, cungAt as cungOf } from '@/domain/la-so'
 import { cn } from '@/lib/utils'
 import { CungArt } from './cung-art'
+import { ASK } from './cung-ask'
 
 const MENH = 3
 const POS: Record<string, number> = { 'tu-vi': 5, 'thien-co': 4, 'thai-duong': 2, 'vu-khuc': 1, 'thien-dong': 0, 'liem-trinh': 9, 'thien-phu': 11, 'thai-am': 0, 'tham-lang': 1, 'cu-mon': 2, 'thien-tuong': 3, 'thien-luong': 4, 'that-sat': 5, 'pha-quan': 9 }
-const ASK: Record<string, string> = {
-  'Mệnh': 'Mình là người thế nào?', 'Phụ Mẫu': 'Cha mẹ và mình ra sao?', 'Phúc Đức': 'Dòng họ để lại phúc gì?', 'Điền Trạch': 'Nhà cửa, đất đai thế nào?',
-  'Quan Lộc': 'Hợp nghề gì?', 'Nô Bộc': 'Bạn bè có giúp mình?', 'Thiên Di': 'Ra ngoài thuận hay khó?', 'Tật Ách': 'Cần giữ sức khỏe ở đâu?',
-  'Tài Bạch': 'Tiền đến từ đâu?', 'Tử Tức': 'Con cái thế nào?', 'Phu Thê': 'Hôn nhân ra sao?', 'Huynh Đệ': 'Anh chị em có hòa thuận?',
-}
 const cungAt = (chi: number) => cungOf(chi, MENH).name
 const starsAt = (chi: number) => CHINH.filter((s) => POS[s.id] === chi).map((s) => ({ id: s.id, name: s.name.replace(/ \(.*\)/, ''), bright: BRIGHT[brightAt(s, chi)].name.toLowerCase() }))
 /** Điểm của một cung trên mép ô giữa (lưới 4 × 4) */

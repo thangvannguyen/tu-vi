@@ -1,11 +1,11 @@
 /* Nghĩa đầy đủ của một sao theo sách nhập môn: các mục chung, rồi từng cung */
 import { Md } from '@/components/content/Md'
 import { Icon } from '@/components/icons'
-import type { Muc, SaoNhapMon } from '@/data/sao-nhap-mon'
+import { hasBody, type Muc, type SaoNhapMon } from '@/data/sao-nhap-mon'
 import { cn } from '@/lib/utils'
 import { MAP_TONE } from './sao-tones'
 
-function MucView({ muc: m }: { muc: Muc }) {
+export function MucView({ muc: m }: { muc: Muc }) {
   return (
     <section className="@container border-b py-5"><div className={cn('grid gap-x-8 gap-y-2', m.title && '@2xl:grid-cols-[11rem_minmax(0,1fr)]')}>
       {m.title && <h3 className="font-sans text-[1em] leading-snug font-bold text-foreground">{m.title}</h3>}
@@ -36,7 +36,6 @@ function MucView({ muc: m }: { muc: Muc }) {
   )
 }
 
-const hasBody = (m: Muc) => m.ps.length + m.rows.length + m.phu.length + m.notes.length > 0
 
 export function SaoNhapMonView({ sao }: { sao: SaoNhapMon }) {
   const muc = sao.muc.filter(hasBody), cung = muc.filter((m) => m.cung)

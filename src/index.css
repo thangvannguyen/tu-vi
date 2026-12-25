@@ -249,6 +249,14 @@ select {
 @keyframes tl-roam { 0%, 12%, 100% { transform: translate(12.5px, 62.5px); } 20%, 32% { transform: translate(12.5px, 12.5px); } 40%, 52% { transform: translate(62.5px, 12.5px); } 60%, 72% { transform: translate(87.5px, 62.5px); } 80%, 92% { transform: translate(37.5px, 87.5px); } }
 @keyframes tl-turn { 0%, 14% { transform: rotate(0); } 25%, 39% { transform: rotate(90deg); } 50%, 64% { transform: rotate(180deg); } 75%, 89% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
 
+/* Từ điển sao: sao trên bản đồ nhấp nháy, quỹ đạo quanh biểu tượng quay chậm */
+@media (prefers-reduced-motion: no-preference) {
+  .sky-ray { animation: sky-ray 5s ease-in-out infinite; }
+  .star-orbit { animation: star-orbit 120s linear infinite; }
+}
+@keyframes sky-ray { 50% { opacity: .35; } }
+@keyframes star-orbit { to { transform: rotate(360deg); } }
+
 /* =========================================================
    Chế độ đọc sách (components/book). Để ngoài @layer vì phải đè các lớp Tailwind có sẵn trong khối bài học
    ========================================================= */

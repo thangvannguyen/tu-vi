@@ -71,6 +71,11 @@ const ART: Record<string, { bg: string; ink: string; art: ReactNode }> = {
     <circle cx="28" cy="24" r="13" fill={R} />
     {[[36, 14, 7], [50, 0, 8], [65, 20, 7]].map(([x, y, w]) => <g key={x}><rect x={x - w / 2} y={y} width={w} height={78 - y} fill="#8fd08a" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${x - w / 2 - 1.500} ${y + 14 + i * 17}h${w + 3}`} stroke={P} strokeWidth="1.8" />)}</g>)}
     <Leaf x={54} y={18} a={-28} color={C} /><Leaf x={54} y={18} a={14} color={G} /><Leaf x={69} y={38} a={-20} color={G} /><Leaf x={69} y={38} a={28} color={C} /><Leaf x={32} y={48} a={200} color={C} /><Leaf x={32} y={48} a={158} color={G} /><Leaf x={46} y={36} a={196} color={G} /></> },
+  // Đồng hồ cát giữa vòng mặt trời, mặt trăng (dùng ở trang sao, không nằm trong 12 cung)
+  'Hạn': { bg: M, ink: C, art: <>
+    <circle cx="50" cy="38" r="33" fill={P} /><path d="M50 5A33 33 0 0 1 50 71Z" fill={G} />
+    <path d="M36 16H64C64 30 55 34 52 39C55 44 64 48 64 62H36C36 48 45 44 48 39C45 34 36 30 36 16Z" fill={C} stroke={P} strokeWidth="2" /><path d="M40 24H60C58 31 53 33 50 38C47 33 42 31 40 24ZM39 60C41 53 47 52 50 47C53 52 59 53 61 60Z" fill={R} /><path d="M50 38V48" stroke={R} strokeWidth="1.6" />
+    <rect x="31" y="10" width="38" height="7" rx="2" fill={R} stroke={P} strokeWidth="2" /><rect x="31" y="61" width="38" height="7" rx="2" fill={R} stroke={P} strokeWidth="2" /></> },
 }
 
 /** Tranh và tên của một cung, phủ kín ô chứa nó */
@@ -82,4 +87,9 @@ export function CungArt({ cung }: { cung: string }) {
       <span className="absolute inset-x-0 bottom-0 flex h-1/4 items-center justify-center font-heading text-[clamp(.8rem,3.5vw,1.35rem)] leading-none font-bold whitespace-nowrap lg:text-[clamp(1rem,1.5vw,1.35rem)]">{cung}</span>
     </span>
   )
+}
+
+/** Chỉ tranh, không tên: khung 100 × 76 */
+export function CungPicture({ cung, className }: { cung: string; className?: string }) {
+  return <svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice" aria-hidden className={className} style={{ background: ART[cung].bg }}>{ART[cung].art}</svg>
 }
