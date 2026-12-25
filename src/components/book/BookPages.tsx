@@ -23,10 +23,12 @@ interface Props {
   tail: string
   /** điện thoại: một trang phủ kín màn hình, dàn chữ chặt hơn */
   phone: boolean
+  /** bảng điều khiển đang mở: trang sách thu nhỏ thành tấm thẻ (chỉ trên điện thoại) */
+  lifted: boolean
   /** chạm giữa trang */
   onTap: () => void
-  /** tờ giấy bắt đầu được nhấc lên */
-  onLift: () => void
+  /** vuốt dọc trên trang: 1 là vuốt lên, -1 là vuốt xuống */
+  onPull: (d: 1 | -1) => void
   /** màu bìa, ló ra quanh ruột sách */
   cover: string
   /** đã đọc bao nhiêu phần cuốn sách (0 → 1): chia độ dày hai bên */
@@ -126,10 +128,10 @@ function layout(aw: number, ah: number, px: number, phone: boolean): PageBox {
   const bare = phone
   const w = bare ? aw : Math.min(aw - 48, Math.floor(Math.max(ah * 0.8, px * 36 + 112)))
   const side = bare ? Math.max(18, Math.floor((aw - px * 36) / 2)) : 56, tb = 36
-  return { cols: 1, w, h: bare ? ah : ah - 16, outer: side, inner: side, top: bare ? 6 : tb, bottom: bare ? 24 : tb, colW: w - side * 2, gap: 48, bare }
+  return { cols: 1, w, h: bare ? ah : ah - 16, outer: side, inner: side, top: bare ? 6 : tb, bottom: bare ? 40 : tb, colW: w - side * 2, gap: 48, bare }
 }
 
-export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onLift, cover, depth, takeLeaving, onInfo, onEdge, children }: Props) {
+export function BookPages({ ref, startAt, fontPx, heads, tail, phone, lifted, onTap, onPull, cover, depth, takeLeaving, onInfo, onEdge, children }: Props) {
   const area = useRef<HTMLDivElement>(null), book = useRef<HTMLDivElement>(null)
   const view = useRef<HTMLDivElement>(null), flow = useRef<HTMLDivElement>(null), end = useRef<HTMLSpanElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
@@ -149,6 +151,19 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+
+  /** Đo đạc khi trang đang thu nhỏ: trả về cỡ thật trong lúc đo, nếu không tọa độ sẽ sai theo tỉ lệ */
+  const flat = useCallback(<T,>(measure: () => T): T => {
+    const el = area.current!
+    if (!phone) return measure()
+    el.style.transition = 'none'
+    el.style.transform = 'none'
+    try { return measure() } finally {
+      el.style.transform = ''
+      void el.offsetWidth
+      el.style.transition = ''
+    }
+  }, [phone])
 
   /* Đếm cột bằng vị trí của mốc đặt cuối bài */
   const count = useCallback(() => {
@@ -170,22 +185,22 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
       const n = count(), last = Math.ceil(n / cols) - 1
       setPos({ columns: n, page: Math.min(last, Math.floor((at.current * n + 0.01) / cols)) })
     }
-    place()
+    flat(place)
     let live = true
-    document.fonts.ready.then(() => { if (live) place() })
+    document.fonts.ready.then(() => { if (live) flat(place) })
     return () => { live = false; drop() }
-  }, [size, box, cols, colW, gap, fontPx, count])
+  }, [size, box, cols, colW, gap, fontPx, count, flat])
 
   // Bấm sơ đồ làm nội dung dài ra hay ngắn lại: đếm lại, đứng yên ở trang đang xem
   useEffect(() => {
     let raf = 0
     const mo = new MutationObserver(() => {
       cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => { const n = count(); setPos((p) => (p.columns === n ? p : { columns: n, page: Math.min(p.page, Math.ceil(n / cols) - 1) })) })
+      raf = requestAnimationFrame(() => { const n = flat(count); setPos((p) => (p.columns === n ? p : { columns: n, page: Math.min(p.page, Math.ceil(n / cols) - 1) })) })
     })
     mo.observe(flow.current!, { subtree: true, childList: true, characterData: true, attributes: true })
     return () => { mo.disconnect(); cancelAnimationFrame(raf) }
-  }, [count, cols])
+  }, [count, cols, flat])
 
   useLayoutEffect(() => { view.current!.scrollTo({ left: page * step, behavior: 'instant' }) }, [page, step])
   useEffect(() => {
@@ -223,7 +238,6 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
     const to = page + d
     if (to < 0 || to >= pages) return null
     drop()
-    onLift()
     const fold = new PageFold(book.current!, box, opening(Math.min(page, to)), opening(Math.max(page, to)), d > 0 ? 'a' : 'b', top ? 0 : box.h)
     return (turning.current = { fold, d, to, landing: false, raf: 0 })
   }
@@ -283,24 +297,39 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
   useEffect(() => () => drop(), [])
 
   /* Kéo tờ giấy: cảm ứng thì ở đâu cũng được, chuột thì ở mép ngoài trang sách (để chữ vẫn bôi đen được) */
-  const drag = useRef<{ id: number; x: number; y: number; from: Pt; t: Turning | null; edge: 1 | -1 | 0; vx: number; lx: number; lt: number } | null>(null)
+  const drag = useRef<{ id: number; x: number; y: number; from: Pt; t: Turning | null; edge: 1 | -1 | 0; k: number; vx: number; lx: number; lt: number } | null>(null)
   const dragged = useRef(false)
+  /* Ghi lúc đặt ngón tay xuống: Safari trên iPhone không cho biết loại con trỏ trong sự kiện click */
+  const press = useRef({ mouse: false, selecting: false })
+  const selecting = () => !window.getSelection()?.isCollapsed
   const isTop = (y: number) => { const r = book.current!.getBoundingClientRect(); return y < r.top + r.height / 2 }
   const onPointerDown = (e: React.PointerEvent) => {
     const edge = Number((e.target as Element).closest<HTMLElement>('[data-edge]')?.dataset.edge ?? 0) as 1 | -1 | 0
     dragged.current = false
     if (!e.isPrimary) { if (drag.current?.t) release(drag.current.t, false); drag.current = null; return }
+    press.current = { mouse: e.pointerType === 'mouse', selecting: selecting() }
     if (e.button || (e.pointerType === 'mouse' && !edge)) return
     if ((e.target as Element).closest('input') || innerScroller(e.target, area.current!, 'x')) return
-    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: { x: 0, y: 0 }, t: null, edge, vx: 0, lx: e.clientX, lt: e.timeStamp }
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: { x: 0, y: 0 }, t: null, edge, k: book.current!.getBoundingClientRect().width / (box.w * cols), vx: 0, lx: e.clientX, lt: e.timeStamp }
   }
   const onPointerMove = (e: React.PointerEvent) => {
     const s = drag.current
     if (!s || s.id !== e.pointerId) return
     const dx = e.clientX - s.x, dy = e.clientY - s.y
     if (!s.t) {
-      if (Math.abs(dx) < 8) return
-      if (Math.abs(dx) < Math.abs(dy) * 1.2 || (e.pointerType !== 'mouse' && !window.getSelection()?.isCollapsed)) { if (Math.abs(dy) > 24) drag.current = null; return }
+      // Đang giữ để bôi đen chữ thì thôi; vùng bôi đen có sẵn từ trước không được cản việc lật
+      if (!press.current.mouse && selecting()) {
+        if (!press.current.selecting) { drag.current = null; return }
+        window.getSelection()?.removeAllRanges()
+      }
+      if (Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+        drag.current = null
+        if (!box.bare || innerScroller(e.target, area.current!, 'y')) return
+        dragged.current = true
+        onPull(dy < 0 ? 1 : -1)
+        return
+      }
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return
       const d = dx < 0 ? 1 : -1, held = turning.current
       if (s.edge && s.edge !== d) return
       dragged.current = true
@@ -315,8 +344,8 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
     if (turning.current !== s.t) { drag.current = null; return }
     if (e.timeStamp > s.lt) { s.vx = 0.6 * ((e.clientX - s.lx) / (e.timeStamp - s.lt)) + 0.4 * s.vx; s.lx = e.clientX; s.lt = e.timeStamp }
     // Một trang: nếp gấp đi theo ngón tay; hai trang: góc giấy đi theo con trỏ
-    const gain = cols === 1 ? 2 : 1
-    s.t.fold.move({ x: s.from.x + dx * gain, y: s.from.y + dy * (cols === 1 ? 0.6 : 1) })
+    const gain = (cols === 1 ? 2 : 1) / s.k
+    s.t.fold.move({ x: s.from.x + dx * gain, y: s.from.y + dy * (cols === 1 ? 0.6 : 1) / s.k })
   }
   const onPointerUp = (e: React.PointerEvent) => {
     const s = drag.current
@@ -336,13 +365,18 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
   const onLeave = () => { const t = turning.current; if (t && !t.landing && !drag.current?.t) release(t, false) }
 
   const onClickCapture = (e: React.MouseEvent) => { if (dragged.current) { dragged.current = false; e.preventDefault(); e.stopPropagation() } }
-  /* Chạm mép trái, mép phải trên màn hình cảm ứng */
+  /* Chạm mép trái, mép phải: lật trang. Chạm giữa, sát mép trên hay mép dưới: gọi bảng điều khiển */
   const onClick = (e: React.MouseEvent) => {
-    if ((e.nativeEvent as PointerEvent).pointerType !== 'touch') return
+    const { mouse, selecting: had } = press.current
+    if (mouse && !box.bare) return
+    if (lifted) { onTap(); return }
     // Trong hình: chỗ bấm được (con trỏ bàn tay) thì để cho hình, chỗ còn lại vẫn lật trang
-    if ((e.target as Element).closest(TAP_IGNORE) || getComputedStyle(e.target as Element).cursor === 'pointer' || !window.getSelection()?.isCollapsed) return
-    const x = e.clientX / window.innerWidth
-    if (x < 0.28) turn(-1)
+    if ((e.target as Element).closest(TAP_IGNORE) || getComputedStyle(e.target as Element).cursor === 'pointer') return
+    // Chạm khi đang bôi đen chữ: chỉ bỏ bôi đen
+    if (had || selecting()) { if (!mouse) window.getSelection()?.removeAllRanges(); return }
+    const r = area.current!.getBoundingClientRect(), x = (e.clientX - r.left) / r.width
+    if (box.bare && (e.clientY - r.top < 48 || r.bottom - e.clientY < 48)) onTap()
+    else if (x < 0.28) turn(-1)
     else if (x > 0.72) turn(1)
     else onTap()
   }
@@ -393,7 +427,7 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
   )
 
   return (
-    <div ref={area} className="bk-area" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
+    <div ref={area} className={cn('bk-area', phone && 'bk-area-phone', phone && lifted && 'bk-lifted')} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
       onClickCapture={onClickCapture} onClick={onClick} onWheel={onWheel}>
       <div ref={book} className={cn('bk', two && 'bk-two', box.bare && 'bk-bare')}
         style={{ width: box.w * cols, height: box.h, '--cover': cover, '--read': `${2 + depth * 8}px`, '--left': `${2 + (1 - depth) * 8}px` } as React.CSSProperties}>
@@ -402,7 +436,7 @@ export function BookPages({ ref, startAt, fontPx, heads, tail, phone, onTap, onL
         {/* py-2: dấu của chữ ở dòng đầu trang nhô khỏi cột, chừa chỗ để không bị cắt */}
         <div ref={view} onScroll={onScroll} onFocus={onFocus} className="bk-view"
           style={{ left: box.outer, top: box.top, bottom: box.bottom, width: step - gap }}>
-          <div ref={flow} className={cn('book', !columns && 'invisible', colW >= fontPx * 25 && 'book-justify', box.bare && 'book-phone')}
+          <div ref={flow} inert={phone && lifted} className={cn('book', !columns && 'invisible', colW >= fontPx * 25 && 'book-justify', box.bare && 'book-phone')}
             style={{ columnWidth: colW, columnGap: gap, columnFill: 'auto', fontSize: fontPx, '--page-h': `${box.h - box.top - box.bottom - 16}px` } as React.CSSProperties}>
             {children}
             <span ref={end} aria-hidden className="block h-0" />

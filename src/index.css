@@ -394,20 +394,58 @@ select {
    Trang sách trên điện thoại: khổ nhỏ như sách bỏ túi, dàn chặt.
    Tên mục và lời giải đi liền một dòng thay vì mỗi thứ một dòng
    ========================================================= */
-.bk-foot { position: absolute; inset: auto 0 0; display: flex; gap: 1rem; height: 22px; font-size: 11px; line-height: 16px; color: var(--muted-foreground); }
+.bk-foot { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 1rem; height: 44px; font-size: 11px; line-height: 16px; color: var(--muted-foreground); }
 .bk-foot > :first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bk-foot > :last-child { font-variant-numeric: tabular-nums; }
+.bk-foot > :last-child { margin-right: 32px; font-variant-numeric: tabular-nums; }
 
-/* Thanh công cụ nằm đè lên trang, chỉ hiện khi chạm giữa trang (hoặc khi dùng bàn phím) */
-.bk-bar { transition: transform .22s ease-out, opacity .22s, visibility .22s; }
-@media (max-width: 639px), (max-height: 499px) {
-  .bk-reader { background: var(--background); }
-  .bk-bar { position: absolute; inset-inline: 0; z-index: 20; background: var(--popover); color: var(--popover-foreground); }
-  .bk-bar-top { top: 0; padding-top: env(safe-area-inset-top); box-shadow: 0 1px 0 var(--border), 0 6px 18px rgb(var(--shadow) / .14); }
-  .bk-bar-bottom { bottom: 0; box-shadow: 0 -1px 0 var(--border), 0 -6px 18px rgb(var(--shadow) / .14); }
-  .bk-bar[data-off]:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
-  .bk-bar-top[data-off]:not(:has(:focus-visible)) { transform: translateY(-100%); }
-  .bk-bar-bottom[data-off]:not(:has(:focus-visible)) { transform: translateY(100%); }
+/* Điện thoại: bảng điều khiển mở ra thì trang sách thu lại thành tấm thẻ ở giữa (--bk-k, --bk-y do ReadPhone đo) */
+.bk-area-phone { touch-action: pinch-zoom; transition: transform .42s cubic-bezier(.22, 1, .36, 1); }
+.bk-area-phone .bk-view { touch-action: pinch-zoom; }
+.bk-lifted { transform: translateY(var(--bk-y, 0)) scale(var(--bk-k, .7)); }
+.bk-area-phone .bk { border-radius: 0; transition: border-radius .42s, box-shadow .42s; }
+.bk-lifted .bk { border-radius: 18px; box-shadow: 0 2px 6px rgb(var(--shadow) / .22), 0 30px 60px -18px rgb(var(--shadow) / .6); }
+.bk-lifted .bk > .bk-page { border-radius: 18px; }
+[data-paper="toi"] .bk-lifted .bk { box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 30px 60px -18px #000; }
+.bk-phone { background: var(--background); transition: background-color .42s; }
+.bk-phone[data-open] { background: var(--desk); }
+
+.bk-top, .bk-deck { position: absolute; inset-inline: 0; z-index: 20; color: var(--popover-foreground); transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .25s, visibility .42s; }
+.bk-top { top: 0; padding-top: env(safe-area-inset-top); }
+.bk-deck { bottom: 0; padding: .75rem max(1rem, env(safe-area-inset-right)) calc(.75rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-radius: 22px 22px 0 0; background: var(--popover); box-shadow: 0 -1px 0 var(--border), 0 -12px 36px rgb(var(--shadow) / .16); }
+.bk-phone:not([data-open]) .bk-top { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+.bk-phone:not([data-open]) .bk-deck { transform: translateY(105%); opacity: 0; visibility: hidden; }
+.bk-deck-grid { display: grid; gap: .625rem; }
+
+/* Hai nút lật nằm ở khoảng trống hai bên tấm thẻ */
+.bk-side { position: absolute; z-index: 15; top: var(--bk-mid, 45%); width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; border-radius: 999px; color: var(--foreground); transition: opacity .25s, transform .42s cubic-bezier(.22, 1, .36, 1), visibility .42s; }
+.bk-side:active { background: rgb(var(--shadow) / .14); }
+.bk-side:disabled { opacity: .25; }
+.bk-phone:not([data-open]) .bk-side { opacity: 0; visibility: hidden; transform: scale(.6); }
+
+/* Nút luôn có mặt ở góc trang; vòng quanh nút là phần sách đã đọc */
+.bk-knob { position: absolute; right: 6px; bottom: 0; z-index: 12; width: 44px; height: 44px; display: grid; place-items: center; color: var(--foreground); transition: opacity .2s, transform .3s, visibility .3s; }
+.bk-knob > svg:first-child { position: absolute; inset: 4px; width: 36px; height: 36px; transform: rotate(-90deg); }
+.bk-knob:active { transform: scale(.9); }
+.bk-phone[data-open] .bk-knob { opacity: 0; visibility: hidden; transform: scale(.6); }
+
+/* Thanh trượt trang */
+.bk-range { appearance: none; display: block; width: 100%; height: 36px; margin: 0; background: none; cursor: pointer; touch-action: none; }
+.bk-range::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--primary) var(--p), rgb(var(--shadow) / .18) var(--p)); }
+.bk-range::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--primary) var(--p), rgb(var(--shadow) / .18) var(--p)); }
+[data-paper="toi"] .bk-range { --shadow: 255 255 255; }
+.bk-range::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 99px; border: 3px solid var(--popover); background: var(--primary); box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.bk-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 99px; border: 3px solid var(--popover); background: var(--primary); box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.bk-range:disabled { opacity: .4; }
+
+/* Lời chỉ dẫn lần đầu */
+.bk-hint { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-columns: 28% 1fr 28%; padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); background: rgb(24 9 21 / .95); color: #fff; animation: bk-hint .3s ease-out; }
+@keyframes bk-hint { from { opacity: 0; } }
+
+/* Điện thoại xoay ngang: bảng điều khiển dàn thành hai cột cho thấp lại */
+@media (max-height: 499px) {
+  .bk-deck { padding-top: .5rem; padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  .bk-deck-grid { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; align-items: center; }
+  .bk-deck-lessons { display: none !important; }
 }
 
 .book-phone { line-height: 1.5; }
