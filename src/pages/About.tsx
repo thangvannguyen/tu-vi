@@ -18,7 +18,7 @@ import { flatLessons } from '@/lib/courses'
 import { useTitle } from '@/lib/use-title'
 
 const H2 = 'text-5xl leading-[.95] font-extrabold text-balance sm:text-6xl'
-const FIRST = COURSES.find((c) => c.id === 'tvnkc')!
+const FIRST = COURSES.find((c) => c.id === 'nhap-mon')!
 
 function Start() {
   const book = useRef<HTMLDivElement>(null), seen = useInView(book, { amount: 0.5, once: true })
@@ -39,7 +39,7 @@ function Start() {
               </li>
             ))}
           </ol>
-          <Button size="lg" className="mt-7 bg-[#2b0a24] text-white hover:bg-[#431238]" asChild><Link to={`/hoc/tvnkc/${flatLessons('tvnkc')[0].id}`}>Học bài 1 ngay <Icon name="right" /></Link></Button>
+          <Button size="lg" className="mt-7 bg-[#2b0a24] text-white hover:bg-[#431238]" asChild><Link to={`/hoc/nhap-mon/${flatLessons('nhap-mon')[0].id}`}>Học bài 1 ngay <Icon name="right" /></Link></Button>
         </div>
       </Container>
     </section>

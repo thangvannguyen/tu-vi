@@ -33,7 +33,7 @@ export function FiveParts() {
             </motion.li>
           ))}
         </ol>
-        <p className="col-span-6 row-start-3 mt-4 mb-10 max-w-xl leading-relaxed lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mb-12 lg:max-w-sm lg:self-end">Lá số cho thấy rõ hai điều đầu, để biết mình đang cầm gì trong tay và dồn sức vào ba điều sau. <Link to="/hoc/tvnkc/giai-phap-cai-so-toan-dien" className="font-semibold underline underline-offset-4">Đọc bài về cải số</Link></p>
+        <p className="col-span-6 row-start-3 mt-4 mb-10 max-w-xl leading-relaxed lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mb-12 lg:max-w-sm lg:self-end">Lá số cho thấy rõ hai điều đầu, để biết mình đang cầm gì trong tay và dồn sức vào ba điều sau. <Link to="/hoc/nhap-mon/giai-phap-cai-so-toan-dien" className="font-semibold underline underline-offset-4">Đọc bài về cải số</Link></p>
       </Container>
     </section>
   )

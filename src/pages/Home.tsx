@@ -16,7 +16,7 @@ import { useTitle } from '@/lib/use-title'
 function Hero() {
   // Đã học dở thì nút chính mở lại đúng bài đó
   const last = useLast(), lastLesson = last ? flatLessons(last.c).find((l) => l.id === last.l) : undefined
-  const to = lastLesson ? `/hoc/${last!.c}/${lastLesson.id}` : `/hoc/tvnkc/${flatLessons('tvnkc')[0].id}`
+  const to = lastLesson ? `/hoc/${last!.c}/${lastLesson.id}` : `/hoc/nhap-mon/${flatLessons('nhap-mon')[0].id}`
   return (
     <section className="relative isolate overflow-hidden bg-[#1d0519] text-panel-foreground">
       <NightSky className="absolute inset-0 -z-10 size-full" />

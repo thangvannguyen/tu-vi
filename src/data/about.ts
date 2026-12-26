@@ -37,7 +37,7 @@ export const MYTHS = [
 ]
 
 export const STEPS = [
-  { to: '/khoa-hoc/tvnkc', t: 'Đọc quyển Nhập Môn', x: 'Đi từ khái niệm vận mệnh đến cách đọc và chấm điểm lá số.' },
+  { to: '/khoa-hoc/nhap-mon', t: 'Đọc quyển Nhập Môn', x: 'Đi từ khái niệm vận mệnh đến cách đọc và chấm điểm lá số.' },
   { to: '/thuat-ngu', t: 'Gặp từ lạ thì tra hình', x: 'Mỗi thuật ngữ có một hình vẽ và một lời giải thích ngắn.' },
   { to: '/tra-cuu', t: 'Tra nghĩa từng sao', x: '111 sao, mỗi sao có ý chính ở cả 12 cung.' },
   { to: '/cong-cu', t: 'Tự tay tính thử', x: 'Đổi giờ sinh, an sao, chấm điểm cung và đại vận.' },

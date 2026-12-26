@@ -14,9 +14,9 @@ import { useTitle } from '@/lib/use-title'
 
 /* Người học tự nhận mình ở đâu để chọn quyển */
 const WHO: Record<string, string> = {
-  tvnkc: 'Mình chưa biết gì về Tử Vi',
-  'cntv-q1': 'Mình đọc được lá số, muốn hiểu từng sao',
-  'cntv-q2': 'Mình thuộc sao rồi, muốn tự an sao và luận sâu',
+  'nhap-mon': 'Mình chưa biết gì về Tử Vi',
+  'can-ban': 'Mình đọc được lá số, muốn hiểu từng sao',
+  'chuyen-sau': 'Mình thuộc sao rồi, muốn tự an sao và luận sâu',
 }
 
 export default function Courses() {

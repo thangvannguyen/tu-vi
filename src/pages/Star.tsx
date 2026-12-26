@@ -97,7 +97,7 @@ function Overview({ star: s }: { star: Star }) {
             <h3 className="text-xl font-bold">Sao thứ {r.at + 1} của {r.ring.name}{r.ring.meanings && `: ${r.ring.meanings[r.at]}`}</h3>
             <p className="mt-1 text-muted-foreground">{r.ring.basis}.</p>
             <p className="mt-4 leading-relaxed"><b>Nhóm {group.name}.</b> {group.text}</p>
-            <p className="mt-4"><TextLink to="/hoc/tvnkc/ba-vong-sao">Đọc bài “Ba vòng sao”</TextLink></p>
+            <p className="mt-4"><TextLink to="/hoc/nhap-mon/ba-vong-sao">Đọc bài “Ba vòng sao”</TextLink></p>
           </div>
         </div>
       )}
@@ -125,7 +125,7 @@ function CauPhuList({ list, me }: { list: CauPhu[]; me: string }) {
           </blockquote>
         ))}
       </div>
-      <p className="mt-6"><TextLink to="/hoc/cntv-q2/doc-cau-phu">Học cách đọc câu phú</TextLink></p>
+      <p className="mt-6"><TextLink to="/hoc/chuyen-sau/doc-cau-phu">Học cách đọc câu phú</TextLink></p>
     </>
   )
 }

@@ -4,9 +4,9 @@ Trang web học và tìm hiểu Tử Vi Đẩu Số: lộ trình khóa học, s�
 
 Ba khóa:
 
-- **Tử Vi Nhập Môn: Tự đọc lá số của mình** (`tvnkc`, 41 bài)
-- **Tử Vi Căn Bản: Hiểu sao và luận giải** (`cntv-q1`, 53 bài)
-- **Tử Vi Chuyên Sâu: An sao và luận từng cung** (`cntv-q2`, 76 bài)
+- **Tử Vi Nhập Môn: Tự đọc lá số của mình** (`nhap-mon`, 41 bài)
+- **Tử Vi Căn Bản: Hiểu sao và luận giải** (`can-ban`, 53 bài)
+- **Tử Vi Chuyên Sâu: An sao và luận từng cung** (`chuyen-sau`, 76 bài)
 
 > ⚠️ Sách gốc ghi “Tài liệu lưu hành nội bộ”, và tác giả đề nghị không chia sẻ nội dung. Hãy xin phép tác giả trước khi đưa trang này lên mạng công khai.
 
@@ -103,9 +103,9 @@ Các loại khối (`t`) và trường của chúng: xem `Block` trong `types/co
 - `**đậm**`, `*nghiêng*`, `==tô sáng==`
 - `[[Thuật ngữ]]` hoặc `[[Thuật ngữ|chữ hiển thị]]`: hiện giải thích khi rê chuột hoặc chạm
 - `[chữ](#/tra-cuu/tu-vi)`: liên kết
-- `[bài #](#/hoc/tvnkc/ten-bai)`: liên kết tới bài, `#` tự thành số thứ tự
+- `[bài #](#/hoc/nhap-mon/ten-bai)`: liên kết tới bài, `#` tự thành số thứ tự
 
-**Khóa học:** thêm mục vào `data/courses/catalog.ts`, tạo thư mục nội dung theo mẫu `tvnkc/`, rồi khai báo trong `COURSE_PARTS` ở `data/courses/index.ts`.
+**Khóa học:** thêm mục vào `data/courses/catalog.ts`, tạo thư mục nội dung theo mẫu `nhap-mon/`, rồi khai báo trong `COURSE_PARTS` ở `data/courses/index.ts`.
 
 **Sơ đồ:** khai báo tùy chọn trong `FigureOptions` (`types/content.ts`), viết component trong `figures/`, thêm một dòng vào `figures/index.tsx`. Bài học gọi bằng `{ t: 'fig', d: 'tenSoDo', o: {...} }`.
 

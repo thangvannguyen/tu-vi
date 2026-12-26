@@ -14,9 +14,9 @@ export const setMark = (cid: string, m: BookMark) => setItem('book', { ...getIte
 
 /** Bìa từng quyển: nền, mực vẽ, điểm nhấn. edge: mép bìa ló ra khi đang đọc, nếu nền quá chói */
 const LOOKS: Record<string, { bg: string; ink: string; hot: string; edge?: string }> = {
-  tvnkc: { bg: '#9c2f78', ink: '#fff4d6', hot: '#ffc928' },
-  'cntv-q1': { bg: '#ffc928', ink: '#431238', hot: '#c0331f', edge: '#431238' },
-  'cntv-q2': { bg: '#240a20', ink: '#f3cf6b', hot: '#f0573f' },
+  'nhap-mon': { bg: '#9c2f78', ink: '#fff4d6', hot: '#ffc928' },
+  'can-ban': { bg: '#ffc928', ink: '#431238', hot: '#c0331f', edge: '#431238' },
+  'chuyen-sau': { bg: '#240a20', ink: '#f3cf6b', hot: '#f0573f' },
 }
 export const coverLook = (cid: string) => LOOKS[cid] ?? { bg: '#431238', ink: '#ffffff', hot: '#ffc928' }
 export const coverColor = (cid: string) => LOOKS[cid]?.edge ?? coverLook(cid).bg

@@ -1,9 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import { moveSaved } from './lib/old-ids'
 import { initTheme } from './lib/theme'
 import App from './App.tsx'
 
+moveSaved()
 initTheme()
 
 createRoot(document.getElementById('root')!).render(

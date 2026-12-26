@@ -496,7 +496,7 @@ Gây tổn thương nặng cho bộ phận đi kèm, dù chỉ xung chiếu.
 ~ Đắc | Bộc phát tài danh rất nhanh, nhưng bệnh nặng về phổi, mụn nhọt hoặc phải đi xa.
 - Hãm | Bệnh nặng, lo buồn, mất chức, bị kỷ luật, hao tài, mắc lừa, thất tình, kiện cáo; chết nếu đại tiểu hạn đều xấu.
 @Ba trường hợp riêng ở Mệnh
-~ Mệnh vô chính diệu có ba hay bốn Không | Tốt về phú quý nhưng không trọn: hoặc vất vả mới có, hoặc hưởng không lâu. Đếm Tuần Không, Triệt Không, Thiên Không, Địa Không ở Mệnh, Di, Tài, Quan, tối đa bốn; còn xét đắc, ngộ hay kiến. Xem [bài #](#/hoc/tvnkc/menh-vo-chinh-dieu).
+~ Mệnh vô chính diệu có ba hay bốn Không | Tốt về phú quý nhưng không trọn: hoặc vất vả mới có, hoặc hưởng không lâu. Đếm Tuần Không, Triệt Không, Thiên Không, Địa Không ở Mệnh, Di, Tài, Quan, tối đa bốn; còn xét đắc, ngộ hay kiến. Xem [bài #](#/hoc/nhap-mon/menh-vo-chinh-dieu).
 ~ Mệnh Không, Thân Kiếp | Khôn ngoan, sắc sảo, nhưng vui ít buồn nhiều, làm gì cũng chóng lên chóng tàn. Có Song Hao thì giải được nhiều, công danh hiển hách. Có Thiên Đồng, Thiên Lương hay Phá Quân ở Mệnh, Thân thì yểu.
 ~ Mệnh Kiếp, Thân Không | Khôn ngoan nhưng bại nhiều thành ít, thăng trầm bất ngờ. Mệnh vô chính diệu có Đào Hồng thì yểu, không thì nhỏ rất gian truân. Mệnh, Thân có Nhật Nguyệt hay Tử Vi sáng thì đủ ăn đủ mặc.
 

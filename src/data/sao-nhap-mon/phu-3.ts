@@ -487,7 +487,7 @@ Gây trở ngại cho cung, làm giảm cái tốt của cung tốt và giảm c
 + Cung Tật | Rất tốt: ngăn nhiều bệnh, họa, dù cung có sao tốt hay xấu.
 + Cung vô chính diệu | Lại hay, tùy độ tốt của cung đó.
 @Mệnh
-- Ở Mệnh | Trẻ lận đận, nghèo, bôn ba, đau ốm; có thể mồ côi hay sớm ra đời; sinh không gặp thời. Vô chính diệu có ba, bốn Không thì có danh phận nhưng không bền: xem [bài #](#/hoc/tvnkc/menh-vo-chinh-dieu).
+- Ở Mệnh | Trẻ lận đận, nghèo, bôn ba, đau ốm; có thể mồ côi hay sớm ra đời; sinh không gặp thời. Vô chính diệu có ba, bốn Không thì có danh phận nhưng không bền: xem [bài #](#/hoc/nhap-mon/menh-vo-chinh-dieu).
 @Phụ Mẫu
 ~ Ở cung Phụ Mẫu | Cung đẹp thì kém đẹp, cung xấu thì đỡ xấu. Triệt tác động lúc tiền vận: bình bình, không tốt không xấu. Tuần tác động ở hậu vận.
 @Phúc Đức

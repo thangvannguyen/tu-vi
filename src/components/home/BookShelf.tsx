@@ -17,9 +17,9 @@ import { Book3D } from './Book3D'
 
 /* Nền mảng chọn tương phản với màu bìa đứng trên nó */
 const STAGE: Record<string, { bg: string; ink: string; button: string }> = {
-  tvnkc: { bg: '#ffc928', ink: '#2b0a24', button: 'bg-[#431238] text-white hover:bg-[#5a1a4b]' },
-  'cntv-q1': { bg: '#6d1c56', ink: '#fff3d0', button: 'bg-[#ffc928] text-[#2b0a24] hover:bg-[#ffd75c]' },
-  'cntv-q2': { bg: '#c9371f', ink: '#fff6dc', button: 'bg-[#ffc928] text-[#2b0a24] hover:bg-[#ffd75c]' },
+  'nhap-mon': { bg: '#ffc928', ink: '#2b0a24', button: 'bg-[#431238] text-white hover:bg-[#5a1a4b]' },
+  'can-ban': { bg: '#6d1c56', ink: '#fff3d0', button: 'bg-[#ffc928] text-[#2b0a24] hover:bg-[#ffd75c]' },
+  'chuyen-sau': { bg: '#c9371f', ink: '#fff6dc', button: 'bg-[#ffc928] text-[#2b0a24] hover:bg-[#ffd75c]' },
 }
 
 function Panel({ course: c, active, onPick }: { course: Course; active: boolean; onPick: () => void }) {

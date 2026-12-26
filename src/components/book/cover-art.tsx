@@ -74,7 +74,7 @@ function Compass() {
   )
 }
 
-const ART: Record<string, () => React.JSX.Element> = { tvnkc: Board, 'cntv-q1': Dipper, 'cntv-q2': Compass }
+const ART: Record<string, () => React.JSX.Element> = { 'nhap-mon': Board, 'can-ban': Dipper, 'chuyen-sau': Compass }
 export function CoverArt({ cid }: { cid: string }) {
   const Art = ART[cid]
   return Art ? <svg viewBox="0 0 300 400" className="absolute inset-0 size-full"><Art /></svg> : null

@@ -1,5 +1,7 @@
-import { HashRouter, Route, Routes } from 'react-router'
+import type { ReactNode } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { SiteLayout } from '@/components/layout/SiteLayout'
+import { newPath } from '@/lib/old-ids'
 import About from '@/pages/About'
 import CoursePage from '@/pages/Course'
 import Courses from '@/pages/Courses'
@@ -12,11 +14,17 @@ import ReadPage from '@/pages/Read'
 import StarPage from '@/pages/Star'
 import { ToolPage, ToolsPage } from '@/pages/Tools'
 
+/** Link cũ đã lưu hay đánh dấu (khóa còn mang mã cũ) tự chuyển sang tên mới */
+function OldLinks({ children }: { children: ReactNode }) {
+  const { pathname, search, state } = useLocation(), to = newPath(pathname)
+  return to === pathname ? children : <Navigate replace to={to + search} state={state} />
+}
+
 /* Dùng HashRouter (#/duong-dan): chạy được cả khi mở file trực tiếp */
 export default function App() {
   return (
     <HashRouter>
-      <Routes>
+      <OldLinks><Routes>
         {/* Đọc sách phủ kín màn hình nên nằm ngoài khung trang */}
         <Route path="doc/:cid" element={<ReadPage />} />
         <Route path="doc/:cid/:lid" element={<ReadPage />} />
@@ -33,7 +41,7 @@ export default function App() {
           <Route path="gioi-thieu" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Route>
-      </Routes>
+      </Routes></OldLinks>
     </HashRouter>
   )
 }

@@ -3,7 +3,7 @@ import type { Course } from '@/types/content'
 
 export const COURSES: Course[] = [
   {
-    id: 'tvnkc', status: 'open', level: 'Quyển 1', short: 'Tử Vi Nhập Môn', icon: 'compass', hours: 8,
+    id: 'nhap-mon', status: 'open', level: 'Quyển 1', short: 'Tử Vi Nhập Môn', icon: 'compass', hours: 8,
     title: 'Tử Vi Nhập Môn',
     sub: 'Tự đọc lá số của mình',
     desc: 'Hiểu vận mệnh, biết tự đọc lá số ở mức cơ bản và biết cách cải thiện cuộc đời đúng đắn, không mê tín.',
@@ -20,7 +20,7 @@ export const COURSES: Course[] = [
     ]
   },
   {
-    id: 'cntv-q1', status: 'open', level: 'Quyển 2', short: 'Tử Vi Căn Bản', icon: 'course', hours: 9,
+    id: 'can-ban', status: 'open', level: 'Quyển 2', short: 'Tử Vi Căn Bản', icon: 'course', hours: 9,
     title: 'Tử Vi Căn Bản',
     sub: 'Hiểu sao và luận giải',
     desc: 'Đủ chính tinh và phụ tinh, các cách cục, 14 bước luận giải và năm lá số thật.',
@@ -37,7 +37,7 @@ export const COURSES: Course[] = [
     ]
   },
   {
-    id: 'cntv-q2', status: 'open', level: 'Quyển 3', short: 'Tử Vi Chuyên Sâu', icon: 'crown', hours: 19,
+    id: 'chuyen-sau', status: 'open', level: 'Quyển 3', short: 'Tử Vi Chuyên Sâu', icon: 'crown', hours: 19,
     title: 'Tử Vi Chuyên Sâu',
     sub: 'An sao và luận từng cung',
     desc: 'Tự an sao, chấm điểm đủ trung tinh, đọc sao ở từng cung, cách cục, câu phú và vận hạn.',
