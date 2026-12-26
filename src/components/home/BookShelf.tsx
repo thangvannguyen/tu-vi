@@ -27,14 +27,14 @@ function Panel({ course: c, active, onPick }: { course: Course; active: boolean;
   const { bg, ink, button } = STAGE[c.id], lessons = flatLessons(c.id), parts = new Set(lessons.map((l) => l.part)).size
   return (
     <li ref={ref} onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPick() }} onClick={onPick} onFocus={onPick} style={{ background: bg, color: ink, '--cover': bg, '--hot': ink } as React.CSSProperties}
-      className={cn('relative min-w-0 overflow-hidden px-5 py-10 transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:px-10 lg:h-[42rem] lg:shrink-0 lg:basis-0 lg:p-10 xl:p-12', active ? 'lg:grow-[2.7]' : 'lg:grow')}>
+      className={cn('relative min-w-0 overflow-hidden px-5 py-7 transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:px-10 lg:h-[36rem] wide:h-[42rem] lg:shrink-0 lg:basis-0 lg:p-10 xl:p-12', active ? 'lg:grow-[2.7]' : 'lg:grow')}>
       <span aria-hidden className={cn('pointer-events-none absolute -right-32 -bottom-40 aspect-3/4 w-[34rem] opacity-7 lg:opacity-12 transition-transform duration-1000 ease-out lg:w-[50rem]', active && 'lg:scale-110')}><CoverArt cid={c.id} /></span>
       <div className="relative z-10 max-lg:pr-36 sm:max-lg:pr-64">
         <p className="font-semibold">{c.level}</p>
-        <h3 className="mt-1 font-heading text-[clamp(2.6rem,11vw,4rem)] leading-[1.02] font-extrabold lg:text-[clamp(2.75rem,4.3vw,4.5rem)]"><Link to={`/khoa-hoc/${c.id}`} className="inline-block outline-offset-6">{c.title.replace('Tử Vi ', '').split(' ').map((w) => <span key={w} className="block">{w}</span>)}</Link></h3>
+        <h3 className="mt-1 font-heading text-[clamp(2.25rem,9vw,3.25rem)] leading-[1.02] font-extrabold lg:text-[clamp(2.75rem,3.6vw,4.5rem)]"><Link to={`/khoa-hoc/${c.id}`} className="inline-block outline-offset-6">{c.title.replace('Tử Vi ', '').split(' ').map((w) => <span key={w} className="block">{w}</span>)}</Link></h3>
         <div className={cn('mt-4 transition-[opacity,visibility] duration-300 lg:mt-6 lg:w-[clamp(13rem,21vw,19rem)]', active ? 'lg:delay-250' : 'lg:invisible lg:opacity-0')}>
           <p className="text-lg leading-snug font-semibold">{c.sub}</p>
-          <p className="mt-2 leading-relaxed">{c.desc}</p>
+          <p className="mt-2 leading-relaxed max-sm:hidden">{c.desc}</p>
           <p className="mt-3 font-semibold">{lessons.length} bài, {parts} phần{c.hours ? `, khoảng ${c.hours} giờ` : ''}</p>
         </div>
       </div>
@@ -42,7 +42,7 @@ function Panel({ course: c, active, onPick }: { course: Course; active: boolean;
         <Button size="lg" className={button} asChild><BookLink cid={c.id}><Icon name="course" />Đọc sách</BookLink></Button>
         <Link to={`/khoa-hoc/${c.id}`} className="py-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2">Học từng bài</Link>
       </div>
-      <span className={cn('pointer-events-none absolute transition-[left,bottom,scale] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-lg:top-12 max-lg:right-5 max-lg:[--w:7.75rem] sm:max-lg:right-12 sm:max-lg:[--w:12rem] lg:-translate-x-1/2 lg:[--w:clamp(9.5rem,15.5vw,15rem)]', active ? 'lg:bottom-28 lg:left-[73%] lg:scale-128' : 'lg:bottom-12 lg:left-1/2')}>
+      <span className={cn('pointer-events-none absolute transition-[left,bottom,scale] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-lg:top-8 max-lg:right-5 max-lg:[--w:7rem] sm:max-lg:right-12 sm:max-lg:[--w:9.5rem] lg:-translate-x-1/2 lg:[--w:clamp(9.5rem,15.5vw,15rem)]', active ? 'lg:bottom-28 lg:left-[73%] lg:scale-128' : 'lg:bottom-12 lg:left-1/2')}>
         <Book3D course={c} front={wide ? active : seen} />
       </span>
     </li>

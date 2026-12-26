@@ -43,21 +43,21 @@ export function ToolBento() {
   const ref = useRef<HTMLElement>(null), seen = useInView(ref)
   return (
     <section ref={ref} className={cn(seen && 'tl-run')}>
-      <Container className="py-16 sm:py-24">
+      <Container className="py-11 sm:py-14 wide:py-24">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <SectionTitle className="sm:text-5xl">Công cụ tính sẵn</SectionTitle>
           <TextLink to="/cong-cu">Xem cả {TOOLS.length} công cụ</TextLink>
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-2 sm:mt-10 sm:gap-3 lg:grid-cols-4 lg:grid-rows-2">
+        <ul className="mt-6 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4 md:grid-rows-2 wide:mt-10">
           {TILES.map(({ id, bg, ink, art, big }) => {
             const t = TOOLS.find((x) => x.id === id)!
             return (
-              <li key={id} className={cn(big && 'col-span-2 lg:row-span-2')}>
-                <Link to={`/cong-cu/${id}`} style={{ background: bg, color: ink }} className={cn('group flex h-full flex-col justify-between gap-5 overflow-hidden rounded-[3px] p-4 sm:p-6', big && 'sm:p-8')}>
-                  <span className={cn('block transition-transform duration-500 ease-out group-hover:scale-105', big ? 'w-full max-w-88 self-center' : 'w-24 lg:w-32')}><span className="block aspect-square">{art}</span></span>
+              <li key={id} className={cn(big && 'col-span-2 md:row-span-2')}>
+                <Link to={`/cong-cu/${id}`} style={{ background: bg, color: ink }} className={cn('group flex h-full flex-col justify-between gap-5 overflow-hidden rounded-[3px] p-4 wide:p-6', big && 'sm:p-6 wide:p-8')}>
+                  <span className={cn('block transition-transform duration-500 ease-out group-hover:scale-105', big ? 'w-full max-w-60 self-center lg:max-w-72 wide:max-w-88' : 'w-20 lg:w-24 wide:w-32')}><span className="block aspect-square">{art}</span></span>
                   <span>
-                    <span className={cn('block font-heading leading-[1.1] font-bold', big ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl')}>{t.title}</span>
-                    <span className={cn('mt-2 text-sm leading-relaxed', big ? 'block max-w-md sm:text-base' : 'hidden sm:block')}>{t.desc}</span>
+                    <span className={cn('block font-heading leading-[1.1] font-bold', big ? 'text-2xl sm:text-3xl wide:text-4xl' : 'text-lg lg:text-xl wide:text-2xl')}>{t.title}</span>
+                    <span className={cn('mt-2 text-sm leading-relaxed', big ? 'block max-w-md sm:text-base' : 'hidden lg:block')}>{t.desc}</span>
                   </span>
                 </Link>
               </li>

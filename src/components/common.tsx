@@ -10,18 +10,6 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn('mx-auto w-full max-w-[84rem] px-4 sm:px-6 lg:px-10', className)}>{children}</div>
 }
 
-/** Đầu trang danh mục: tên trang bên trái, một câu giới thiệu bên phải */
-export function PageHeader({ title, desc }: { title: string; desc?: ReactNode }) {
-  return (
-    <Container>
-      <div className="grid items-end gap-x-12 gap-y-3 border-b border-rule pt-8 pb-6 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-        <h1 className="text-4xl leading-[1.08] font-bold text-primary sm:text-5xl">{title}</h1>
-        {desc && <p className="leading-relaxed text-muted-foreground">{desc}</p>}
-      </div>
-    </Container>
-  )
-}
-
 export const SectionTitle = ({ children, className }: { children: ReactNode; className?: string }) => (
   <h2 className={cn('text-3xl leading-[1.12] font-bold text-balance text-primary sm:text-4xl', className)}>{children}</h2>
 )

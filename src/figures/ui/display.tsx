@@ -17,7 +17,7 @@ export function SideBySide({ figure, children }: { figure: ReactNode; children: 
 }
 
 export function InfoBox({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('space-y-2 rounded bg-muted p-4 text-[0.93rem] leading-relaxed', className)}>{children}</div>
+  return <div className={cn('space-y-2 rounded bg-muted p-4 text-[calc(0.93rem/var(--k))] leading-relaxed', className)}>{children}</div>
 }
 export function InfoTitle({ icon, children }: { icon?: IconName; children: ReactNode }) {
   return (
@@ -46,7 +46,7 @@ export const HanhText = ({ h }: { h: HanhId }) => <b className="font-bold" style
 export const HanhDot = ({ h }: { h: HanhId }) => <span className="inline-block size-2 shrink-0 rounded-full" style={{ background: HANH[h].color }} />
 
 export const BrightBadge = ({ level, className }: { level: BrightId; className?: string }) => (
-  <span className={cn('inline-grid size-5.5 shrink-0 place-items-center rounded text-[0.8125rem] font-bold text-on-color', BRIGHT_BG[level], className)}>{BRIGHT[level].sign}</span>
+  <span className={cn('inline-grid size-5.5 shrink-0 place-items-center rounded text-[calc(0.8125rem/var(--k))] font-bold text-on-color', BRIGHT_BG[level], className)}>{BRIGHT[level].sign}</span>
 )
 
 /** Kết quả có vòng tròn điểm bên trái, màu theo mức 1 (tốt) → 5 (xấu) */
@@ -54,7 +54,7 @@ export function RankResult({ rank, value, max, children }: { rank: Rank; value: 
   return (
     <div className="flex items-center gap-4 border border-rule bg-card p-4 leading-relaxed">
       <div className={cn('flex size-16 shrink-0 items-baseline justify-center rounded-full pt-3 font-heading text-3xl font-bold text-on-color', RANK_BG[rank])}>{value}<small className="text-xs opacity-80">/{max}</small></div>
-      <div className="min-w-0 space-y-1 text-[0.93rem]">{children}</div>
+      <div className="min-w-0 space-y-1 text-[calc(0.93rem/var(--k))]">{children}</div>
     </div>
   )
 }
@@ -64,7 +64,7 @@ export function ResultCard({ icon, color = 'var(--gold)', title, children }: { i
   return (
     <div className="flex items-center gap-4 border border-rule bg-card p-4 sm:px-5" style={{ '--c': color } as React.CSSProperties}>
       <span className="grid size-16 shrink-0 place-items-center rounded bg-(--c) text-on-color sm:size-20"><Icon name={icon} className="size-10" /></span>
-      <div className="min-w-0 flex-1 space-y-2 text-[0.93rem] leading-relaxed">
+      <div className="min-w-0 flex-1 space-y-2 text-[calc(0.93rem/var(--k))] leading-relaxed">
         <p className="font-heading text-3xl leading-tight font-bold sm:text-4xl">{title}</p>
         {children}
       </div>

@@ -30,7 +30,7 @@ function StarChip({ star: s, still }: { star: ChinhTinh; still: boolean }) {
   return (
     <motion.span layoutId={s.id} transition={still ? { duration: 0 } : { type: 'spring', stiffness: 90, damping: 16 }} className="relative z-10 flex w-fit items-center gap-[clamp(.125rem,1vw,.25rem)] sm:gap-2 lg:max-xl:gap-1.5">
       <span style={{ color: glowOf(s), '--card': '#2f0e29' } as React.CSSProperties} className="shrink-0"><Sign star={s} className="size-[clamp(.6875rem,3.6vw,1rem)] sm:size-5.5 lg:max-xl:size-4.5" /></span>
-      <span className="text-[clamp(.59375rem,2.9vw,.75rem)] leading-tight font-medium tracking-tight whitespace-nowrap sm:tracking-normal sm:text-[.9375rem] lg:max-xl:text-sm">{s.name.replace(/ \(.*\)/, '')}</span>
+      <span className="text-[clamp(9.5px,2.9vw,12px)] leading-tight font-medium tracking-tight whitespace-nowrap sm:tracking-normal sm:text-[calc(.9375rem/var(--k))] lg:max-xl:text-sm">{s.name.replace(/ \(.*\)/, '')}</span>
     </motion.span>
   )
 }
@@ -39,7 +39,7 @@ export function ChartHero({ chart, children }: { chart: BirthChart; children: Re
   const { v, set, lunar, laSo, oldClock, isNow } = chart, still = !!useReducedMotion(), b = laSo.birth
   return (
     <section className="overflow-hidden bg-[#1d0519] text-panel-foreground">
-      <Container className="grid items-center gap-x-14 gap-y-8 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-12">
+      <Container className="grid items-center gap-x-14 gap-y-8 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:py-12">
         <div>
           {children}
           <p className="mt-7 font-semibold">Ngày sinh dương lịch</p>

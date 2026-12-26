@@ -1,4 +1,4 @@
-/* Khóa "Tử Vi cho người không chuyên": mục lục.
+/* Khóa Tử Vi Nhập Môn: mục lục.
    Thêm, bớt hoặc đổi thứ tự bài: sửa danh sách lessons của từng phần. */
 import type { Part } from '@/types/content'
 import batDauTuDay from './lessons/01-bat-dau-tu-day'

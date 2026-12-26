@@ -125,7 +125,6 @@ export interface Course {
   audience?: string
   forWho?: string[]
   outcomes?: string[]
-  source?: { book: string; author: string; year: number | string; note: string }
 }
 
 export interface GlossaryEntry { t: string; d: string; alias?: string[] }

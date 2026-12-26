@@ -59,5 +59,5 @@ const FIGURES: { [K in FigureName]: ComponentType<FigureOptions[K]> } = {
 /* Kích thước bên trong sơ đồ tính theo bề rộng khung chứa (@container), không theo màn hình */
 export function Figure({ name, options }: { name: FigureName; options?: FigureOptions[FigureName] }) {
   const Component = FIGURES[name] as ComponentType<object>
-  return <div className="@container min-w-0 text-[0.9375rem] leading-relaxed"><Component {...options} /></div>
+  return <div className="@container min-w-0 text-[calc(0.9375rem/var(--k))] leading-relaxed"><Component {...options} /></div>
 }

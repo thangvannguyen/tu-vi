@@ -6,11 +6,11 @@ import { Container } from '@/components/common'
 import { cn } from '@/lib/utils'
 
 const FIVE = [
-  { n: 'Nhất', t: 'Mệnh', x: 'Tính cách, phúc phần mang theo khi sinh ra.', at: 'max-lg:col-span-3 h-60 lg:col-start-1 lg:h-[64%]', troi: true },
-  { n: 'Nhì', t: 'Vận', x: 'Từng chặng 10 năm thuận hay nghịch.', at: 'max-lg:col-span-3 h-52 lg:col-start-2 lg:h-[50%]', troi: true },
-  { n: 'Tam', t: 'Phong thủy', x: 'Nơi ở sạch, sáng, thông thoáng.', at: 'max-lg:col-span-2 h-52 lg:col-start-3 lg:h-[44%]' },
-  { n: 'Tứ', t: 'Âm đức', x: 'Phúc tích từ việc thiện mỗi ngày.', at: 'max-lg:col-span-2 h-60 lg:col-start-4 lg:h-[53%]' },
-  { n: 'Ngũ', t: 'Độc thư', x: 'Học hỏi, rèn kỹ năng và tư duy.', at: 'max-lg:col-span-2 h-68 lg:col-start-5 lg:h-[62%]' },
+  { n: 'Nhất', t: 'Mệnh', x: 'Tính cách, phúc phần mang theo khi sinh ra.', at: 'max-lg:col-span-3 h-44 lg:col-start-1 lg:h-[64%]', troi: true },
+  { n: 'Nhì', t: 'Vận', x: 'Từng chặng 10 năm thuận hay nghịch.', at: 'max-lg:col-span-3 h-38 lg:col-start-2 lg:h-[50%]', troi: true },
+  { n: 'Tam', t: 'Phong thủy', x: 'Nơi ở sạch, sáng, thông thoáng.', at: 'max-lg:col-span-2 h-44 lg:col-start-3 lg:h-[44%]' },
+  { n: 'Tứ', t: 'Âm đức', x: 'Phúc tích từ việc thiện mỗi ngày.', at: 'max-lg:col-span-2 h-50 lg:col-start-4 lg:h-[53%]' },
+  { n: 'Ngũ', t: 'Độc thư', x: 'Học hỏi, rèn kỹ năng và tư duy.', at: 'max-lg:col-span-2 h-56 lg:col-start-5 lg:h-[62%]' },
 ]
 const DUST = Array.from({ length: 26 }, (_, i) => [(i * 37) % 97, (i * i * 13 + i * 29) % 92, 0.4 + (i % 4) * 0.28])
 
@@ -18,9 +18,9 @@ export function FiveParts() {
   const ref = useRef<HTMLElement>(null), seen = useInView(ref, { amount: 0.3, once: true }), still = useReducedMotion()
   return (
     <section ref={ref} className="overflow-hidden bg-sun text-sun-foreground">
-      <Container className="grid grid-cols-6 gap-x-2 sm:gap-x-4 lg:h-[46rem] lg:grid-cols-5 lg:grid-rows-1">
-        <div className="col-span-6 row-start-2 pt-10 lg:col-span-3 lg:col-start-3 lg:row-start-1 lg:pt-16">
-          <h2 className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.04] font-extrabold">Hai phần trời cho,<br />ba phần do mình</h2>
+      <Container className="grid grid-cols-6 gap-x-2 sm:gap-x-4 lg:h-[min(46rem,max(32rem,calc(100svh-6rem)))] lg:grid-cols-5 lg:grid-rows-1">
+        <div className="col-span-6 row-start-2 pt-10 lg:col-span-3 lg:col-start-3 lg:row-start-1 lg:pt-11 wide:pt-16">
+          <h2 className="text-[clamp(2rem,4vw,4.25rem)] leading-[1.04] font-extrabold">Hai phần trời cho,<br />ba phần do mình</h2>
         </div>
         <ol className="contents">
           {FIVE.map((f, i) => (
@@ -28,7 +28,7 @@ export function FiveParts() {
               className={cn('relative flex flex-col overflow-hidden p-3 sm:p-5', f.at, f.troi ? 'row-start-1 justify-end self-start rounded-b-[3px] bg-[#1d0519] text-panel-foreground' : 'row-start-4 self-end rounded-t-[3px] bg-[#fff6dc] text-[#2b0a24] lg:row-start-1')}>
               {f.troi && <svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMin slice" aria-hidden className="absolute inset-0 size-full">{DUST.map(([x, y, r], k) => <circle key={k} className={y > 38 ? 'max-lg:hidden' : undefined} cx={(x + i * 41) % 100} cy={y} r={r} fill={k % 5 ? '#fff3d0' : '#ffc928'} opacity={0.35 + (k % 3) * 0.3} />)}</svg>}
               <p className="relative text-sm font-medium">{f.n}</p>
-              <p className="relative mt-1 font-heading text-[clamp(1.45rem,3.1vw,2.9rem)] leading-[1.04] font-extrabold">{f.t}</p>
+              <p className="relative mt-1 font-heading text-[clamp(1.35rem,2.5vw,2.9rem)] leading-[1.04] font-extrabold">{f.t}</p>
               <p className="relative mt-2 text-sm leading-relaxed lg:text-base">{f.x}</p>
             </motion.li>
           ))}

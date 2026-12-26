@@ -17,7 +17,7 @@ import { useTitle } from '@/lib/use-title'
 import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
 
-const FS = ['text-[0.875rem] lg:text-[0.9375rem]', 'text-[0.9375rem] lg:text-[1rem]', 'text-[1.0625rem] lg:text-[1.125rem]', 'text-[1.1875rem] lg:text-[1.25rem]']
+const FS = ['text-[calc(0.875rem/var(--k))] lg:text-[calc(0.9375rem/var(--k))]', 'text-[calc(0.9375rem/var(--k))] lg:text-[calc(1rem/var(--k))]', 'text-[calc(1.0625rem/var(--k))] lg:text-[calc(1.125rem/var(--k))]', 'text-[1.1875rem] lg:text-[1.25rem]']
 
 function PrevNext({ prev, next, cid }: { prev?: FlatLesson; next?: FlatLesson; cid: string }) {
   return (

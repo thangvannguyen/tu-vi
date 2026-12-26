@@ -23,13 +23,13 @@ const colsOf = (n: number) => (n % 5 === 0 ? 'lg:grid-cols-5' : n % 3 === 0 && n
 
 function Terms({ items }: { items: GlossaryEntry[] }) {
   return (
-    <dl className={cn('grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14', colsOf(items.length))}>
+    <dl className={cn('grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-9 md:grid-cols-3 wide:gap-x-10 wide:gap-y-14', colsOf(items.length))}>
       {items.map((g) => (
-        <div key={g.t} className="group grid grid-cols-[6.5rem_minmax(0,1fr)] content-start gap-x-4 sm:block">
-          <TermArt term={g.t} className="w-full self-start transition-transform duration-300 ease-out group-hover:scale-106 sm:w-36 sm:origin-bottom-left lg:w-40" />
+        <div key={g.t} className="group grid grid-cols-[4.75rem_minmax(0,1fr)] content-start gap-x-4 sm:block">
+          <TermArt term={g.t} className="w-full self-start transition-transform duration-300 ease-out group-hover:scale-106 sm:w-24 sm:origin-bottom-left lg:w-28 wide:w-40" />
           <div>
-            <dt className="font-heading text-2xl leading-none font-extrabold text-balance sm:mt-5 sm:text-3xl">{g.t}</dt>
-            <dd className="mt-2 leading-relaxed"><Md x={g.d} /></dd>
+            <dt className="font-heading text-xl leading-none font-extrabold text-balance sm:mt-3.5 lg:text-2xl wide:mt-5 wide:text-3xl">{g.t}</dt>
+            <dd className="mt-1.5 leading-relaxed max-wide:text-sm max-wide:leading-relaxed"><Md x={g.d} /></dd>
           </div>
         </div>
       ))}
@@ -59,7 +59,7 @@ export default function Glossary() {
   const search = (v: string) => {
     type(v)
     // Đưa kết quả lên ngay dưới ô tìm
-    const y = hero.current!.offsetTop + hero.current!.offsetHeight - 56
+    const y = hero.current!.offsetTop + hero.current!.offsetHeight - document.querySelector('header')!.offsetHeight
     if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' })
   }
   const step = (d: number) => { setAt((ORDER.indexOf(look) + d + ORDER.length) % ORDER.length); if (k) type('') }
@@ -67,17 +67,17 @@ export default function Glossary() {
   return (
     <>
       <section ref={hero} className="bg-[#1d0519] text-panel-foreground">
-        <Container className="grid items-center gap-x-16 gap-y-6 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:py-12">
+        <Container className="grid items-center gap-x-16 gap-y-6 py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] wide:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] wide:py-12">
           <div>
             <h1 className="text-4xl leading-[1.05] font-bold sm:text-6xl">Thuật ngữ</h1>
             <p className="mt-3 max-w-md leading-relaxed text-panel-muted">{GLOSSARY.length} từ hay gặp, mỗi từ một hình. Trong bài học, bấm vào từ gạch chân chấm cũng xem được lời giải thích này.</p>
           </div>
-          <TermArt key={look.t} night term={look.t} className="mx-auto w-52 motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in motion-safe:zoom-in-90 lg:row-span-2 lg:w-full" />
+          <TermArt key={look.t} night term={look.t} className="mx-auto w-40 motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in motion-safe:zoom-in-90 md:row-span-2 md:w-full" />
           <div className="self-start">
-            <div className="min-h-42 max-w-xl lg:min-h-46" aria-live="polite">
+            <div className="min-h-38 max-w-xl wide:min-h-46" aria-live="polite">
               {topic?.title !== look.t && <p className="text-sm font-semibold text-sun">{topic?.title}</p>}
               <p className="mt-1 font-heading text-4xl leading-none font-extrabold text-balance sm:text-5xl">{look.t}</p>
-              <p className="mt-3 text-lg leading-relaxed"><Md x={look.d} /></p>
+              <p className="mt-2.5 leading-relaxed wide:text-lg"><Md x={look.d} /></p>
             </div>
             <div className="mt-4 flex items-center gap-2">
               <button type="button" aria-label="Từ trước" onClick={() => step(-1)} className="grid size-12 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white/14"><Icon name="left" /></button>
@@ -101,8 +101,8 @@ export default function Glossary() {
         <>
           {byTopic.map((t) => (
             <section key={t.id} id={t.id} className="scroll-mt-20 border-b border-rule last:border-b-0">
-              <Container className="py-10 sm:py-14">
-                <header className="mb-7 sm:mb-9">
+              <Container className="py-8 sm:py-10 wide:py-14">
+                <header className="mb-6 wide:mb-9">
                   <h2 className="text-5xl leading-[.95] font-extrabold text-balance text-primary sm:text-6xl">{t.title}</h2>
                   <p className="mt-3 max-w-xl leading-relaxed font-medium">{t.note}</p>
                 </header>

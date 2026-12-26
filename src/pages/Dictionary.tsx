@@ -40,7 +40,7 @@ const GROUPS: Group[] = [
 ]
 
 const Posters = ({ stars, big }: { stars: Star[]; big?: boolean }) => (
-  <div className={cn('-mx-1.5 grid sm:-mx-3', big ? cn('grid-cols-2 gap-x-1 gap-y-4 lg:gap-y-6', stars.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : 'grid-cols-3 gap-x-1 gap-y-4 sm:grid-cols-4 lg:grid-cols-5 lg:gap-y-5')}>{stars.map((s) => <StarPoster key={s.id} star={s} big={big} />)}</div>
+  <div className={cn('-mx-1.5 grid sm:-mx-3', big ? cn('grid-cols-3 gap-x-1 gap-y-4 wide:gap-y-6', stars.length === 4 ? 'max-sm:grid-cols-4 sm:grid-cols-4' : 'sm:grid-cols-3') : 'grid-cols-4 gap-x-1 gap-y-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-5 wide:gap-y-5')}>{stars.map((s) => <StarPoster key={s.id} star={s} big={big} />)}</div>
 )
 
 /** Xếp theo bộ */
@@ -50,7 +50,7 @@ function BySet({ list, filtered }: { list: Star[]; filtered: boolean }) {
     <>
       {chinh.length > 0 && (
         <Band wide title={filtered ? 'Chính tinh' : '14 chính tinh'} note="Những sao quyết định nhiều nhất trên lá số.">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:mt-9 lg:grid-cols-7">{chinh.map((s) => <TarotCard key={s.id} star={chinhTinh(s.id)!} />)}</div>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3 lg:grid-cols-7 wide:mt-9">{chinh.map((s) => <TarotCard key={s.id} star={chinhTinh(s.id)!} />)}</div>
         </Band>
       )}
       {GROUPS.map((g) => {
@@ -99,7 +99,7 @@ export default function Dictionary() {
     saved = { ...f, ...patch }
     setF(saved)
     // Màn hình hẹp: bản đồ che mất kết quả nên cuộn tới thanh lọc
-    const y = hero.current!.offsetTop + hero.current!.offsetHeight - 56
+    const y = hero.current!.offsetTop + hero.current!.offsetHeight - document.querySelector('header')!.offsetHeight
     if (window.innerWidth < 1024 && window.scrollY < y) window.scrollTo({ top: y })
   }
   const filtered = f.q !== '' || f.cat !== 'all' || f.nat !== 'all' || f.h !== 'all'
@@ -109,14 +109,14 @@ export default function Dictionary() {
   return (
     <>
       <section ref={hero} className="overflow-hidden bg-[#1d0519] text-panel-foreground">
-        <Container className="grid items-center gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:gap-x-16">
-          <div className="pt-8 lg:self-end lg:pt-0">
+        <Container className="grid items-center gap-x-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-x-16 wide:grid-cols-[minmax(0,1fr)_minmax(0,33rem)]">
+          <div className="pt-7 md:self-end md:pt-0">
             <h1 className="text-4xl leading-[1.05] font-bold sm:text-6xl">Từ điển sao</h1>
             <p className="mt-3 max-w-md leading-relaxed text-panel-muted">{CHINH.length} chính tinh và {PHU.length} phụ tinh, gồm cả Tuần và Triệt. Sao càng gần tâm càng quan trọng. Tìm không cần gõ dấu.</p>
           </div>
-          <SkyMap active={look} onActive={setActive} shown={shown} className="mx-auto max-w-[23rem] py-3 lg:row-span-2 lg:max-w-none lg:py-5" />
-          <Link to={`/tra-cuu/${look.id}`} className="group mb-6 flex min-h-32 items-start gap-4 self-start rounded-[6px] bg-white/8 p-4 transition-colors hover:bg-white/14 lg:mt-8 lg:min-h-38 lg:max-w-lg lg:p-5">
-            <Emblem key={look.id} star={look} className="size-16 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 lg:size-24" />
+          <SkyMap active={look} onActive={setActive} shown={shown} className="mx-auto max-w-[17rem] py-2 md:row-span-2 md:max-w-none md:py-4" />
+          <Link to={`/tra-cuu/${look.id}`} className="group mb-6 flex min-h-28 items-start gap-4 self-start rounded-[6px] bg-white/8 p-4 transition-colors hover:bg-white/14 md:mt-6 wide:min-h-38 lg:max-w-lg lg:p-5">
+            <Emblem key={look.id} star={look} className="size-16 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 wide:size-24" />
             <span className="min-w-0 flex-1">
               <span className="flex items-center justify-between gap-3"><span className="font-heading text-2xl leading-tight font-bold">{shortName(look)}</span><Icon name="right" className="transition-transform group-hover:translate-x-1" /></span>
               <span className="mt-0.5 block text-sm text-sun">{look.hanh && `Hành ${hanhName(look.hanh)}, `}{kin.stars.length > 1 ? kin.label : look.group}</span>
@@ -128,7 +128,7 @@ export default function Dictionary() {
 
       <div className="sticky top-14 z-20 border-b border-rule bg-background">
         <Container className="grid gap-x-3 gap-y-2 py-2.5 lg:grid-cols-[minmax(0,1fr)_15rem_auto]">
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,9.5rem)] gap-2 lg:contents">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,11rem)] gap-2 lg:contents">
             <SearchInput value={f.q} onChange={(q) => set({ q })} label="Tìm sao" />
             <Select label="Nhóm sao" value={f.cat} options={CAT_OPTIONS} onChange={(cat) => set({ cat })} />
           </div>

@@ -10,7 +10,7 @@ export function CungGrid({ text }: FigureOptions['cungGrid']) {
       {CUNG.map((c, i) => (
         <div key={c.name} className="border-r border-b border-rule p-3.5">
           <Icon name={c.icon} className="size-6.5 text-primary" />
-          <p className="mt-1.5 text-[0.95rem] font-semibold">{i + 1}. {c.name}</p>
+          <p className="mt-1.5 text-[calc(0.95rem/var(--k))] font-semibold">{i + 1}. {c.name}</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground/80"><Md x={text?.[i] ?? c.mean} /></p>
         </div>
       ))}

@@ -45,18 +45,18 @@ export function HomeChart() {
 
   return (
     <section className="overflow-hidden bg-[#1d0519] text-panel-foreground">
-      <Container className="grid gap-x-16 gap-y-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[auto_1fr]">
+      <Container className="grid gap-x-16 gap-y-8 py-11 sm:py-14 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-8 wide:py-24 md:grid-rows-[auto_1fr] lg:gap-x-16">
         <div className="lg:pt-6">
-          <h2 className="text-4xl leading-[1.06] font-bold text-balance sm:text-5xl lg:text-4xl xl:text-5xl">Mười hai ô, mười hai câu hỏi về đời mình</h2>
+          <h2 className="text-4xl leading-[1.06] font-bold text-balance md:text-3xl lg:text-4xl wide:text-5xl">Mười hai ô, mười hai câu hỏi về đời mình</h2>
           <p className="mt-4 max-w-md leading-relaxed text-panel-muted">Mỗi ô trên lá số là một cung. Chọn một ô để xem cung ấy trả lời điều gì, và phải đọc cùng những cung nào.</p>
         </div>
 
         {/* Điện thoại: lời giải nằm ngay dưới lá số để chạm là thấy */}
-        <div aria-live={auto ? 'off' : 'polite'} className="min-h-60 max-lg:order-last lg:self-end lg:pb-10">
+        <div aria-live={auto ? 'off' : 'polite'} className="min-h-60 max-md:order-last max-md:min-h-52 md:self-end md:pb-8">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={sel} initial={{ opacity: 0, y: still ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: still ? 0 : -8 }} transition={{ duration: still ? 0 : 0.22 }}>
               <p className="text-lg font-semibold">Cung {cungAt(sel)}</p>
-              <p className="mt-1 max-w-[11em] font-heading text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.08] font-bold text-balance text-sun">{ASK[cungAt(sel)]}</p>
+              <p className="mt-1 max-w-[11em] font-heading text-[clamp(1.9rem,3.2vw,3.75rem)] leading-[1.08] font-bold text-balance text-sun">{ASK[cungAt(sel)]}</p>
               <dl className="mt-5 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-1.5">
                 <dt className="text-panel-muted">Chính tinh</dt>
                 <dd className="font-semibold">{stars.length ? stars.map((s, i) => <span key={s.id}>{i > 0 && ', '}<Link to={`/tra-cuu/${s.id}`} className="underline decoration-1 underline-offset-4 hover:text-sun">{s.name}</Link> <span className="font-normal text-panel-muted">{s.bright}</span></span>) : 'Không có, gọi là vô chính diệu'}</dd>
@@ -67,7 +67,7 @@ export function HomeChart() {
           </AnimatePresence>
         </div>
 
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ perspective: 1400 }} onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0) }}>
+        <div className="md:col-start-2 md:row-span-2 md:row-start-1 lg:w-full lg:max-w-[max(28rem,calc(100svh-10rem))] lg:justify-self-end" style={{ perspective: 1400 }} onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0) }}>
           <motion.div ref={board} style={{ rotateX: rx, rotateY: ry }} className="relative grid aspect-square w-full grid-cols-4 grid-rows-4 gap-1 sm:gap-2">
             {CHI.map((name, chi) => {
               const [col, row] = CHI_POS[chi]

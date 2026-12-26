@@ -5,7 +5,7 @@ import { CHI, GIO } from '@/domain/dia-chi'
 import type { Sex } from '@/domain/van-han'
 import { cn } from '@/lib/utils'
 
-const control = 'h-11 w-full min-w-0 rounded border border-input bg-background px-3 text-[0.95rem] text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:opacity-50'
+const control = 'h-11 w-full min-w-0 rounded border border-input bg-background px-3 text-[calc(0.95rem/var(--k))] text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:opacity-50'
 
 export function Field({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (

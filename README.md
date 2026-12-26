@@ -2,7 +2,7 @@
 
 Trang web học và tìm hiểu Tử Vi Đẩu Số: lộ trình khóa học, sơ đồ tương tác, công cụ tính, từ điển sao và thuật ngữ. Viết bằng React, TypeScript và Tailwind CSS v4.
 
-Ba khóa, viết lại bằng lời mới và minh họa từ sách của tác giả Dương Tố Dung:
+Ba khóa:
 
 - **Tử Vi Nhập Môn: Tự đọc lá số của mình** (`tvnkc`, 41 bài)
 - **Tử Vi Căn Bản: Hiểu sao và luận giải** (`cntv-q1`, 53 bài)

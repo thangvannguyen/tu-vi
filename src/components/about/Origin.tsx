@@ -49,22 +49,22 @@ export function Origin() {
   const open = seen || still, move = { duration: still ? 0 : 1.5, ease: [0.65, 0, 0.2, 1] as const }
   return (
     <section className="overflow-hidden">
-      <Container className="py-12 sm:py-18">
+      <Container className="py-10 sm:py-14 wide:py-18">
         <h2 className="text-5xl leading-[.95] font-extrabold text-balance text-primary sm:text-6xl">Tử Vi từ đâu mà có?</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed">Từ một người ngắm sao hơn nghìn năm trước.</p>
-        <div ref={ref} className="relative mt-10 md:mx-3 md:mt-14">
+        <div ref={ref} className="relative mt-8 md:mx-3 md:mt-9 wide:mt-14">
           <span aria-hidden className={cn(SIDE, '-left-3')} /><span aria-hidden className={cn(BAR, '-top-2.5')} />
           {/* Điện thoại luôn mở sẵn: chỉ cuộn ngang mới có cảnh mở tranh */}
           <motion.div initial={false} animate={{ '--cut': open ? '0%' : '92%' }} transition={move} className="bg-[#fbefcf] text-[#3a1132] md:[clip-path:inset(0_var(--cut)_0_0)]">
             <div className="md:border-y-8 md:border-[#c9371f]">
-              <Scene className="block w-full max-md:aspect-[5/6]" />
-              <ol className="grid md:grid-cols-3 md:gap-x-6 md:px-7 md:pt-2 md:pb-9 lg:gap-x-12 lg:px-12 lg:pb-12">
+              <Scene className="block w-full max-md:aspect-[4/3] lg:max-wide:h-[min(22rem,48svh)]" />
+              <ol className="grid md:grid-cols-3 md:gap-x-6 md:px-7 md:pt-2 md:pb-7 lg:gap-x-12 lg:px-12 wide:pb-12">
                 {ORIGIN.map((o) => (
                   <li key={o.when}>
-                    <div className="max-md:px-5 max-md:pt-3 max-md:pb-7">
-                      <p className="font-heading text-[clamp(2.5rem,4.6vw,4.25rem)] leading-none font-extrabold text-[#b32c17]">{o.when}</p>
-                      <h3 className="mt-3 font-heading text-2xl leading-tight font-extrabold text-balance xl:text-3xl">{o.t}</h3>
-                      <p className="mt-2 max-w-md text-lg leading-relaxed">{o.x}</p>
+                    <div className="max-md:px-5 max-md:pt-1 max-md:pb-5">
+                      <p className="font-heading text-[clamp(1.9rem,3.4vw,4.25rem)] leading-none font-extrabold text-[#b32c17]">{o.when}</p>
+                      <h3 className="mt-1.5 font-heading text-xl leading-tight font-extrabold text-balance lg:text-2xl wide:mt-3 wide:text-3xl">{o.t}</h3>
+                      <p className="mt-1.5 max-w-md leading-relaxed wide:text-lg">{o.x}</p>
                     </div>
                   </li>
                 ))}

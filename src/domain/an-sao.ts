@@ -1,4 +1,4 @@
-/* An sao lập lá số theo 9 bước của Cẩm nang Quyển 2 (chưa gồm các sao lưu theo năm) */
+/* An sao lập lá số theo 9 bước (chưa gồm các sao lưu theo năm) */
 import { yearInfo } from './can-chi'
 import { CHI, mod12 } from './dia-chi'
 import { CUC } from './la-so'

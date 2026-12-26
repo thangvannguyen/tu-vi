@@ -111,9 +111,22 @@
 }
 
 /* Thang chữ chung. Không để inline để điện thoại hạ thêm được một bậc ở :root bên dưới */
+/* Tỉ lệ chung của cả web. Bản gốc vẽ cho màn 1920px (--k: 1); màn nhỏ hơn thì cỡ gốc rem co theo --k: tiêu đề, hình, khoảng trống cùng nhỏ lại.
+   Chữ để đọc (xs tới lg) chia ngược cho --k nên cỡ thật không đổi */
+:root { --k: 0.9375; }
+@media (min-width: 1024px) and (pointer: fine) { :root { --k: 0.875; } }
+@media (min-width: 1536px) and (min-height: 800px) { :root { --k: 0.9375; } }
+@media (min-width: 1760px) and (min-height: 860px) { :root { --k: 1; --text-lg: 1.0625rem; } }
+/* Màn lớn: chỗ cho hình to xếp chồng lên chữ */
+@custom-variant wide (@media (min-width: 1760px) and (min-height: 860px));
+@custom-variant max-wide (@media not ((min-width: 1760px) and (min-height: 860px)));
+
 @theme {
-  --text-base: 0.9375rem;
-  --text-lg: 1.0625rem;
+  --text-xs: calc(0.8125rem / var(--k));
+  --text-xs--line-height: 1.4;
+  --text-sm: calc(0.875rem / var(--k));
+  --text-base: calc(0.9375rem / var(--k));
+  --text-lg: calc(1.03rem / var(--k));
   --text-xl: 1.1875rem;
   --text-2xl: 1.375rem;
   --text-3xl: 1.625rem;
@@ -123,7 +136,7 @@
   --text-7xl: 3.75rem;
 }
 @media (max-width: 639px) {
-  :root { --text-lg: 1rem; --text-xl: 1.125rem; --text-2xl: 1.25rem; --text-3xl: 1.375rem; --text-4xl: 1.75rem; --text-5xl: 2.125rem; --text-6xl: 2.5rem; }
+  :root { --text-lg: calc(1rem / var(--k)); --text-xl: 1.125rem; --text-2xl: 1.25rem; --text-3xl: 1.375rem; --text-4xl: 1.7rem; --text-5xl: 2rem; --text-6xl: 2.3rem; }
 }
 
 @theme inline {
@@ -131,8 +144,6 @@
   --font-heading: "Phudu Variable", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --font-book: "Literata", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-han: "Songti TC", "Songti SC", "STSong", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", "SimSun", serif;
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.4;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -187,7 +198,7 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { @apply font-sans; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  html { @apply font-sans; font-size: calc(100% * var(--k)); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
   h1, h2 { @apply font-heading; }
   body { @apply bg-background text-base text-foreground antialiased; font-feature-settings: "lnum"; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }

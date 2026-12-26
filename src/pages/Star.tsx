@@ -47,7 +47,7 @@ function Hero({ star: s }: { star: Star }) {
       <Container className="relative pt-3">
         <Link to="/tra-cuu" state={{ back: true }} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"><Icon name="left" />Từ điển sao</Link>
         <div className="flex min-h-64 flex-col justify-end pt-32 pb-7 sm:min-h-80 lg:min-h-84 lg:max-w-[38rem] lg:justify-center lg:pt-4">
-          <h1 className="text-6xl leading-[.98] font-extrabold text-balance sm:text-[5.5rem]">{shortName(s)}</h1>
+          <h1 className="text-6xl leading-[.98] font-extrabold text-balance lg:text-[4.75rem] wide:text-[5.5rem]">{shortName(s)}</h1>
           {alt && <p className="mt-2 text-sm font-medium">Còn gọi là {alt}</p>}
           <p className="mt-3 text-xl font-semibold">{chinh ? chinh.role.replace(' — ', ', ') : s.group.replaceAll(' · ', ', ')}</p>
           {chinh && <p className="mt-2 max-w-xl text-lg leading-relaxed">{chinh.analog}</p>}
@@ -120,7 +120,7 @@ function CauPhuList({ list, me }: { list: CauPhu[]; me: string }) {
         {list.map((c) => (
           <blockquote key={c.muc + c.phu} className="break-inside-avoid border-t border-rule py-4 leading-relaxed">
             <p className="text-sm font-semibold text-muted-foreground">{c.muc.split(', ').includes(me) ? '' : `${c.muc}: `}<Md x={c.cung} /></p>
-            <p className="mt-1 text-[1.0625rem] leading-snug font-bold text-primary">“<Md x={c.phu} />”</p>
+            <p className="mt-1 text-[calc(1.0625rem/var(--k))] leading-snug font-bold text-primary">“<Md x={c.phu} />”</p>
             <p className="mt-1.5"><Md x={c.nghia} /></p>
           </blockquote>
         ))}
@@ -149,7 +149,7 @@ function partsOf(s: Star): Part[] {
     },
     chinh && { id: 'do-sang', tab: 'Độ sáng', title: 'Độ sáng ở 12 cung', desc: `Sáng thì nghiêng về mặt tốt, hãm thì nghiêng về mặt xấu. Điểm theo nhóm ${CHINH_SCORE[chinh.sg].label}. Chọn một mức để thấy các cung ở mức đó.`, body: <StarBright star={chinh} /> },
     muc.length > 0 && { id: 'tinh-chat', tab: 'Tính chất', title: 'Tính chất', desc: pair, body: <Traits muc={muc} me={shortName(s)} /> },
-    SHOW.tungCung && cung.some((p) => !isEmpty(p)) && { id: 'cac-cung', tab: 'Đọc từng cung', title: 'Đọc từng cung', desc: 'Gộp từ “Tử Vi cho người không chuyên” và “Cẩm nang tự học xem Tử Vi”.', body: <StarPalaces star={s} palaces={cung} /> },
+    SHOW.tungCung && cung.some((p) => !isEmpty(p)) && { id: 'cac-cung', tab: 'Đọc từng cung', title: 'Đọc từng cung', body: <StarPalaces star={s} palaces={cung} /> },
     SHOW.cauPhu && phu.length > 0 && { id: 'cau-phu', tab: 'Câu phú', title: `${phu.length} câu phú`, desc: 'Câu vè người xưa đặt để nhớ. Câu nào cũng kèm điều kiện, đừng tách ra đọc riêng.', body: <CauPhuList list={phu} me={saoName(s.name)} /> },
     others.length > 0 && { id: 'cung-bo', tab: 'Sao cùng bộ', title: kin.label, body: <div className="grid grid-cols-3 gap-x-1 gap-y-4 sm:-mx-3 sm:grid-cols-4 lg:grid-cols-6">{others.map((x) => <StarPoster key={x.id} star={x} />)}</div> },
   ]

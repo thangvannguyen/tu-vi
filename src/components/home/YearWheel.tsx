@@ -31,7 +31,7 @@ export function YearWheel() {
 
   return (
     <section className="relative overflow-hidden text-white transition-colors duration-1000" style={{ background: FLOOD[y.hanh] }}>
-      <Container className="relative grid gap-y-6 pt-16 sm:pt-24 lg:min-h-[48rem] lg:grid-cols-2 lg:content-center lg:py-20">
+      <Container className="relative grid gap-y-6 pt-11 sm:pt-14 md:min-h-[34rem] md:grid-cols-2 md:content-center md:py-12 lg:min-h-[min(48rem,max(36rem,calc(100svh-3.5rem)))]">
         <div className="relative z-10">
           <h2 className="text-3xl leading-[1.08] font-bold text-balance sm:text-4xl">Bạn sinh năm nào?</h2>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -39,10 +39,10 @@ export function YearWheel() {
               <select className={cn(FIELD, 'w-40')} value={year} onChange={(e) => setYear(Number(e.target.value))}>{BIRTH_YEARS.map((v) => <option key={v}>{v}</option>)}</select>
             </label>
           </div>
-          <div aria-live="polite" className="mt-8 lg:mt-12">
+          <div aria-live="polite" className="mt-6 wide:mt-12">
             <p className="text-lg font-medium">Tuổi con {CON[y.chi]}</p>
-            <motion.p key={y.name} initial={still ? false : { y: 26, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} className="mt-2 font-heading text-[clamp(4rem,9vw,8.5rem)] leading-[1.1] font-extrabold whitespace-nowrap">{y.name}</motion.p>
-            <p className="mt-3 text-xl leading-snug font-semibold">Mệnh {hanhName(y.hanh)}, {y.napAm}</p>
+            <motion.p key={y.name} initial={still ? false : { y: 26, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} className="mt-2 font-heading text-[clamp(3.5rem,7vw,8.5rem)] leading-[1.1] font-extrabold whitespace-nowrap">{y.name}</motion.p>
+            <p className="mt-2 text-lg leading-snug wide:text-xl font-semibold">Mệnh {hanhName(y.hanh)}, {y.napAm}</p>
             <p className="mt-1.5 max-w-md leading-relaxed">Nghĩa là “{y.napAmMeaning.toLowerCase()}”. Hợp với tuổi {th.slice(1).map((c) => CHI[c]).join(' và ')}.</p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">Riêng người sinh trước Tết, ngày {tet.day}/{tet.month}/{year}, vẫn là tuổi {yearInfo(year - 1).name}.</p>
             <Link to="/cong-cu/can-chi" className="mt-5 inline-block py-1 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2">Xem bảng 60 năm</Link>
@@ -50,7 +50,7 @@ export function YearWheel() {
         </div>
       </Container>
 
-      <div aria-hidden className="relative mx-auto -mb-[38%] aspect-square w-[118%] max-w-[46rem] max-lg:left-1/2 max-lg:mt-10 max-lg:-translate-x-1/2 lg:absolute lg:top-1/2 lg:left-[max(50%,31rem)] lg:mb-0 lg:w-[max(58vw,46rem)] lg:max-w-[60rem] lg:-translate-y-1/2">
+      <div aria-hidden className="relative mx-auto -mb-[38%] aspect-square w-[118%] max-w-[46rem] max-md:left-1/2 max-md:mt-8 max-md:-translate-x-1/2 md:absolute md:top-1/2 md:left-[52%] md:mb-0 md:w-[36rem] md:-translate-y-1/2 lg:left-[max(50%,31rem)] lg:w-[max(52vw,44rem)] lg:max-w-[60rem] wide:w-[58vw]">
         <div className="absolute inset-0 rounded-full border-2 border-white/40 bg-black/15" />
         <div className="absolute inset-[24%] rounded-full border-2 border-white/40 bg-black/20" />
         <div className="absolute inset-[37.500%] grid place-items-center rounded-full bg-white"><span style={{ color: FLOOD[y.hanh] }} className="transition-colors duration-1000"><Icon name={y.hanh} className="size-[clamp(3rem,7vw,6rem)]" /></span></div>

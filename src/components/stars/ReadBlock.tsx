@@ -60,14 +60,14 @@ export function ReadBlock({ x, me, more, onPick, picked }: { x: Body; me: string
           {groups.map((g, i) => (
             <section key={g.t} className={cn('min-w-0', i === 2 && 'md:col-span-2')}>
               <h4 className={cn('mb-3 border-b-3 pb-1.5 font-sans text-base font-bold', HEAD[g.t].line, MAP_TONE[g.t].text)}>{HEAD[g.t].label}</h4>
-              <ul className={cn('text-[1.0625rem] leading-[1.7]', i === 2 ? 'grid gap-x-12 gap-y-3 md:grid-cols-2' : 'space-y-3')}>
+              <ul className={cn('text-[calc(1.0625rem/var(--k))] leading-[1.7]', i === 2 ? 'grid gap-x-12 gap-y-3 md:grid-cols-2' : 'space-y-3')}>
                 {g.list.map((c, j) => <li key={j}><Line c={c} onPick={onPick} picked={picked} /></li>)}
               </ul>
             </section>
           ))}
         </div>
       )}
-      {x.notes.map((n) => <p key={n} className="flex max-w-3xl gap-2.5 text-[0.9375rem] leading-relaxed text-muted-foreground"><Icon name="info" className="mt-0.5 size-4.5 shrink-0" /><span><Md x={n} /></span></p>)}
+      {x.notes.map((n) => <p key={n} className="flex max-w-3xl gap-2.5 text-[calc(0.9375rem/var(--k))] leading-relaxed text-muted-foreground"><Icon name="info" className="mt-0.5 size-4.5 shrink-0" /><span><Md x={n} /></span></p>)}
       {(mate.length > 0 || x.phu.length > 0) && (
         <div className="border-b border-rule">
           {mate.length > 0 && <More title={`Khi gặp sao khác: ${mate.length} trường hợp`} open={more}><Mates list={mate} /></More>}

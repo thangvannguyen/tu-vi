@@ -1,11 +1,15 @@
-import { useState } from 'react'
+/* Một khóa: bản đồ sao các bài ở đầu trang, mục lục mở sẵn theo từng phần, rồi học xong làm được gì */
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { BookCover } from '@/components/book/BookCover'
 import { BookLink } from '@/components/book/BookLink'
-import { Container, CourseProgress } from '@/components/common'
+import { Container } from '@/components/common'
+import { LessonOrbit } from '@/components/course/LessonOrbit'
+import { TermArt } from '@/components/glossary/TermArt'
 import { Icon } from '@/components/icons'
-import { Button } from '@/components/ui/button'
-import { COURSE_PARTS } from '@/data/courses'
+import { SectionTabs } from '@/components/SectionTabs'
+import { COURSE_PARTS, COURSES } from '@/data/courses'
+import { partArt } from '@/data/courses/part-art'
 import { useMark } from '@/lib/book'
 import { courseStats, findCourse, flatLessons } from '@/lib/courses'
 import { resetCourse, useProgress } from '@/lib/store'
@@ -14,19 +18,10 @@ import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
 
 const HOW = ['Học theo thứ tự, mỗi ngày 1–2 bài.', 'Bấm thử mọi sơ đồ, công cụ trong bài.', 'Đọc lại phần Ghi nhớ cuối bài rồi đánh dấu đã học.', 'Lập lá số của chính mình để thực hành.']
-
-function Facts({ title, items }: { title: string; items: string[] }) {
-  return (
-    <section>
-      <h2 className="border-b border-rule pb-3 text-2xl font-semibold text-primary">{title}</h2>
-      <ul className="divide-y">{items.map((x) => <li key={x} className="py-3 text-[0.95rem] leading-relaxed">{x}</li>)}</ul>
-    </section>
-  )
-}
+const H2 = 'text-3xl leading-none font-extrabold text-balance text-primary sm:text-4xl wide:text-5xl'
 
 export default function CoursePage() {
   const { cid = '' } = useParams()
-  // key: đổi khóa thì mở lại đúng phần đang học
   return <CourseView key={cid} cid={cid} />
 }
 
@@ -34,94 +29,97 @@ function CourseView({ cid }: { cid: string }) {
   const c = findCourse(cid), parts = COURSE_PARTS[cid]
   useTitle(c?.title)
   const prog = useProgress(), mark = useMark(cid)
-  const [open, setOpen] = useState<Record<string, boolean>>(() => {
-    const all = flatLessons(cid), now = all.find((l) => !prog[cid]?.[l.id]?.done) ?? all[0]
-    return now ? { [now.part.id]: true } : {}
-  })
+  const tabs = useMemo(() => [...(parts ?? []).map((p) => ({ id: `phan-${p.id}`, tab: p.title })), { id: 'ket-qua', tab: 'Học xong làm được gì' }], [parts])
   if (!c || !parts) return <NotFound />
   const pr = prog[cid] ?? {}, all = flatLessons(cid), st = courseStats(cid, prog)
-  const next = all.find((l) => !pr[l.id]?.done) ?? all[0]
-  const marked = all.find((l) => l.id === mark?.l), allOpen = parts.every((p) => open[p.id])
+  const next = all.find((l) => !pr[l.id]?.done) ?? all[0], marked = all.find((l) => l.id === mark?.l)
+  const after = COURSES[COURSES.indexOf(c) + 1]
 
   return (
     <>
-      <section className="bg-panel text-panel-foreground">
-        <Container className="grid items-center gap-x-14 gap-y-8 py-8 sm:grid-cols-[minmax(0,1fr)_12rem] sm:py-12 lg:grid-cols-[minmax(0,1fr)_15rem]">
+      <section className="overflow-hidden bg-[#1d0519] text-panel-foreground">
+        <Container className="grid items-center gap-x-14 gap-y-8 py-7 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] wide:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] wide:py-10">
           <div>
             <p className="text-panel-muted">{c.level}, {st.total} bài, khoảng {c.hours} giờ</p>
-            <h1 className="mt-2 text-4xl leading-[1.08] font-bold text-balance sm:text-5xl">{c.title}</h1>
-            <p className="mt-1.5 text-lg font-medium text-sun">{c.sub}</p>
-            <p className="mt-4 max-w-2xl leading-relaxed text-panel-muted">{c.long}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button variant="sun" size="lg" asChild><Link to={`/hoc/${cid}/${next.id}`}>{st.done ? `Học tiếp bài ${next.n}` : 'Bắt đầu bài 1'} <Icon name="right" /></Link></Button>
-              <Button variant="panel" size="lg" asChild><BookLink cid={cid}><Icon name="course" />{mark ? `Đọc tiếp bài ${marked?.n ?? 1}` : 'Đọc như sách'}</BookLink></Button>
+            <h1 className="mt-2 text-[clamp(2.75rem,5vw,6rem)] leading-[.98] font-extrabold text-balance">{c.title}</h1>
+            <p className="mt-3 text-xl font-semibold text-sun">{c.sub}</p>
+            <p className="mt-3 max-w-xl leading-relaxed text-panel-muted">{c.desc}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link to={`/hoc/${cid}/${next.id}`} className="inline-flex h-13 items-center gap-2.5 rounded-full bg-sun px-7 text-lg font-semibold text-sun-foreground transition-colors hover:bg-[#ffd75c]">{st.done ? `Học tiếp bài ${next.n}` : 'Bắt đầu bài 1'}<Icon name="right" /></Link>
+              <BookLink cid={cid} className="inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2"><Icon name="course" />{mark ? `Đọc sách tiếp bài ${marked?.n ?? 1}` : 'Đọc như sách'}</BookLink>
             </div>
-            <CourseProgress cid={cid} onPanel className="mt-8 max-w-md" />
-            {st.done > 0 && <button type="button" className="mt-1 min-h-11 text-sm text-panel-muted underline underline-offset-4 hover:text-panel-foreground" onClick={() => { if (confirm('Xóa tiến độ của khóa học này?')) resetCourse(cid) }}>Học lại từ đầu</button>}
+            {st.done > 0 && (
+              <p className="mt-5 flex flex-wrap items-center gap-x-4 text-panel-muted">
+                <span>Đã học {st.done} trên {st.total} bài.</span>
+                <button type="button" className="min-h-11 underline underline-offset-4 hover:text-panel-foreground" onClick={() => { if (confirm('Xóa tiến độ của khóa học này?')) resetCourse(cid) }}>Học lại từ đầu</button>
+              </p>
+            )}
           </div>
-          <BookLink cid={cid} tabIndex={-1} aria-hidden className="hidden transition-transform hover:-translate-y-1 sm:block"><BookCover course={c} /></BookLink>
+          <div className="mx-auto w-full max-w-[20rem] md:max-w-[33rem]">
+            <LessonOrbit course={c} parts={parts} done={(id) => !!pr[id]?.done} next={next.id} />
+            <p className="mt-4 text-center text-sm text-panel-muted">Mỗi ngôi sao là một bài. Học xong bài nào, sao ấy sáng lên.</p>
+          </div>
         </Container>
       </section>
 
-      <Container className="py-10 sm:py-14">
-        <div className="flex items-end justify-between gap-4 pb-4">
-          <h2 className="text-3xl font-bold text-primary">Mục lục</h2>
-          <Button variant="ghost" onClick={() => setOpen(allOpen ? {} : Object.fromEntries(parts.map((p) => [p.id, true])))}>{allOpen ? 'Thu gọn tất cả' : 'Mở tất cả'}</Button>
-        </div>
-        <div className="border-t border-rule">
-          {parts.map((p) => {
-            const isOpen = !!open[p.id], doneN = p.lessons.filter((l) => pr[l.id]?.done).length
-            return (
-              <section key={p.id} className="border-b border-rule">
-                <h3>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [p.id]: !o[p.id] }))}
-                    className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 px-2 py-4 text-left transition-colors hover:bg-sun-soft lg:grid-cols-[6rem_minmax(0,1fr)_auto]">
-                    <span className="col-span-2 text-sm text-muted-foreground lg:col-span-1">{p.no}</span>
-                    <span>
-                      <span className="block text-lg leading-snug font-bold">{p.title}</span>
-                      <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{p.desc}</span>
-                    </span>
-                    <span className="flex items-center gap-3 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-                      {p.lessons.length > 0 && (doneN ? `${doneN}/${p.lessons.length} bài` : `${p.lessons.length} bài`)}
-                      <Icon name="down" className={cn('transition-transform', isOpen && 'rotate-180')} />
-                    </span>
-                  </button>
-                </h3>
-                {isOpen && (
-                  <div className="divide-y border-t pb-4 lg:pl-24">
-                    {p.locked && <p className="flex gap-2.5 px-2 py-3 text-muted-foreground"><Icon name="lock" className="mt-0.5" />{p.lockText || 'Sắp cập nhật'}</p>}
-                    {p.lessons.map((l) => {
-                      const s = pr[l.id] ?? {}, n = all.findIndex((x) => x.id === l.id) + 1
-                      return (
-                        <Link key={l.id} to={`/hoc/${cid}/${l.id}`} className="group flex items-start gap-4 px-2 py-3 transition-colors hover:bg-sun-soft">
-                          <span className={cn('grid size-8 shrink-0 place-items-center rounded font-heading text-base font-semibold', s.done ? 'bg-jade text-on-color' : l.id === next.id ? 'bg-sun text-sun-foreground' : 'bg-muted')}>{s.done ? <Icon name="check" label="Đã học" /> : n}</span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-semibold group-hover:text-primary">{l.title}</span>
-                            {l.sub && <span className="mt-0.5 block text-sm text-muted-foreground">{l.sub}</span>}
+      <SectionTabs parts={tabs} />
+      {parts.map((p) => {
+        const doneN = p.lessons.filter((l) => pr[l.id]?.done).length
+        return (
+          <section key={p.id} id={`phan-${p.id}`} className="scroll-mt-16 border-b border-rule">
+            <Container className="grid gap-x-14 gap-y-4 py-7 sm:py-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] wide:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] wide:py-14">
+              <div className="self-start max-lg:grid max-lg:grid-cols-[4.5rem_minmax(0,1fr)] max-lg:items-center max-lg:gap-x-5 lg:sticky lg:top-34">
+                <TermArt term={partArt(cid, p.id)} className="w-full lg:w-24 wide:w-32" />
+                <div className="lg:mt-5">
+                  <p className="text-muted-foreground">{p.no}{p.lessons.length > 0 && `, ${doneN ? `đã học ${doneN}/${p.lessons.length}` : p.lessons.length} bài`}</p>
+                  <h2 className={cn(H2, 'mt-1')}>{p.title}</h2>
+                </div>
+                <p className="mt-3 leading-relaxed max-lg:col-span-2">{p.desc}</p>
+              </div>
+              <div>
+                {p.locked && <p className="flex gap-2.5 text-muted-foreground"><Icon name="lock" className="mt-0.5" />{p.lockText || 'Sắp cập nhật'}</p>}
+                <ol className={cn('gap-x-10', p.lessons.length > 3 && 'md:columns-2')}>
+                  {p.lessons.map((l) => {
+                    const done = !!pr[l.id]?.done, now = l.id === next.id, n = all.findIndex((x) => x.id === l.id) + 1
+                    return (
+                      <li key={l.id} className="break-inside-avoid">
+                        <Link to={`/hoc/${cid}/${l.id}`} className="group grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3 py-2 wide:py-3">
+                          <span className={cn('grid size-10 place-items-center rounded-full font-heading text-2xl leading-none font-extrabold', done ? 'bg-jade text-on-color' : now ? 'bg-sun text-sun-foreground' : 'text-primary')}>{done ? <Icon name="check" label="Đã học" /> : n}</span>
+                          <span className="min-w-0 pt-1">
+                            <span className="block leading-snug font-semibold underline-offset-4 group-hover:underline wide:text-lg">{l.title}</span>
+                            <span className="mt-0.5 block text-sm wide:text-base leading-normal text-muted-foreground">{l.sub && `${l.sub}${/[.?!…]$/.test(l.sub) ? '' : '.'} `}<span className="whitespace-nowrap">{l.min} phút</span></span>
                           </span>
-                          <span className="shrink-0 pt-0.5 text-right text-sm text-muted-foreground">{l.min} phút</span>
                         </Link>
-                      )
-                    })}
-                    {p.link && (
-                      <Link to={p.link.href.slice(1)} className="group flex items-start gap-4 px-2 py-3 transition-colors hover:bg-sun-soft">
-                        <span className="grid size-8 shrink-0 place-items-center rounded bg-muted"><Icon name={p.link.i} /></span>
-                        <span className="min-w-0 flex-1"><span className="block font-semibold group-hover:text-primary">{p.link.t}</span><span className="mt-0.5 block text-sm text-muted-foreground">{p.link.x}</span></span>
-                      </Link>
-                    )}
-                  </div>
-                )}
-              </section>
-            )
-          })}
-        </div>
-        <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
-          <Facts title="Học xong bạn sẽ" items={c.outcomes ?? []} />
-          <Facts title="Dành cho ai" items={c.forWho ?? []} />
-          <Facts title="Cách học hiệu quả" items={HOW} />
-        </div>
-        {c.source && <p className="mt-12 max-w-4xl text-sm leading-relaxed text-muted-foreground">Biên soạn, tóm lược và minh họa lại từ giáo án <b className="text-foreground">“{c.source.book}”</b> của tác giả <b className="text-foreground">{c.source.author}</b> ({c.source.year}). {c.source.note}</p>}
-      </Container>
+                      </li>
+                    )
+                  })}
+                </ol>
+                {p.link && <p className="mt-4 pl-14 leading-relaxed"><Link to={p.link.href.slice(1)} className="font-semibold text-primary underline decoration-1 underline-offset-4 hover:decoration-2">{p.link.t}</Link><span className="block text-muted-foreground">{p.link.x}</span></p>}
+              </div>
+            </Container>
+          </section>
+        )
+      })}
+
+      <section id="ket-qua" className="scroll-mt-16">
+        <Container className="py-10 sm:py-14 wide:py-18">
+          <h2 className="text-5xl leading-[.95] font-extrabold text-balance text-primary sm:text-6xl">Học xong làm được gì?</h2>
+          <ul className="mt-8 grid gap-x-12 gap-y-5 sm:mt-10 sm:grid-cols-2">
+            {c.outcomes?.map((x) => <li key={x} className="flex gap-3.5 leading-snug wide:text-lg font-medium"><span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-jade text-on-color"><Icon name="check" className="size-4" /></span>{x}</li>)}
+          </ul>
+          <div className="mt-12 grid gap-x-12 gap-y-9 border-t border-rule pt-9 sm:grid-cols-2">
+            {([['Dành cho ai', c.forWho ?? []], ['Học thế nào cho vào', HOW]] as const).map(([t, items]) => (
+              <div key={t}><h3 className="font-heading text-3xl leading-none font-extrabold">{t}</h3><ul className="mt-4 space-y-2.5 leading-relaxed">{items.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            ))}
+          </div>
+          {after?.status === 'open' && (
+            <Link to={`/khoa-hoc/${after.id}`} className="group mt-12 grid max-w-2xl grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <BookCover course={after} className="transition-transform duration-300 group-hover:-translate-y-1.5" />
+              <span><span className="block text-muted-foreground">Học xong thì sang {after.level.toLowerCase()}</span><span className="mt-1 block font-heading text-4xl leading-none font-extrabold text-primary underline-offset-4 group-hover:underline sm:text-5xl">{after.title}</span><span className="mt-2 block leading-relaxed">{after.desc}</span></span>
+            </Link>
+          )}
+        </Container>
+      </section>
     </>
   )
 }

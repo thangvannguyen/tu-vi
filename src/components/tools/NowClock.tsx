@@ -10,7 +10,7 @@ export function NowClock({ now, className }: { now: Date; className?: string }) 
   const h = now.getHours(), m = now.getMinutes(), chi = hourToChi(h, m), deg = (h + m / 60) * 15
   const [a, b] = [at(27, 90), at(27, 270)]
   return (
-    <div role="img" aria-label={`${pad(h)}:${pad(m)}, giờ ${CHI[chi]}, ${GIO[chi].text}`} className={cn('relative aspect-square', className)}>
+    <div role="img" aria-label={`${pad(h)}:${pad(m)}, giờ ${CHI[chi]}, ${GIO[chi].text}`} className={cn('@container relative aspect-square', className)}>
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
         <circle cx="50" cy="50" r="49" fill="#35102d" />
         {/* Vành trong: nửa đêm phía trên, nửa ngày phía dưới */}
@@ -23,7 +23,7 @@ export function NowClock({ now, className }: { now: Date; className?: string }) 
         return <div key={c} style={{ left: `${x}%`, top: `${y}%` }} className={cn('absolute w-[15%] -translate-1/2 rounded-full transition-[scale,opacity] duration-500', on ? 'z-10 scale-140 ring-4 ring-sun' : 'opacity-85')}><ConGiap chi={i} className="block w-full" /></div>
       })}
       <div className="absolute inset-[27%] flex flex-col items-center justify-center text-center text-white">
-        <p className="font-heading text-[clamp(2.5rem,9.5vw,4.5rem)] leading-none font-extrabold tabular-nums lg:text-[clamp(3rem,5vw,4.5rem)]">{pad(h)}:{pad(m)}</p>
+        <p className="font-heading text-[13.5cqw] leading-none font-extrabold tabular-nums">{pad(h)}:{pad(m)}</p>
         <p className="mt-1 text-sm font-medium text-panel-muted sm:text-base">{h < 6 || h >= 18 ? 'Ban đêm' : 'Ban ngày'}</p>
       </div>
     </div>

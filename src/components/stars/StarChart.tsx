@@ -39,7 +39,7 @@ export function StarChart({ star, about, palaces }: { star: Star; about: string;
             return (
               <section key={p.name} style={{ gridColumn: c + 1, gridRow: r + 1 }} className={cn('rounded-[8px] p-4', tint(p))}>
                 <h3 className="mb-3 flex items-center gap-2.5"><CungPicture cung={p.name} className="size-10 shrink-0 rounded-[6px]" /><span className="font-heading text-2xl leading-none font-extrabold">{p.name}</span></h3>
-                <div className="text-[0.9375rem] leading-normal"><Points p={p} /></div>
+                <div className="text-[calc(0.9375rem/var(--k))] leading-normal"><Points p={p} /></div>
               </section>
             )
           })}
@@ -51,7 +51,7 @@ export function StarChart({ star, about, palaces }: { star: Star; about: string;
             </div>
             <section className="relative rounded-[8px] bg-background p-5 text-foreground">
               <h3 className="mb-3 flex items-center gap-2.5"><CungPicture cung="Hạn" className="size-10 rounded-[6px]" /><span className="font-heading text-2xl leading-none font-extrabold">Khi vào hạn</span></h3>
-              <div className="text-[0.9375rem] leading-normal"><Points p={han} /></div>
+              <div className="text-[calc(0.9375rem/var(--k))] leading-normal"><Points p={han} /></div>
             </section>
           </div>
         </div>

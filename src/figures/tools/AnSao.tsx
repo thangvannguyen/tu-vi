@@ -15,7 +15,7 @@ const chinhByName = (name: string) => CHINH.find((s) => s.name.startsWith(name))
 const phuId = (name: string) => STARS.find((s) => s.name === name)?.id
 /* Ô nhỏ chỉ đủ chỗ cho các phụ tinh mạnh, phần còn lại xem ở khung chi tiết */
 const STRONG = new Set(['Lộc Tồn', 'Kình Dương', 'Đà La', 'Địa Kiếp', 'Địa Không', 'Hỏa Tinh', 'Linh Tinh', 'Tả Phù', 'Hữu Bật', 'Văn Xương', 'Văn Khúc', 'Thiên Khôi', 'Thiên Việt', 'Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ', 'Thiên Không', 'Thiên Mã', 'Đào Hoa', 'Hồng Loan', 'Thiên Hình'])
-const SMALL = 'text-[0.65rem] leading-tight @md:text-xs'
+const SMALL = 'text-[calc(0.65rem/var(--k))] leading-tight @md:text-xs'
 
 /** Lá số an tự động. fixed: chỉ xem, không cho nhập ngày sinh */
 export function AnSao({ year = 1988, month = 3, day = 21, gio = 7, sex = 'nu', fixed, sel: first }: FigureOptions['anSao']) {

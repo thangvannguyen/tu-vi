@@ -63,7 +63,7 @@ export function StarPalaces({ star, palaces }: { star: Star; palaces: Palace[] }
           <div ref={rail} className="deck relative flex overflow-x-auto px-4 sm:px-6 lg:px-0">
             {list.map((p) => (
               <button key={p.name} type="button" aria-current={on === p.name ? 'true' : undefined} onClick={() => jump(p.name)}
-                className={cn('min-h-11 shrink-0 px-3 text-[0.8125rem] font-semibold whitespace-nowrap transition-colors lg:min-w-0 lg:flex-1 lg:px-1', on === p.name ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-sun-soft hover:text-foreground')}>{p.name}</button>
+                className={cn('min-h-11 shrink-0 px-3 text-[calc(0.8125rem/var(--k))] font-semibold whitespace-nowrap transition-colors lg:min-w-0 lg:flex-1 lg:px-1', on === p.name ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-sun-soft hover:text-foreground')}>{p.name}</button>
             ))}
           </div>
         </nav>

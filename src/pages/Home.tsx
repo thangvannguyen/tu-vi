@@ -20,9 +20,9 @@ function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-[#1d0519] text-panel-foreground">
       <NightSky className="absolute inset-0 -z-10 size-full" />
-      <Container className="flex min-h-[max(38rem,calc(100svh-7.25rem))] flex-col pt-10 sm:pt-16 md:min-h-[max(38rem,calc(100svh-3.5rem))] lg:justify-center lg:py-16 lg:pb-[14vh]">
+      <Container className="flex min-h-[max(33rem,calc(100svh-7.25rem))] flex-col pt-10 sm:pt-16 md:min-h-[max(34rem,min(calc(100svh-3.5rem),58rem))] lg:justify-center lg:py-16 lg:pb-[14vh]">
         <div className="lg:max-w-[34rem]">
-          <h1 className="text-[clamp(2.375rem,10.5vw,3.5rem)] leading-[1.04] font-bold text-balance lg:max-w-[7.4em] lg:text-[clamp(3.25rem,5vw,4.75rem)]">Đọc lá số như đọc bản đồ của chính mình</h1>
+          <h1 className="text-[clamp(2.25rem,9.5vw,3.25rem)] leading-[1.04] font-bold text-balance lg:max-w-[7.4em] lg:text-[clamp(3rem,4vw,4.75rem)]">Đọc lá số như đọc bản đồ của chính mình</h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-panel-muted">Từ “Tử Vi là gì” đến tự luận một lá số, cho người bắt đầu từ con số 0.</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button variant="sun" size="lg" asChild><Link to={to}>{lastLesson ? `Học tiếp bài ${lastLesson.n}` : 'Bắt đầu bài 1'} <Icon name="right" /></Link></Button>

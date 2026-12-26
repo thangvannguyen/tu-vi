@@ -1,4 +1,4 @@
-/* Nội dung khóa Cẩm nang tự học xem Tử Vi – Quyển 2, xếp theo phần */
+/* Nội dung khóa Tử Vi Chuyên Sâu, xếp theo phần */
 import type { Part } from '@/types/content'
 import tuQuyen1SangQuyen2 from './lessons/01-tu-quyen-1-sang-quyen-2'
 import cacPhaiTuVi from './lessons/02-cac-phai-tu-vi'

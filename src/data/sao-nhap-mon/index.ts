@@ -1,4 +1,4 @@
-/* Nghĩa đầy đủ của 14 chính tinh và 97 phụ tinh theo “Tử Vi cho người không chuyên”, Phần IV (trang 125–259) */
+/* Nghĩa đầy đủ của 14 chính tinh và 97 phụ tinh */
 import chinh1 from './chinh-1'
 import chinh2 from './chinh-2'
 import chinh3 from './chinh-3'

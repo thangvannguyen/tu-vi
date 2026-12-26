@@ -12,11 +12,11 @@ import { SearchDialog } from './SearchDialog'
 interface NavItem { to: string; label: string; icon: IconName; match: string[] }
 
 const NAV: NavItem[] = [
+  { to: '/gioi-thieu', label: 'Tử Vi là gì?', icon: 'info', match: ['/gioi-thieu'] },
   { to: '/khoa-hoc', label: 'Khóa học', icon: 'cap', match: ['/khoa-hoc', '/hoc/'] },
   { to: '/tra-cuu', label: 'Từ điển sao', icon: 'dict', match: ['/tra-cuu'] },
   { to: '/cong-cu', label: 'Công cụ', icon: 'tool', match: ['/cong-cu'] },
   { to: '/thuat-ngu', label: 'Thuật ngữ', icon: 'tag', match: ['/thuat-ngu'] },
-  { to: '/gioi-thieu', label: 'Tử Vi là gì?', icon: 'info', match: ['/gioi-thieu'] },
 ]
 const TABS: NavItem[] = [
   { to: '/', label: 'Trang chủ', icon: 'home', match: [] },
@@ -46,9 +46,9 @@ export function SiteLayout() {
       <header className="sticky top-0 z-40 bg-panel text-panel-foreground">
         <div className="mx-auto flex h-14 max-w-[84rem] items-stretch gap-2 px-4 sm:gap-6 sm:px-6 lg:px-10">
           <Link to="/" aria-label="Tử Vi Học Đường, trang chủ" className="flex shrink-0 items-center"><Brand /></Link>
-          <nav aria-label="Chính" className="hidden items-stretch gap-5 md:flex">
+          <nav aria-label="Chính" className="hidden items-stretch gap-3.5 md:flex lg:gap-5">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={cn('flex items-center border-y-3 border-transparent text-sm font-medium whitespace-nowrap text-panel-muted transition-colors hover:text-panel-foreground', isOn(pathname, n) && 'border-b-sun text-panel-foreground', n.to === '/gioi-thieu' && 'hidden lg:flex')}>
+              <NavLink key={n.to} to={n.to} className={cn('flex items-center border-y-3 border-transparent text-sm font-medium whitespace-nowrap text-panel-muted transition-colors hover:text-panel-foreground', isOn(pathname, n) && 'border-b-sun text-panel-foreground')}>
                 {n.label}
               </NavLink>
             ))}
@@ -84,7 +84,7 @@ export function SiteLayout() {
       {!inLesson && (
         <nav aria-label="Điều hướng nhanh" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-rule bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
           {TABS.map((t) => (
-            <NavLink key={t.to} to={t.to} className={cn('flex min-h-15 flex-col items-center justify-center gap-1 border-t-3 text-xs font-medium', isOn(pathname, t) ? 'border-primary text-primary' : 'border-transparent text-muted-foreground')}>
+            <NavLink key={t.to} to={t.to} className={cn('flex min-h-15 flex-col items-center justify-center gap-1 border-t-3 text-xs font-medium whitespace-nowrap max-[359px]:text-[11px] max-[359px]:tracking-tight', isOn(pathname, t) ? 'border-primary text-primary' : 'border-transparent text-muted-foreground')}>
               <Icon name={t.icon} className="size-5.5" />{t.label}
             </NavLink>
           ))}

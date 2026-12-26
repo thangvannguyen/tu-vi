@@ -31,7 +31,7 @@ export function BrightLookup({ star: initial = 'tu-vi' }: FigureOptions['brightL
           onSelect={setSel}
           cell={(chi) => {
             const level = brightAt(star, chi), point = score[level]
-            return { className: BRIGHT_SOFT[level], body: <><BrightBadge level={level} className="@md:size-6.5 @md:text-[0.95rem]" /><span className="text-muted-foreground">{BRIGHT[level].name}{point != null && ` · ${point}đ`}</span></> }
+            return { className: BRIGHT_SOFT[level], body: <><BrightBadge level={level} className="@md:size-6.5 @md:text-[calc(0.95rem/var(--k))]" /><span className="text-muted-foreground">{BRIGHT[level].name}{point != null && ` · ${point}đ`}</span></> }
           }}
         />
       }>

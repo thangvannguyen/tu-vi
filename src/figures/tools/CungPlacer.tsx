@@ -42,7 +42,7 @@ export function CungPlacer({ menh: initialMenh = 2, gio: initialGio = 0 }: Figur
             const cung = cungAt(chi, menh)
             return {
               className: cn(chi === menh && 'bg-primary/12', group.includes(chi) && 'bg-jade/14'),
-              corner: chi === thanChi && <span className="rounded-sm bg-primary px-0.5 text-[0.55rem] text-primary-foreground">THÂN</span>,
+              corner: chi === thanChi && <span className="rounded-sm bg-primary px-0.5 text-[calc(0.55rem/var(--k))] text-primary-foreground">THÂN</span>,
               body: <><Icon name={cung.icon} className={cn('hidden @md:inline-flex', chi === menh ? 'text-primary' : 'text-gold')} /><b className="font-semibold">{cung.name}</b></>,
             }
           }}

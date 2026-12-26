@@ -12,7 +12,7 @@ const LEGEND = [
   ['Nguyệt hạn', 'Tháng (âm lịch) tương ứng.'],
 ]
 
-const No = ({ n }: { n: number }) => <i className="mr-1 inline-grid size-4.5 place-items-center rounded-full bg-primary align-[0.1em] text-[0.65rem] font-bold text-primary-foreground not-italic">{n}</i>
+const No = ({ n }: { n: number }) => <i className="mr-1 inline-grid size-4.5 place-items-center rounded-full bg-primary align-[0.1em] text-[calc(0.65rem/var(--k))] font-bold text-primary-foreground not-italic">{n}</i>
 const Lines = ({ items }: { items: string[] }) => items.map((s) => <span key={s} className="block">{s}</span>)
 
 /** Một ô cung mẫu với các phần được đánh số */
@@ -20,7 +20,7 @@ export function CellAnatomy() {
   return (
     <>
       <div className="grid items-center gap-6 @xl:grid-cols-2">
-        <div className="mx-auto flex aspect-square w-full max-w-[21rem] flex-col border-[1.5px] border-foreground/70 bg-card p-2.5 text-[0.8rem]">
+        <div className="mx-auto flex aspect-square w-full max-w-[21rem] flex-col border-[1.5px] border-foreground/70 bg-card p-2.5 text-[calc(0.8rem/var(--k))]">
           <div className="flex justify-between font-semibold"><span><No n={1} />Kỷ Tỵ</span><span><No n={2} />33</span></div>
           <p className="mt-1 text-center font-bold tracking-wide text-primary"><No n={3} />QUAN LỘC</p>
           <div className="my-1.5 text-center text-base leading-snug font-bold text-hoa [&_em]:text-sm [&_em]:font-semibold [&_em]:text-foreground/80 [&_em]:not-italic">
